@@ -23,7 +23,8 @@ export class Viewport {
   private lens?:Lens
   private motion?:{from:View,start:Point,time:number}
   private pinData?:unknown
-  private pinNodes:HTMLElement[]=[]
+  private pinNodes:{node:HTMLElement,line:HTMLElement,width:number,height:number}[]=[]
+  private pinBounds?: {top:number,left:number,widest:number}
   private paused=false
   private ticking = false
   private contacts = new Map<number, Contact>()
@@ -42,6 +43,14 @@ export class Viewport {
       if(choice==='flat'||choice==='2d')this.mode='flat'
       if(choice==='inspect'||choice==='vessel'||choice==='food'||choice==='bowls')this.mode='inspect'
       document.addEventListener('visibilitychange',()=>{if(document.hidden)this.spin(false)})
+    }else{
+      // ThreeRT sends resize when WebView measurements replace provisional
+      // boxes, even if the window dimensions didn't change. Keep the nodes.
+      window.addEventListener('resize',()=>{
+        if(!this.pinBounds)return
+        this.pinBounds=undefined
+        if(this.table?.inspect&&this.pins&&!this.lens)this.invalidate()
+      })
     }
     surface.addEventListener('wheel', e => {
       if (this.plan.focus.kind==='nation') return
@@ -220,9 +229,11 @@ export class Viewport {
     const d=this.plan.focus.dish!
     const label=document.querySelector<HTMLElement>('#lens [data-act="macro"] span')!
     label.textContent=t(this.lens?'看粉':'细看粉身')
+    label.parentElement!.setAttribute('aria-label',label.textContent)
+    label.parentElement!.title=label.textContent
     if(this.lens?.kind!=='food')return
     const steps=stops(d,this.scene!.markers),i=this.lens.index
-    $('stop-title').textContent=stopName(d,steps[i].name)
+    $('stop-title').title=$('stop-title').textContent=stopName(d,steps[i].name)
     $('stop-count').textContent=(i+1)+' / '+steps.length
     $('lens').classList.toggle('single',steps.length===1)
   }
@@ -336,36 +347,68 @@ export class Viewport {
       this.pinData=tags
       $('ingredients3d').innerHTML=tags.map(({name},i)=>
         `<button class="pin" id="pin-${i}" data-act="relation" data-v="${name===this.plan.focus.dish?.base?'base':'ingredient'}:${name}"><i></i><span>${this.plan.focus.dish?.name==='柳州螺蛳粉' && name==='螺蛳' ? t('螺汤') : term(name)}</span></button>`).join('')
-      this.pinNodes=tags.map((_,i)=>$('pin-'+i))
+      this.pinBounds=undefined
+      this.pinNodes=tags.map((_,i)=>{
+        const node=$('pin-'+i)
+        return {node,line:node.querySelector<HTMLElement>('i')!,width:0,height:0}
+      })
     }
     const {box,w,h}=this.plan
+    // Measure once per dish/layout. The frame reserves both toolbars even
+    // before the first native measurement. Orbiting only changes the order.
+    if(!this.pinBounds){
+      for(const p of this.pinNodes){
+        const {width,height}=p.node.getBoundingClientRect()
+        if(width&&height){p.width=width;p.height=height}
+      }
+      const controls=$('lens').firstElementChild!
+      const macro=controls.querySelector('[data-act=macro]')!.getBoundingClientRect()
+      const vessel=controls.querySelector('[data-act=vessel]')!.getBoundingClientRect()
+      const side=macro.height>0&&vessel.top>=macro.bottom
+      const rect=controls.getBoundingClientRect()
+      this.pinBounds={
+        top:side?box.top:Math.max(box.top,rect.bottom+6),
+        left:side?rect.right+6:6,
+        widest:Math.max(0,...this.pinNodes.map(p=>p.width))
+      }
+    }
     const narrow=w<625
     const start=box.top+(this.plan.height-box.top-box.bottom-h)*.5
 
-    const entries=tags.map(({point:[x,y,z]},i)=>({i,...eye.project({x,y,z})}))
+    const entries=tags.map(({point:[x,y,z]},i)=>({...this.pinNodes[i],...eye.project({x,y,z})}))
     // Balance the two columns without crossing neighbouring leaders.
     entries.sort((a,b)=>a.x-b.x)
     const mid=Math.ceil(entries.length/2)
-    entries.forEach((p,i)=>{
-      const left=i<mid
-
-      const other=left?entries.slice(0,mid):entries.slice(mid)
-      const rank=other.sort((a,b)=>a.y-b.y).indexOf(p)
-      const x=eye.focusX+(left?-1:1)*Math.min(w*.39,this.table!.radius*1.23)
-      const step = narrow ? Math.min(h*.292,this.table!.radius*1.51) : h*.189
-      const y=start+h*.524+(rank-(other.length-1)*.5)*step
-      const node=this.pinNodes[p.i]
-      const tx=bound(x,54,box.left-54)
-      const near=eye.elevation<.38 || this.view.zoom>1.32
-      node.hidden=near || Math.abs(tx-p.x)<14 || p.y<box.header || p.y>this.plan.height-box.bottom+28
-      if(node.hidden)return
-      const ty=y
-      const length=Math.hypot(p.x-tx,p.y-ty)
-      const line=node.querySelector<HTMLElement>('i')!
-      node.style.transform=`translate3d(${tx}px,${ty}px,0) translate(-50%,-50%)`
-      line.style.transform=`rotate(${Math.atan2(p.y-ty,p.x-tx)}rad)`
-      line.style.width=length+'px'
-    })
+    const {radius}=this.table
+    const {top,left,widest}=this.pinBounds
+    const bottom=this.plan.height-box.bottom
+    // Keep two distinct columns even when the bowl is panned to the edge.
+    const split=bound(eye.focusX,left+widest+3,box.left-9-widest)
+    const step=narrow?Math.min(h*.292,radius*1.51):h*.189
+    const near=eye.elevation<.38 || this.view.zoom>1.32
+    for(const [side,column] of [entries.slice(0,mid),entries.slice(mid)].entries()){
+      column.sort((a,b)=>a.y-b.y)
+      // Reserve the real multiline height of every remaining label before
+      // placing the next one. Keep the usual spacing wherever it still fits.
+      const total=column.reduce((sum,p)=>sum+p.height,0)
+      const gap=bound((bottom-top-total)/Math.max(1,column.length-1),0,6)
+      let cursor=top,remaining=total+(column.length-1)*gap
+      for(const [rank,p] of column.entries()){
+        const {node,line,width,height}=p
+        const offset=Math.max(Math.min(w*.39,radius*1.23),radius*.84+width/2)
+        const tx=side ? bound(eye.focusX+offset,split+3+width/2,box.left-6-width/2)
+                      : bound(eye.focusX-offset,left+width/2,split-3-width/2)
+        const y=start+h*.524+(rank-(column.length-1)*.5)*step
+        const ty=bound(y,cursor+height/2,bottom-remaining+height/2)
+        cursor=ty+height/2+gap
+        remaining-=height+gap
+        node.hidden=near || Math.abs(tx-p.x)<14 || p.y<box.header || p.y>this.plan.height-box.bottom+28
+        if(node.hidden)continue
+        node.style.transform=`translate3d(${tx}px,${ty}px,0) translate(-50%,-50%)`
+        line.style.transform=`rotate(${Math.atan2(p.y-ty,p.x-tx)}rad)`
+        line.style.width=Math.hypot(p.x-tx,p.y-ty)+'px'
+      }
+    }
   }
   private paint() {
     if (!this.plan) return

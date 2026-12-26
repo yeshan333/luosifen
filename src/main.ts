@@ -363,15 +363,18 @@ function changeLanguage(value:string) {
 function outsideLanguage(target:Element){
   if (!$('languages').hidden && !target.closest('#language')) languageMenu(false)
 }
-document.addEventListener('pointerdown',e=>{
-  const target = e.target as Element
+function dismissOutside(e:Event){
+  const target=e.target
+  if(!(target instanceof Element))return
   outsideLanguage(target)
   if (!$('modal').hidden && $('alternatives') && !target.closest('.swap-field, #alternatives')) {
     $('alternatives').hidden = true
   }
   if (!$('results').hidden && !target.closest('#search-box')) closeSearch()
   if (popup && !target.closest('#toolbar, #popup')) closePopup()
-})
+}
+document.addEventListener('pointerdown',dismissOutside)
+document.addEventListener('focusin',dismissOutside)
 document.addEventListener('click',e=>{
   const target=e.target as Element
   outsideLanguage(target)

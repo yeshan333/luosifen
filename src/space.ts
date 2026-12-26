@@ -53,14 +53,16 @@ export function arrange(plan: Layout, inspect: boolean) {
     } else if (hub && low) {
       if(node.id==='province') {px-=w*.015;py+=h*.05}
       if(node.id==='base') px+=w*.045
+      // Two-line dish names need space above the taste button on short screens.
+      if(node.id==='taste')py+=Math.max(0,205-h)*.28
       if(node.id==='ingredient') { px+=w*.018;py-=h*.014 }
-      if(node.id==='method') {px-=w*.026;py-=h*.036}
+      if(node.id==='method') {px-=w*.026;py-=Math.min(h*.036,(h-150)*.12)}
     }
     if (!hub) {
       py -= node.size*(low?.04:.049)
       if(tall) {
         if(node.id==='d00'||node.id==='d10')py-=Math.min(h*.024,9)
-        if(node.id==='d20') {px+=w*.009;py-=h*(h<360?.042:.019)}
+        if(node.id==='d20') {px+=w*.009;py-=h*(h<360?.042:.019)+bound((300-h)*.11,0,3.5)}
         if(node.id==='d30'||node.id==='d40')py=Math.min(py,top+h-node.size*.47-29)
       }else if(low){
         if(node.id==='d00'||node.id==='d10')py-=h*.019

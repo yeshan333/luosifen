@@ -1,6 +1,6 @@
 # 中国粉食图谱 · Fen Atlas
 
-**[在线逛图谱](https://fenatlas.surge.sh/) · [看配乐导览](https://fenatlas.surge.sh/tour/) · [繁體中文](https://fenatlas.surge.sh/?lang=zh-TW) · [English](https://fenatlas.surge.sh/?lang=en) · [离线下载](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/FenAtlas-web.zip) · [粉店用碗考据](docs/tableware.md)**
+**[在线逛图谱](https://fenatlas.surge.sh/) · [看配乐导览](https://fenatlas.surge.sh/tour/) · [繁體中文](https://fenatlas.surge.sh/?lang=zh-TW) · [English](https://fenatlas.surge.sh/?lang=en) · [离线下载](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/FenAtlas-web.zip) · [粉店用碗考据](docs/tableware.md)**
 
 从柳州螺蛳粉开始，点一下酸笋，看看哪些地方也用它。转到碗的侧面，比较柳州的宽底铁盆和桂林的卷边钢碗。
 
@@ -8,11 +8,11 @@
 
 [![中国粉食图谱，柳州螺蛳粉、配料与相关粉食](docs/atlas.png)](https://fenatlas.surge.sh/)
 
-**[Fen Atlas](https://fenatlas.surge.sh/?lang=en)** is a trilingual, interactive atlas of 573 Chinese rice noodle, starch noodle and related dishes. Explore by region, ingredients or cooking method. Download the [offline edition](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/FenAtlas-web.zip), open `index.html` and select English in the globe menu. Choose **Share on X** on a dish or video chapter to open an editable draft with a link in your language. Built with [ThreeRT](https://threert.dev/) and [Three.js](https://threejs.org/).
+**[Fen Atlas](https://fenatlas.surge.sh/?lang=en)** is a trilingual, interactive atlas of 573 Chinese rice noodle, starch noodle and related dishes. Explore by region, ingredients or cooking method. Download the [offline edition](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/FenAtlas-web.zip), open `index.html` and select English in the globe menu. Choose **Share on X** on a dish or video chapter to open an editable draft with a link in your language. Built with [ThreeRT](https://threert.dev/) and [Three.js](https://threejs.org/).
 
 ## 先逛一圈
 
-解压 [离线网页版](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/FenAtlas-web.zip)，双击其中的 `index.html` 即可浏览，不需要联网。Apple 芯片 Mac 也可以下载 [ThreeRT 桌面程序](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/FenAtlas-Desktop-macOS-arm64.zip)，解压后运行 `FenAtlas-Desktop/threert-hybrid`。请保留整个文件夹，桌面开发版仅在本机签名，未做 Apple 公证。
+解压 [离线网页版](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/FenAtlas-web.zip)，双击其中的 `index.html` 即可浏览，不需要联网。Apple 芯片 Mac 也可以下载 [ThreeRT 桌面程序](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/FenAtlas-Desktop-macOS-arm64.zip)，解压后运行 `FenAtlas-Desktop/threert-hybrid`。请保留整个文件夹，桌面开发版仅在本机签名，未做 Apple 公证。
 
 在线版点播放图标可以[观看约 46 秒的配乐导览](https://fenatlas.surge.sh/tour/)。在小屏上，点问号再选「观看演示视频」。导览分为八章，点击章节会从对应镜头播放。点「在图谱里看这一碗」即可打开相应档案。
 
@@ -92,16 +92,16 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [离线网页](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/FenAtlas-web.zip) | 单文件图谱、原始档案、三语关系图和许可说明。缺少 GPU 时可用平面视图 |
-| [静态站点](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/FenAtlas-site.zip) · [校验值](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/FenAtlas-site.zip.sha256) | 用于部署的完整网站，包含 MP4、WebM 和三语视频导览。解压后将包含 `index.html` 的目录交给静态服务器 |
-| [桌面版](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/FenAtlas-Desktop-macOS-arm64.zip) | Apple 芯片 Mac 的 ThreeRT 原生开发版 |
-| [ThreeRT 运行包](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/FenAtlas-ThreeRT.zip) | 含 `files.json`、`game.js`、`index.html`、素材与声明文件，需支持 hybrid 的 ThreeRT 宿主 |
-| [源码](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/FenAtlas-source.zip) | 源码、数据、配乐、文档与测试，不含 SDK、编译产物和依赖目录 |
-| [粉食档案](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/atlas.json) | 含 `dishes`、`sources` 和 `connections` |
-| [简体图谱](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/graph.json) · [繁體圖譜](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/graph.zh-TW.json) · [English](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/graph.en.json) | 2,453 个节点、6,909 条边。三语使用相同的节点和边标识 |
-| [视频 MP4](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/FenAtlas-3D.mp4) · [WebM](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/FenAtlas-3D.webm) | 1440 × 900，30 帧每秒，约 46 秒，含原创器乐配乐 |
-| [实机截图](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/FenAtlas-gallery.zip) | 25 张图，包含三语界面、手机分享、视频导览、微距、广西索引和两套碗谱 |
-| [SHA-256 校验表](https://github.com/yeshan333/luosifen/releases/download/v2.2.0/SHA256SUMS.txt) | 核对站点包以外的发布文件 |
+| [离线网页](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/FenAtlas-web.zip) | 单文件图谱、原始档案、三语关系图和许可说明。缺少 GPU 时可用平面视图 |
+| [静态站点](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/FenAtlas-site.zip) · [校验值](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/FenAtlas-site.zip.sha256) | 用于部署的完整网站，包含 MP4、WebM 和三语视频导览。解压后将包含 `index.html` 的目录交给静态服务器 |
+| [桌面版](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/FenAtlas-Desktop-macOS-arm64.zip) | Apple 芯片 Mac 的 ThreeRT 原生开发版 |
+| [ThreeRT 运行包](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/FenAtlas-ThreeRT.zip) | 含 `files.json`、`game.js`、`index.html`、素材与声明文件，需支持 hybrid 的 ThreeRT 宿主 |
+| [源码](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/FenAtlas-source.zip) | 源码、数据、配乐、文档与测试，不含 SDK、编译产物和依赖目录 |
+| [粉食档案](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/atlas.json) | 含 `dishes`、`sources` 和 `connections` |
+| [简体图谱](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/graph.json) · [繁體圖譜](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/graph.zh-TW.json) · [English](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/graph.en.json) | 2,453 个节点、6,909 条边。三语使用相同的节点和边标识 |
+| [视频 MP4](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/FenAtlas-3D.mp4) · [WebM](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/FenAtlas-3D.webm) | 1440 × 900，30 帧每秒，约 46 秒，含原创器乐配乐 |
+| [实机截图](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/FenAtlas-gallery.zip) | 25 张图，包含三语界面、手机分享、视频导览、微距、广西索引和两套碗谱 |
+| [SHA-256 校验表](https://github.com/yeshan333/luosifen/releases/download/v2.2.1/SHA256SUMS.txt) | 核对站点包以外的发布文件 |
 
 [data/servings.json](data/servings.json) 按粉名维护用碗记录。三份关系图均可沿 `粉食/柳州螺蛳粉` → `用碗资料` → `盛器/柳州螺蛳粉` 查到说明、依据类别、器形和原文链接。筛选 `shape = basin` 可查用宽底钢盆的记录。`references` 中的链接和粉食条目的来源分开统计。通用器形和 [data/vessels.json](data/vessels.json) 的风物创作都不产生盛器节点。
 
@@ -199,7 +199,8 @@ npm run test:release
 
 另有可选的 `.app` 打包实验。`npm run dist:app` 调用 [scripts/mac-host.mjs](scripts/mac-host.mjs) 单独编译 ThreeRT 宿主，将脚本查找位置移到 `Contents/Resources`，SDK 源码保持不变。`npm run test:app` 单独验证该封装。本机临时签名的 `.app` 通过签名完整性检查，但启动测试在出现第一条应用日志之前收到 `SIGKILL`。此封装未列入交付。
 
-- `npm run verify` 检查繁体和读音表、类型、数据、三语导出、大小两套模型、投影、布局和离线浏览器交互。`npm run test:3d` 可单独验证旋转前后的画面、复位、配料标注、触屏手势、语言切换、深层链接和兼容视图。`npm run test:records` 在三个独立的离线页面中，分别从简体、繁体、英文地域索引逐一点击 573 条记录。将题名、中文原名、归属地、分类、正文、配料和资料链接与对应词库或原始资料核对。运行 `npm run test:records -- en` 可只检查英文。布局检查覆盖每条记录在 36 种视口和三种语言下的 3D 及平面默认位置，不覆盖用户任意拖动、缩放和旋转后的构图。
+- 在 `npm run build` 之后运行 `npm run test:layout`，可以单独检查三语图谱的节点、配料和操作栏。浏览器测试会用键盘切换焦点，把整碗拖到屏幕边缘，检查长碗名、筛选按钮和名录卡片的实际显示范围。
+- `npm run verify` 检查繁体和读音表、类型、数据、三语导出、大小两套模型、投影、布局和离线浏览器交互。`npm run test:3d` 可单独验证旋转前后的画面、复位、配料标注、触屏手势、语言切换、深层链接和兼容视图。`npm run test:records` 在三个独立的离线页面中，分别从简体、繁体、英文地域索引逐一点击 573 条记录。将题名、中文原名、归属地、分类、正文、配料和资料链接与对应词库或原始资料核对。运行 `npm run test:records -- en` 可只检查英文。布局检查覆盖每条记录在 44 种视口和三种语言下的 3D 及平面默认位置，不覆盖用户任意拖动、缩放和旋转后的构图。
 - `npm run test:vessels` 离线核对 63 例粉店盛器和 48 款风物创作的碗身、档案和出处。`npm run test:3d -- --webgl2` 用相同手势和画面对比检查 WebGL 2。改日常器形、缩略图排序、配料或粉身后运行 `npm run servings`。风物花纹变更时用 `npm run vessels` 重绘全套，见[碗谱维护说明](docs/tableware.md)。
 - `--window-test` 是 ThreeRT 的窗口测试，包含拖动、窗口变动和连续呈帧。`npm run test:native` 使用独立副本里的测试驱动，需要原生窗口可见。测试通过系统 WebView 点击实际命中目标，检查搜粉、X 草稿链接、出处入口、对比、地域筛选、环绕、赏碗、语言切换、缩放与复位。ThreeRT 的 `--shot` 只能截到原生图形层，不能据此检查上层文字。
 - `npm run dist:mac` 需要网页、ThreeRT 运行包、桌面构建以及 SDK 目录中的许可文件。`npm run test:release` 解压发布包，检查清单、签名、资源与独立运行，重建源码包并比较离线页面和图谱数据。测试只在本项目的 `.artifacts/` 中暂存文件。

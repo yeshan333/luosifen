@@ -54,7 +54,7 @@ export function frame(width: number, height: number, panel: boolean) {
   const gap = small ? 14 : 24
   const left = width - (panel && !mobile ? side + gap + 6 : 0)
   const top = header + (short ? 49 : mobile ? 68 : small ? 59 : 85)
-  const bottom = short ? (mobile && panel ? (width<540?106:64) : 49) : mobile ? (panel ? 159 : 63) : small ? 59 : 75
+  const bottom = short ? (mobile && panel ? (width<455?106:64) : 49) : mobile ? (panel ? 159 : 63) : small ? 59 : 75
   return { mobile, small, short, header, side, gap, left, top, bottom }
 }
 
@@ -183,8 +183,10 @@ export function englishPlane(plan: Layout):Layout {
       if(n.id==='d00'||n.id==='d10'||n.id==='d20')copy.y-=6
       // Allow a complete two-line name before the starch label in the top row.
       if(n.id==='base')copy.x+=Math.max(0,98-.19*w)
+      // Leave a gap between a two-line caption and the central bowl.
+      if(n.id==='d10')copy.y-=bound((224-h)*.12,0,7)
       if(n.id==='province'||n.id==='taste')copy.y+=6
-      if(n.id==='ingredient')copy.x+=w*.015
+      if(n.id==='ingredient')copy.x+=Math.min(w*.015,Math.max(0,w-465))
       if(n.id==='method')copy.x-=w*.027
       if(n.id==='d40')copy.x-=w*.015
       if(n.id==='d30')copy.x+=w*.024

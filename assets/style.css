@@ -15,6 +15,9 @@ button,input{font:inherit;letter-spacing:inherit;color:inherit}
 button{background:none;padding:0;border:none;cursor:pointer;text-align:inherit;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:disabled{cursor:default;opacity:.33}
 button:focus-visible,a:focus-visible{outline:2px solid #c46746;outline-offset:3px}
+/* Keep a complete keyboard ring inside adjacent controls and clipped scroll areas. */
+:is(header,#toolbar,#tools,#lens,.view-switch,.gallery,.card,.choices,.chips) button:focus-visible{outline-color:#a83b25;outline-offset:-2px}
+#modes button[aria-pressed=true]:focus-visible{outline-color:#ffefd9;outline-offset:-3px}
 button:active:not(:disabled){opacity:.75}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4,p{margin:0}
@@ -35,7 +38,7 @@ header{
   position:relative;z-index:12;height:var(--header);background:#fffdf8f7;
   border-bottom:1px solid var(--rule);display:flex;align-items:center;padding:0 clamp(22px,2.25vw,54px);gap:clamp(35px,5vw,105px)
 }
-.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand{display:flex;align-items:center;gap:11px;flex:none;border-radius:6px}
 .brand span{font:clamp(29px,2.5vw,39px)/1 Atlas,var(--serif);letter-spacing:.025em;margin-top:-1px}
 .seal{color:#b13725;width:45px;height:45px;transform:rotate(-3deg)}
 nav{display:flex;align-items:stretch;gap:clamp(24px,2.6vw,49px);height:100%;white-space:nowrap}
@@ -82,7 +85,8 @@ kbd{font:12px/20px -apple-system,BlinkMacSystemFont,sans-serif;color:#948979;bor
 #toolbar{left:calc(var(--gap) + 6px);top:calc(var(--header) + var(--gap));right:calc(100% - var(--left) + var(--gap) - 6px);justify-content:space-between;gap:12px;pointer-events:none}
 #toolbar>*,#legend>*,#tools>*{pointer-events:auto}
 .filters,.filter-btn,.shuffle,.clear,.back-btn,.zoom,#tools{display:flex;align-items:center}
-.filters{gap:10px;white-space:nowrap}
+.filters{gap:10px;white-space:nowrap;min-width:0}
+.filter-btn{min-width:0;justify-content:center}
 .filter-btn,.shuffle,#tools>.tool,.zoom,.back-btn{
   height:39px;gap:8px;font-size:14px;font-weight:500;color:var(--text);
   background:var(--surface);border:1px solid #ded4c2;border-radius:10px;
@@ -93,7 +97,7 @@ kbd{font:12px/20px -apple-system,BlinkMacSystemFont,sans-serif;color:#948979;bor
 .filter-btn[aria-expanded=true],.filter-btn.chosen,.filter-btn:hover,.shuffle:hover,.back-btn:hover{
   background:#fff9f0;color:var(--red);border-color:#c8836c
 }
-.clear{font-size:13px;color:var(--red);gap:2px}
+.clear{font-size:13px;color:var(--red);gap:2px;flex:none;min-height:30px;border-radius:7px}
 .shuffle{color:#8f3b27}
 #legend{gap:21px;left:calc(var(--gap) + 8px);bottom:calc(var(--gap) + 6px);font-size:13px;letter-spacing:.05em;color:#595040}
 #legend span{display:flex;align-items:center;gap:7px;text-shadow:0 1px 3px #fff,0 1px 12px #fff}
@@ -227,15 +231,15 @@ h3{font-size:15px;font-weight:600;letter-spacing:.045em;line-height:1.5}
 .province-strip,.catalog-inner .places{margin-bottom:22px;gap:6px}
 .province-strip button,.places .choices button{border:1px solid #e7decc;background-color:#fffcf5db}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(294px,1fr));gap:15px}
-.card{position:relative;background:#fffcf6eb;box-shadow:0 3px 8px #48260805;border-radius:14px;border:1px solid #e6dcc9;overflow:hidden}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 42px;background:#fffcf6eb;box-shadow:0 3px 8px #48260805;border-radius:14px;border:1px solid #e6dcc9;overflow:hidden}
 .card:hover{border-color:#cfa58a;box-shadow:0 8px 23px #6f4f2510}
-.card>button:first-child{display:flex;align-items:center;gap:17px;padding:19px;width:100%;height:100%}
+.card>button:first-child{display:flex;align-items:center;gap:12px;padding:17px 0 17px 14px;min-width:0;border-radius:13px 5px 5px 13px}
 .card .bowl{width:83px;transition:transform .25s}
 .card:hover .bowl{transform:scale(1.06)}
-.card .save{position:absolute;top:5px;right:10px}
+.card .save{align-self:start;margin:5px 0 0}
 .card .save svg{width:17px}
-.card-text{display:flex;flex-direction:column;gap:5px;color:#7e7362;font-size:13px}
-.card-text strong{font:700 21px/1.35 var(--serif);color:var(--dark)}
+.card-text{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;gap:5px;color:#7e7362;font-size:13px}
+.card-text strong{font:700 21px/1.35 var(--serif);color:var(--dark);text-wrap:balance}
 .card-text small{font-size:13px;color:#9b4431}
 .load-more,.end,.empty{text-align:center;font-size:14px;margin:30px auto;color:#887a68;display:block}
 .load-more,.empty button{background:var(--surface);padding:9px 23px;border:1px solid #d5c1ab;border-radius:24px;color:#8d3823}
@@ -346,12 +350,13 @@ h3{font-size:15px;font-weight:600;letter-spacing:.045em;line-height:1.5}
   nav{margin-left:auto;margin-right:10px;gap:14px}
   nav button svg{display:inline}
   nav button{font-size:14px}
-  .filters{gap:6px;flex:1;overflow-x:auto;scrollbar-width:none;min-width:0}
+  .filters{gap:6px;flex:1}
   #toolbar,.listing #toolbar{left:12px;right:12px;top:calc(var(--header) + 10px)}
-  .filter-btn,.back-btn,.shuffle{flex:none;height:35px}
+  .filter-btn,.back-btn,.shuffle{height:35px}
   .filter-btn{font-size:13px;gap:5px;padding:0 10px}
   .filter-btn svg:first-child{display:inline}
-  .clear{padding-right:9px}
+  .clear{justify-content:center;width:32px}
+  .clear span{display:none}
   #popup,#popup.menu-more,#popup.menu-base{top:calc(var(--header) + 54px);left:11px;right:11px;width:auto;max-height:calc(100% - var(--header) - 74px);padding:15px}
   .place-row,.places{gap:5px}
   .place-row>span,.places>span{min-width:32px}
@@ -400,9 +405,8 @@ h3{font-size:15px;font-weight:600;letter-spacing:.045em;line-height:1.5}
   #catalog{top:calc(var(--header) + 60px)}
   .catalog-heading{gap:7px 12px;margin-bottom:14px}
   .catalog-heading>span{font-size:12px}
-  .card>button:first-child{padding:14px;gap:15px}
+  .card>button:first-child{padding:14px 0 14px 12px;gap:10px}
   .card .bowl{width:70px}
-  .card .save{right:14px;top:9px}
   .card .save svg{width:19px}
   .card-text strong{font-size:20px}
   .province-strip{flex-wrap:nowrap;overflow-x:auto;padding:0 0 8px;margin-bottom:11px}
@@ -588,13 +592,10 @@ h3{font-size:15px;font-weight:600;letter-spacing:.045em;line-height:1.5}
 }
 
 .point.dish strong{left:calc(50% + var(--offset))}
-.filters{min-width:0}
-.filter-btn>span{max-width:132px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filter-btn>span{min-width:0;max-width:132px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .source-list small{overflow-wrap:anywhere}
 .source-list>button>div,.source-list>a>div{min-width:0}
 @media(max-width:1180px){
-  .filters{overflow-x:auto;scrollbar-width:none}
-  .filters>*{flex:none}
   .filter-btn>span{max-width:98px}
 }
 @media(max-width:965px) and (min-width:800px){
@@ -697,7 +698,8 @@ html:not([data-view=inspect]) #tools [data-act=pins],html:not([data-view=inspect
 [data-view=inspect] #legend{display:none}
 [data-view=inspect] .point.focus>strong{display:none}
 #ingredients3d{position:absolute;inset:0;z-index:2;pointer-events:none}
-.pin{position:absolute;top:0;left:0;isolation:isolate;pointer-events:auto;white-space:nowrap;touch-action:none}
+.pin{position:absolute;top:0;left:0;isolation:isolate;pointer-events:auto;white-space:nowrap;touch-action:none;border-radius:24px}
+.pin:focus-visible{outline-offset:0}
 .pin span{display:block;position:relative;background:#fffdf5;border:1px solid #b8834f;border-radius:24px;box-shadow:0 3px 9px #51260b22;color:#743319;font-size:16px;font-weight:600;padding:5px 16px}
 .pin i{display:block;position:absolute;left:50%;top:50%;height:1.5px;background:#a85225;box-shadow:0 0 0 .65px #fffbeca6;transform-origin:0 50%;pointer-events:none}
 .pin i:after{content:'';display:block;background:#ae3c28;position:absolute;right:-5px;top:-4px;width:7px;height:7px;border-radius:50%;border:2px solid #fff8e9;box-shadow:0 1px 4px #6e2f1980}
@@ -727,7 +729,7 @@ html:not([data-view=inspect]) #tools [data-act=pins],html:not([data-view=inspect
   #modes button{font-size:12px;padding:0 7px}
   [data-view=graph] .focus strong{font-size:15px}
 }
-@media(max-width:374px){
+@media(max-width:390px){
   .gpu #tools{left:7px;right:7px;gap:3px}
   .gpu #tools #modes button{padding:0 5px}
   #modes button svg{display:none}
@@ -746,6 +748,7 @@ html:not([data-view=inspect]) #tools [data-act=pins],html:not([data-view=inspect
 #languages button:hover,#languages button:focus-visible{background:#f7efe1}
 .hub>span b{font-weight:inherit}
 html[lang=zh-TW]{--serif:"Songti TC","Noto Serif TC","Source Han Serif TC",serif;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+html[lang=zh-TW] .brand{padding-block:4px}
 html[lang=zh-TW] :is(.brand span,.point.focus strong,.nation strong,.area-label h2,#region-list h2,.area-intro h1,.catalog-heading h1,.place-index h2 button){font-family:"Kaiti TC","BiauKai","DFKai-SB",var(--serif);font-weight:700;letter-spacing:.02em}
 html[lang=en]{--serif:Georgia,"Times New Roman",serif}
 html[lang=en] :is(.brand span,.point.focus strong,.nation strong,.area-label h2,#region-list h2,.area-intro h1,.catalog-heading h1,.place-index h2 button){font-family:var(--serif);font-weight:700;letter-spacing:-.025em}
@@ -779,8 +782,7 @@ html[lang=en] .relations h2{flex-wrap:wrap;font-size:23px;line-height:1.2;gap:7p
 html[lang=en] .relations h2 small{display:block}
 html[lang=en] .nation strong{font-size:calc(var(--size)*.134)}
 html[lang=en] .regional{padding-inline:8px;font-size:14px}
-html[lang=en] .filters{overflow-x:auto;scrollbar-width:none}
-html[lang=en] .filters>*,.shuffle{flex:none}
+.shuffle,.back-btn{flex:none}
 @media(max-width:1300px){
   header{gap:3vw}
   .head-end{gap:7px}
@@ -885,6 +887,16 @@ html[lang=en] .pin span{overflow-wrap:anywhere}
   html[lang=en] .filters{gap:4px}
   html[lang=en] .filter-btn{padding:0 5px}
 }
+@media(max-width:540px){
+  .filters:has(.back-btn,.clear) .filter-btn svg:first-child{display:none}
+  .filters:has(.back-btn,.clear) .filter-btn{padding-inline:5px;gap:2px}
+  .filters:has(.clear) .filter-btn:not([data-v=more]){flex:none;max-width:30%}
+  .filters:has(.clear) .filter-btn[data-v=base]{max-width:24%}
+}
+@media(max-width:365px){
+  .filters:has(.back-btn,.clear) .filter-btn svg:last-child{display:none}
+  .filters .clear,.filters .back-btn{width:29px}
+}
 
 /* Keep the central name between the two lower branches on compact displays. */
 @media(max-width:540px),(min-width:800px) and (max-width:870px),(max-height:499px){
@@ -924,13 +936,13 @@ html[lang=en] .pin span{overflow-wrap:anywhere}
   html[lang=en][data-view=graph] .point.focus strong{max-width:min(148px,26vw)}
   html[lang=en] .point.hub>span{padding-block:2px}
 }
-@media(max-height:554px) and (max-width:539px){
+@media(max-height:554px) and (max-width:454px){
   /* A narrow mini profile and its controls need separate rows. */
   .gpu #detail:not(.expanded){right:12px;left:12px}
   .gpu .has-panel #tools{bottom:64px;left:12px;right:12px;justify-content:flex-end}
   .gpu #tools #modes{margin-right:auto}
 }
-@media(max-height:554px) and (min-width:540px) and (max-width:799px){
+@media(max-height:554px) and (min-width:455px) and (max-width:799px){
   .gpu #detail:not(.expanded){right:367px;left:10px}
   .gpu[data-view=inspect] #detail:not(.expanded){right:405px}
   .gpu #tools,.gpu .has-panel #tools{left:auto;right:9px;bottom:14px;gap:4px}
@@ -938,13 +950,23 @@ html[lang=en] .pin span{overflow-wrap:anywhere}
   .gpu #modes button{font-size:12px;padding:0 6px}
   .gpu .mini .read{font-size:0}
 }
-@media(max-height:554px) and (min-width:540px) and (max-width:625px){
+@media(max-height:554px) and (min-width:455px) and (max-width:660px){
   .gpu .mini .bowl{display:none}
   .gpu #modes button svg{display:none}
   .gpu #detail:not(.expanded){right:338px}
   .gpu[data-view=inspect] #detail:not(.expanded){right:374px}
   .gpu .mini{gap:4px}
-  .gpu .mini strong{font-size:14px}
+  .gpu .mini strong{font-size:14px;white-space:normal;text-wrap:balance;line-height:1.2}
+  html.gpu[lang=en] .mini strong{font-size:13px;line-height:1.08;-webkit-line-clamp:3;overflow-wrap:anywhere}
+}
+@media(max-height:554px) and (min-width:455px) and (max-width:539px){
+  .gpu #detail:not(.expanded){right:298px}
+  .gpu[data-view=inspect] #detail:not(.expanded){right:330px}
+  .gpu #tools,.gpu .has-panel #tools{gap:3px}
+  .gpu #tools #modes button{padding:0 4px}
+  .gpu #tools>.tool{width:29px}
+  .gpu .mini{padding-inline:6px}
+  .gpu .mini strong{font-size:13px;line-height:1.3}
 }
 
 /* Magnification and local tableware. Swatches sample the very same atlas as the lathe. */
@@ -965,9 +987,9 @@ html[lang=en] .pin span{overflow-wrap:anywhere}
 .vessel-info .design{margin:18px auto;width:min(100%,47vh);border-radius:10px;box-shadow:0 0 0 1px #77512a12}
 .vessel-info .footnote,.vessel-info small{font-size:13px;color:#746854}
 .vessel-info a,.vessel-info button{color:var(--red);padding:11px 0 0;border-top:1px solid var(--rule);font-size:13px;text-decoration:none;overflow-wrap:anywhere}
-#lens{position:absolute;z-index:4;left:0;width:var(--left);pointer-events:none;display:flex;justify-content:center;align-items:flex-start}
+#lens{position:absolute;z-index:4;left:0;width:var(--left);pointer-events:none;display:flex;justify-content:center;align-items:flex-start;container:lens / inline-size}
 .listing #lens,.country #lens,html:not(.gpu[data-view=inspect]) #lens{display:none}
-.lens-controls{display:flex;align-items:center;max-width:calc(100% - 18px);pointer-events:auto;background:#fffdf7f7;border:1px solid #dfd1bc;border-radius:24px;color:#673821;padding:3px;font-size:14px;box-shadow:0 3px 14px #56351313}
+.lens-controls{display:flex;align-items:center;gap:4px;max-width:calc(100% - 18px);pointer-events:auto;background:#fffdf7f7;border:1px solid #dfd1bc;border-radius:24px;color:#673821;padding:3px;font-size:14px;box-shadow:0 3px 14px #56351313}
 .lens-controls button,.steps,.steps>span{display:flex;align-items:center;justify-content:center}
 .lens-controls button,.steps{min-width:0;white-space:nowrap}
 .lens-controls button{gap:6px;height:34px;padding:0 14px;border-radius:20px;font-weight:550}
@@ -975,7 +997,7 @@ html[lang=en] .pin span{overflow-wrap:anywhere}
 .lens-controls [data-act=overview]{font-weight:450;color:#645744;padding-left:10px}
 #lens button:not([data-act=design]),.steps small,.steps svg{flex:none}
 .lens-controls [data-act=macro],.lens-controls [data-act=vessel]{color:#9e331c}
-.steps{gap:2px;background:#f6e9d9;border-radius:21px}
+.steps{gap:4px;background:#f6e9d9;border-radius:21px}
 .steps button{width:36px;padding:0}
 .steps [data-v="-1"] svg{transform:rotate(180deg)}
 .steps>span{gap:10px;min-width:0}
@@ -987,13 +1009,12 @@ html:not([data-lens=food]) .steps, #lens.single .steps button,#lens.single .step
 html:not([data-lens=vessel]) #lens [data-act=design],
 :is([data-lens=food],[data-lens=vessel]) #tools [data-act=pins]{display:none}
 #lens.single .steps{height:34px;padding:0 14px}
-[data-lens=whole] .lens-controls button+button:not([data-act=overview]){margin-right:1px}
-[data-lens=whole] .lens-controls [data-act=vessel]::before{content:"";display:block;width:1px;height:13px;background:#dcc9b2;position:relative;left:-13px}
+[data-lens=whole] .lens-controls [data-act=vessel]{position:relative}
+[data-lens=whole] .lens-controls [data-act=vessel]::before{content:"";position:absolute;left:-2.5px;width:1px;height:13px;background:#dcc9b2}
 @media(max-width:1099px),(max-height:670px){
   .lens-controls{font-size:13px}
   .lens-controls button{height:31px;padding:0 11px}
   .steps button{padding:0}
-  [data-lens=whole] .lens-controls [data-act=vessel]::before{left:-10px}
 }
 @media(max-width:590px),(max-height:554px){
   .lens-controls{font-size:12px}
@@ -1002,7 +1023,6 @@ html:not([data-lens=vessel]) #lens [data-act=design],
   .steps button{width:31px;padding:0}
   .steps>span{gap:6px}
   .lens-controls [data-act=overview] svg{width:14px}
-  [data-lens=whole] .lens-controls [data-act=vessel]::before{left:-8px}
 }
 @media(max-width:372px){
   [data-lens=food] #lens [data-act=vessel] svg,[data-lens=vessel] #lens [data-act=macro] svg{display:none}
@@ -1011,17 +1031,22 @@ html:not([data-lens=vessel]) #lens [data-act=design],
 @media(min-width:1000px){
   #lens{justify-content:flex-start;padding-left:calc(var(--gap) + 6px)}
 }
-@media(max-height:499px) and (min-width:460px){
+@media(max-height:554px) and (min-width:455px),(max-height:419px){
   #lens{justify-content:flex-start;padding-left:10px}
   .lens-controls button{height:28px}
   [data-lens=whole] .lens-controls{flex-direction:column;border-radius:12px;align-items:flex-start}
   [data-lens=whole] .lens-controls [data-act=vessel]::before{display:none}
+  html[lang=en] .pin span{max-width:clamp(96px,calc((var(--left) - 180px) / 2),148px);font-size:12px;line-height:1.18;padding:3px 7px}
+  @container lens (max-width:640px){
+    [data-lens=whole] #lens button{width:30px;padding:0}
+    [data-lens=whole] #lens button span{display:none}
+  }
 }
-@media(max-width:344px) and (max-height:554px){
+@media(max-width:344px){
   .gpu .has-panel #tools{left:4px;right:4px}
   .gpu #tools #modes button{font-size:11px;padding:0 4px}
-  .gpu .zoom .tool{width:23px}
-  .gpu #percent{width:42px}
+  .gpu .zoom .tool{width:24px}
+  .gpu #percent{width:36px}
 }
 
 /* Gallery previews are lit views of the same models used by the turntable. */
@@ -1047,17 +1072,28 @@ html:not([data-lens=vessel]) #lens [data-act=bowls]{display:none}
   .gallery-group>div{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:640px){
-  #lens [data-act=bowls] span{display:none}
-  #lens [data-act=bowls]{padding:0;width:31px}
   .gallery-group>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 }
 @media(max-width:480px){
   .gallery-group>div{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #lens [data-act=design]{gap:4px;padding:0 6px}
 }
-@media(max-width:398px){
+/* Use the space beside the record, which is narrower than the viewport on tablets. */
+@container lens (max-width:640px){
+  #lens [data-act=design] strong,#lens .steps strong{min-width:0;white-space:normal;text-wrap:balance;text-align:center;line-height:1.17}
+  #lens [data-act=bowls] span{display:none}
+  #lens [data-act=bowls]{padding:0;width:31px}
+}
+@container lens (max-width:480px){
+  html[lang=en] #lens [data-act=design] .design{display:none}
+  #lens [data-act=design]{gap:4px;padding:0 6px}
+  html[lang=en] #lens [data-act=overview] span{display:none}
+  html[lang=en] #lens [data-act=overview]{width:31px;padding:0}
+}
+@container lens (max-width:360px){
   #lens [data-act=design] .design{display:none}
-  #lens [data-act=design] strong,.steps strong{font-size:11px;white-space:normal;line-height:1.15;max-height:2.3em}
+  #lens [data-act=design] svg,[data-lens=vessel] #lens [data-act=macro] svg,[data-lens=food] #lens [data-act=vessel] svg{display:none}
+  html[lang=en] #lens [data-act=design] strong,html[lang=en] #lens .steps strong{font-size:11px}
+  #lens .steps>span{gap:4px}
 }
 @media(max-height:480px){
   .dialog:has(.gallery) .dialog-title{margin-bottom:1px}

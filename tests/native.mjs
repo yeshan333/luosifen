@@ -126,6 +126,14 @@ async function exercise(shopCount) {
     await wait(()=>orbitTarget()===startGrid,'return orbit')
     await tap('#modes [data-v="inspect"]')
     await wait(()=>document.querySelectorAll('#ingredients3d button:not([hidden])').length===6,'3D labels')
+    // Read the actual WebView boxes, not the runtime's first-frame estimates.
+    const labelsClear=()=>{
+      const boxes=Array.from(document.querySelectorAll('.pin:not([hidden]) span'),el=>el.getBoundingClientRect())
+      const bars=['header','#toolbar','.lens-controls','#tools','#detail'].map(q=>find(q).getBoundingClientRect())
+      return boxes.length===6&&boxes.every((r,i)=>r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&
+        ![...boxes.slice(i+1),...bars].some(b=>r.left<b.right&&b.left<r.right&&r.top<b.bottom&&b.top<r.bottom))
+    }
+    await wait(labelsClear,'all six ingredient labels clear of controls')
     await tap('#ingredients3d [data-v="ingredient:酸笋"]')
     await wait(()=>find('#detail .matches [data-v="南宁老友粉"]'),'bamboo relation')
     await tap('#detail [data-act="detail"]')
@@ -136,6 +144,7 @@ async function exercise(shopCount) {
     check(find('#percent').textContent==='120%','zoom retained')
     check(find('#modes [data-v="inspect"]').getAttribute('aria-pressed')==='true','inspect retained')
     await wait(()=>find('#ingredients3d:not([hidden]) [data-v="ingredient:酸笋"]')?.textContent==='Pickled bamboo','english ingredient')
+    await wait(labelsClear,'English labels clear after zoom and language change')
     await tap('#tools [data-act="pins"]')
     await wait(()=>find('#ingredients3d').hidden,'hide labels')
     await language('zh-TW','柳州螺螄粉')

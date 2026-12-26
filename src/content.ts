@@ -202,15 +202,15 @@ export function vesselInfo(d:Dish,native:boolean) {
 export function magnifier(d:Dish) {
   const v=vesselFor(d)
   return `<div class="lens-controls">
-    <button data-act="overview">${icon('back',16)}<span>${t('整碗')}</span></button>
+    <button data-act="overview" aria-label="${t('整碗')}" title="${t('整碗')}">${icon('back',16)}<span>${t('整碗')}</span></button>
     <button data-act="macro">${icon('search',16)}<span>${t('细看粉身')}</span></button>
     <div class="steps">
       <button data-act="step" data-v="-1" aria-label="${t('上一处')}" title="${t('上一处')}">${icon('right',18)}</button>
       <span role="status" aria-live="polite"><strong id="stop-title"></strong><small id="stop-count"></small></span>
       <button data-act="step" data-v="1" aria-label="${t('下一处')}" title="${t('下一处')}">${icon('right',18)}</button>
     </div>
-    <button data-act="vessel" title="${t('看碗身和用碗资料')}">${icon('bowl',17)}${t('看碗')}</button>
-    <button data-act="design" title="${t('用碗说明')}">${swatch(v)}<strong>${esc(vesselName(v))}</strong>${icon('info',16)}</button>
+    <button data-act="vessel" title="${t('看碗身和用碗资料')}" aria-label="${t('看碗')}">${icon('bowl',17)}<span>${t('看碗')}</span></button>
+    <button data-act="design" title="${t('用碗说明')} · ${esc(vesselName(v))}">${swatch(v)}<strong>${esc(vesselName(v))}</strong>${icon('info',16)}</button>
     <button data-act="bowls" title="${t('各地碗款')}" aria-label="${t('各地碗款')}">${icon('tiles',15)}<span>${t('碗谱')}</span></button>
   </div>`
 }
@@ -300,7 +300,7 @@ export function help() {
 
 export type Popup = 'province' | 'base' | 'more' | 'city'
 export function toolbar(f: Filter, open: Popup | '', catalog: boolean, previous: boolean) {
-  const trigger = (key: Popup, label: string, symbol: string, selected: boolean) => `<button class="filter-btn ${selected?'chosen':''}" data-act="popup" data-v="${key}" aria-expanded="${open===key}">${icon(symbol,17)}<span>${esc(label)}</span>${icon('down',13)}</button>`
+  const trigger = (key: Popup, label: string, symbol: string, selected: boolean) => `<button class="filter-btn ${selected?'chosen':''}" data-act="popup" data-v="${key}" title="${esc(label)}" aria-expanded="${open===key}">${icon(symbol,17)}<span>${esc(label)}</span>${icon('down',13)}</button>`
   const condensed = [f.family, f.method, f.taste, f.ingredient].filter(Boolean)
   const extra = condensed.length > 1 ? t('筛选') + ' · ' + condensed.length : condensed[0] ? term(condensed[0]) : t('更多筛选')
   return `<div class="filters">
@@ -308,7 +308,7 @@ export function toolbar(f: Filter, open: Popup | '', catalog: boolean, previous:
     ${trigger('province', f.city || f.province ? place(f.city || f.province!) : t('全国地区'), 'pin', !!f.province)}
     ${trigger('base', f.base ? term(f.base) : t('全部原料'), 'rice', !!f.base)}
     ${trigger('more',extra, 'filter', !!condensed.length)}
-    ${Object.values(f).some(Boolean)?`<button class="clear" data-act="clear">${icon('close',14)}${t('清空')}</button>`:''}
+    ${Object.values(f).some(Boolean)?`<button class="clear" data-act="clear" aria-label="${t('清空筛选')}" title="${t('清空筛选')}">${icon('close',16)}<span>${t('清空')}</span></button>`:''}
   </div><button class="shuffle" data-act="random" title="${t('从当前结果中随机选一碗')}">${icon('shuffle',17)}<span>${t('随机一碗')}</span></button>`
 }
 export function cityStrip(f: Filter, data: Dish[]) {
