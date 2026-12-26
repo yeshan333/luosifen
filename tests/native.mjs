@@ -7,6 +7,7 @@ import { resolve, join } from 'node:path'
 import { once } from 'node:events'
 
 import { served } from '../src/vessels.ts'
+import { publicOrigin } from '../src/intent.ts'
 
 const build = resolve(process.env.ATLAS_DESKTOP || '.threert/desktop')
 const bin = process.env.ATLAS_BINARY || join(build,'threert-hybrid')
@@ -15,6 +16,15 @@ const run = mkdtempSync(resolve('.artifacts/native-check-'))
 for (const name of ['runtime.js','_assets']) cpSync(join(build,name), join(run,name),{recursive:true,dereference:true})
 
 const waiter = function() {
+  // Intercept only the clipboard boundary in this isolated ThreeRT process.
+  // Leave the user's clipboard untouched and exercise both outcomes.
+  let writes=0
+  const capture=text=>{
+    console.log('ATLAS DRAFT '+text)
+    return ++writes===1?Promise.reject(new Error('Clipboard unavailable')):Promise.resolve()
+  }
+  navigator.clipboard.writeText=capture
+  if(navigator.clipboard.writeText!==capture)throw Error('Clipboard capture unavailable')
   const field = document.createElement('input')
   field.id = 'result-log'
   field.type = 'text'
@@ -37,9 +47,20 @@ async function exercise(shopCount) {
     field.value=msg
     field.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText',data:msg}))
   }
+  // ThreeRT defers frames but keeps input and timers alive when occluded.
+  // Count only visible time toward an interaction. The overall watchdog and
+  // all hit-test, zoom, frame and reset requirements remain in force.
+  const visible=async()=>{
+    const start=performance.now()
+    if(find('#result-log'))report('Waiting for visible window')
+    while(document.hidden && performance.now()-start<30000)await pause(100)
+    if(document.hidden)throw Error('ThreeRT window remained hidden for 30s')
+    return performance.now()-start
+  }
   const wait = async (fn,msg) => {
-    const limit=performance.now()+7000
+    let limit=performance.now()+7000
     while(performance.now()<limit) {
+      if(document.hidden){limit+=await visible();continue}
       if (fn()) return
       await pause(30)
     }
@@ -50,12 +71,13 @@ async function exercise(shopCount) {
     // The WebView receives the diagram and controls through asynchronous patches.
     // Use the actual hit target, after the same element is reachable twice.
     let previous=null, lastTarget=''
-    const limit=performance.now()+7000
+    let limit=performance.now()+7000
     while(performance.now()<limit) {
+      if(document.hidden){previous=null;limit+=await visible();continue}
       const el=find(sel)
       el?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})
       await pause(35)
-      if (!el || find(sel)!==el || !el.isConnected) { previous=null; continue }
+      if (document.hidden || !el || find(sel)!==el || !el.isConnected) { previous=null; continue }
       const r=el.getBoundingClientRect()
       const x=r.left+r.width/2, y=r.top+r.height/2
       const target=document.elementFromPoint(x,y)
@@ -176,6 +198,13 @@ async function exercise(shopCount) {
     check(sameWindow===find('#points [data-v="桂林米粉"]'),'a size-neutral reflow replaced the click target')
     await tap('#points [data-v="桂林米粉"]')
     await wait(()=>title()==='桂林米粉','click new dish '+title())
+    await tap('#detail [data-act="share-x"]')
+    await wait(()=>find('#modal:not([hidden]) .copyable')?.textContent.startsWith('https://x.com/intent/tweet?'),'manual X draft')
+    report('MANUAL '+find('#modal .copyable').textContent)
+    await tap('#modal [data-act="dismiss"]')
+    await wait(()=>find('#modal[hidden]'),'close manual X draft')
+    await tap('#detail [data-act="share-x"]')
+    await wait(()=>find('#notice.visible')?.textContent==='已复制 X 发帖链接，请在浏览器中打开','copied X draft')
     await tap('[data-act="sources"]')
     await wait(()=>find('#modal:not([hidden]) [data-act="copy"]'),'reference window')
     await tap('[data-act="dismiss"]')
@@ -240,4 +269,12 @@ for (const size of process.argv.slice(2).length ? process.argv.slice(2) : ['1280
   const [code] = await once(child,'exit')
   assert.equal(code,0,log.slice(-1050))
   assert.match(log,/ATLAS PASS/)
+  const drafts=[...log.matchAll(/ATLAS DRAFT (\S+)/g)].map(m=>m[1])
+  assert.equal(drafts.length,2)
+  assert.equal(drafts[0],log.match(/ATLAS MANUAL (\S+)/)?.[1])
+  assert.equal(drafts[0],drafts[1])
+  const link=new URL(drafts[0])
+  assert.equal(link.origin+link.pathname,'https://x.com/intent/tweet')
+  assert.ok(link.searchParams.get('text').startsWith('桂林米粉 · 广西 · 桂林'))
+  assert.equal(link.searchParams.get('url'),publicOrigin+'/s/zh-cn/guilinmifen/')
 }

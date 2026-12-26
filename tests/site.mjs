@@ -2,19 +2,33 @@
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { createReadStream } from 'node:fs'
-import { mkdir, readdir, stat } from 'node:fs/promises'
+import { lstat, mkdir, readdir, stat } from 'node:fs/promises'
 import { extname, join } from 'node:path'
 import { once } from 'node:events'
 import { headless } from '../scripts/chrome.mjs'
+import { checkCards, checkSharing, checkOfflineSharing } from './sharing.mjs'
 
 const root='dist/site'
-const files=(await readdir(root,{recursive:true})).sort()
+// The Surge CLI records these paths locally after a successful upload.
+// Keep them off the development server and check the deployed result below.
+const metadata=['CNAME','.surge/base.json']
+const files=[]
 const formats={'.mp4':'video/mp4','.webm':'video/webm','.js':'text/javascript','.html':'text/html','.webp':'image/webp',
-  '.woff2':'font/woff2','.json':'application/json','.txt':'text/plain','.css':'text/css','.svg':'image/svg+xml'}
-const media=files.includes('tour/index.html')
-for (const file of files){
-  assert.ok(!file.startsWith('.') && (file==='assets'||file==='tour'||formats[extname(file)]),'意外发布文件 '+file)
+  '.woff2':'font/woff2','.json':'application/json','.txt':'text/plain','.css':'text/css','.svg':'image/svg+xml','.jpg':'image/jpeg'}
+for (const file of await readdir(root,{recursive:true})){
+  const info=await lstat(join(root,file))
+  if (info.isDirectory()){
+    assert.ok(['assets','tour','.surge','s','cards'].includes(file) ||
+      /^(s|tour)\/(zh-cn|zh-tw|en)(\/[a-z0-9]+)?$/.test(file),'意外目录 '+file)
+    continue
+  }
+  assert.ok(info.isFile(),'仅允许常规文件 '+file)
+  if(metadata.includes(file))continue
+  assert.ok(!file.split('/').some(p=>p.startsWith('.')) && formats[extname(file)],'意外发布文件 '+file)
+  files.push(file)
 }
+const media=files.includes('tour/index.html')
+await checkCards(root,media,files)
 const server=createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname.slice(1)
   const name=!path || path.endsWith('/')?path+'index.html':path
@@ -40,6 +54,11 @@ const browser=await headless()
 try {
   const errors=[],requests=[]
   const page=await browser.newPage({viewport:{width:1440,height:900}})
+  for(const name of metadata){
+    const response=await page.request.get(new URL(name,url).href,{maxRedirects:0})
+    assert.equal(response.status(),404,'本地 Surge 文件不应公开 '+name)
+  }
+  console.log('✓ CNAME 和 .surge/base.json 均未公开')
   const folder='.artifacts/'+(external?'live-site':'local-site')
   await mkdir(folder,{recursive:true})
   const photo=name=>page.screenshot({path:join(folder,name+'.png'),fullPage:true})
@@ -130,6 +149,8 @@ try {
     assert.equal(await page.locator('.design-card strong').textContent(),'滤粉双钢碗')
     console.log('✓ MP4 与 WebM 实际音频解码、8 个章节定位、切换语言保留进度、从视频返回融安滤粉双钢碗')
   }
+  await checkSharing(page,url,media,photo)
+  await checkOfflineSharing(browser)
   assert.deepEqual(errors,[])
   assert.deepEqual(requests.filter(u=>new URL(u).origin!==new URL(url).origin),[])
   console.log('✓ 网页与素材均来自本站，无加载错误')

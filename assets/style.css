@@ -141,6 +141,10 @@ kbd{font:12px/20px -apple-system,BlinkMacSystemFont,sans-serif;color:#948979;bor
 .description{margin-top:14px;line-height:1.87;letter-spacing:.025em;color:var(--text);font-size:clamp(14px,1.04vw,16px);text-align:justify}
 h3{font-size:15px;font-weight:600;letter-spacing:.045em;line-height:1.5}
 .ingredients{margin:18px 0 18px;padding-top:15px;border-top:1px solid var(--rule)}
+.ingredient-title,.share-x{display:flex;align-items:center;gap:6px}
+.ingredient-title{justify-content:space-between;flex-wrap:wrap}
+.share-x{color:var(--red);font-size:13px;font-weight:550;min-height:34px;margin:-6px -5px;padding:0 5px;border-radius:6px;text-decoration:none;white-space:nowrap}
+.share-x:hover{background:#f9ecdd}
 .chips,.choices,.province-strip{display:flex;flex-wrap:wrap;gap:7px}
 .chips{margin-top:10px;gap:6px}
 .chips button,.query-chip{color:#675845;background:#f5efe2;border:1px solid #ede4d3;border-radius:7px;display:inline-flex;align-items:center;font-size:13px;min-height:29px;line-height:1.4;padding:4px 7px}

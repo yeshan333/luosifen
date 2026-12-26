@@ -5,6 +5,7 @@ import { closeUp, stops, stopName, interpolate, type Lens } from './lens.ts'
 import { magnifier, nodeMarkup, regionList, wires } from './content.ts'
 import { arrange, eye, highAngle, incline, lowAngle, targets, type CameraView, type Mode, type Table } from './space.ts'
 import { icon } from './icons.ts'
+import { dishIntent } from './share.ts'
 import type { Dish } from './atlas.ts'
 
 type Contact = { x:number, y:number }
@@ -199,6 +200,7 @@ export class Viewport {
     }
   }
   get inDetail(){return !!this.lens}
+  get shareView(){return this.lens?.kind??this.mode}
   markIngredient(){
     const name=this.lens?.kind==='food'&&this.lens.index>0?
       stops(this.plan.focus.dish!,this.scene!.markers)[this.lens.index].name:undefined
@@ -210,6 +212,8 @@ export class Viewport {
     this.markIngredient()
     $('detail-aim').hidden=true
     document.documentElement.dataset.lens=this.lens?.kind??'whole'
+    const share=document.querySelector<HTMLAnchorElement>('#detail a.share-x')
+    if(share && this.plan.focus.dish)share.href=dishIntent(this.plan.focus.dish,this.shareView)
     $('ingredients3d').hidden=!this.table?.inspect || !this.pins || !!this.lens
     if(!this.table?.inspect)return
     $('lens').style.top=this.plan.box.top+'px'

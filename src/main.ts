@@ -7,6 +7,7 @@ import { icon } from './icons.ts'
 import { frame } from './layout.ts'
 import { native } from './scene.ts'
 import { Viewport } from './viewport.ts'
+import { dishIntent } from './share.ts'
 
 const $ = (id: string) => document.getElementById(id)!
 const show = (id: string, on: boolean) => { $(id).hidden = !on }
@@ -84,7 +85,7 @@ function renderPanel(keepScroll = false) {
       .sort((a,b)=>Number(samePlace(b))-Number(samePlace(a)))
     const suggestions = [...new Set([...paired,...list[0].samples.slice(0,2), ...list[2].samples,
       ...list[1].samples, ...list[0].samples.slice(2), ...list[3].samples,...list[4].samples])].slice(0,3)
-    el.innerHTML = detail(root, saved, suggestions)
+    el.innerHTML = detail(root, saved, suggestions, native, graph.shareView)
     graph.markIngredient()
   }
   el.scrollTop = offset
@@ -414,6 +415,14 @@ document.addEventListener('click',e=>{
     case 'pair': compare(byName.get(v)); break
     case 'pair-open': dismiss(); choose(byName.get(v)!); break
     case 'sources': dialog(t('资料出处'),sourceList(root,native)); break
+    case 'share-x': {
+      // ThreeRT's embedded view has no external browser launcher.
+      const url=dishIntent(root,graph.shareView)
+      const manual=()=>dialog(t('分享到 X'),`<p>${t('复制下方链接，在浏览器中打开即可编辑 X 帖子。')}</p><p class="copyable">${esc(url)}</p>`)
+      if(!navigator.clipboard?.writeText)manual()
+      else navigator.clipboard.writeText(url).then(()=>toast(t('已复制 X 发帖链接，请在浏览器中打开'))).catch(manual)
+      break
+    }
     case 'bowls':
     case 'collection': openGallery(); break
     case 'shelf': openGallery(v==='art');break

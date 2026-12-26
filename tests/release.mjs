@@ -4,6 +4,9 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, readdir, realpath, rm } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
+import { byName } from '../src/atlas.ts'
+import { designFor } from '../src/vessels.ts'
+import { publicOrigin } from '../src/intent.ts'
 
 const dist = resolve('dist')
 const read = async (...parts) => JSON.parse(await readFile(join(...parts),'utf8'))
@@ -83,7 +86,8 @@ for (const part of ['README.md','package.json','package-lock.json','data/i18n/di
   'threert.json','tsconfig.json','data/vessels.json','data/servings.json','assets/servings.webp','src/serveware.ts','assets/tableware.webp','assets/vessels.webp',
   'src/side.ts','src/overview.ts','docs/tableware.md','docs/guangxi-bowls.png','docs/liuzhou-bowls.png','scripts/vessels.mjs','scripts/tableware-scene.ts','scripts/tableware.mjs',
   'scripts/showcase.mjs','scripts/demo.mjs','scripts/score.mjs','scripts/film.mjs','scripts/site.mjs','tests/site.mjs','tests/vessels.mjs',
-  'site/index.html','site/tour.css','site/links.css','site/tour.js','LICENSE']) {
+  'src/share.ts','src/intent.ts','tests/native.mjs','tests/share.test.ts','tests/sharing.mjs','scripts/share-pages.mjs','scripts/card-scene.ts','scripts/cards.mjs',
+  'site/index.html','site/tour.css','site/links.css','site/chapters.js','site/tour.js','LICENSE']) {
   await check(at('src',part),resolve(part))
 }
 for(const poster of ['guangxi-bowls.png','liuzhou-bowls.png']){
@@ -93,10 +97,24 @@ const guide=await readFile(at('src','docs','tableware.md'),'utf8')
 const rows=guide.split('\n').filter(line=>line.startsWith('| '))
 const daily=(await read(at('src','data','servings.json'))).filter(v=>v.dish)
 const art=await read(at('src','data','vessels.json'))
+// The two Guilin rolled-rim bowls have identical names and references.
+// Match the actual destination, not just the first row with that name.
+const linked=rows.flatMap(row=>{
+  const link=row.match(/\[([^\]]+)\]\((https:\/\/[^ )]+\?view=vessel[^ )]*)\)/)
+  return link?[{row,label:link[1],url:new URL(link[2])}]:[]
+})
+assert.equal(linked.length,daily.length+art.length)
 for(const vessel of [...daily,...art]){
-  const row=rows.find(line=>line.includes('| '+vessel.name+' |')&&line.includes(']('+vessel.url+')'))
-  assert.ok(row,'碗谱缺少这一行或主来源不一致 '+vessel.name)
-  if(vessel.dish)assert.ok(row.includes('#'+vessel.dish+')'),vessel.dish+' 碗谱指向其他菜品')
+  const matches=linked.filter(({row,url})=>row.includes('| '+vessel.name+' |')&&row.includes(']('+vessel.url+')')
+    && url.searchParams.get('bowl')===(vessel.dish?null:'art'))
+  assert.equal(matches.length,1,'碗款、地址与来源必须唯一对应 '+vessel.name)
+  const [{row,label,url}]=matches
+  assert.equal(url.origin+url.pathname,publicOrigin+'/')
+  assert.equal(url.searchParams.get('view'),'vessel')
+  assert.equal(decodeURIComponent(url.hash.slice(1)),label)
+  assert.ok(byName.has(label),label)
+  if(vessel.dish)assert.equal(label,vessel.dish,vessel.dish+' 碗谱指向其他菜品')
+  else assert.equal(designFor(byName.get(label)).area,vessel.area,vessel.name+' 碗谱指向其他创作')
   for(const link of [vessel.photo,vessel.extra].filter(Boolean)){
     assert.ok(row.includes(']('+link+')'),vessel.name+' 碗谱缺少补充资料')
   }

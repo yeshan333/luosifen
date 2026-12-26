@@ -27,6 +27,8 @@ video{width:100%;height:auto;aspect-ratio:8/5;display:block;background:#e7dccb;b
 .credit svg{stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;width:18px;height:18px}
 .credit>span{gap:7px}
 .credit .downloads{gap:16px;font-size:13px}
+#share-x{display:inline-flex;align-items:center;gap:5px;color:var(--red);font-weight:600;min-height:36px;margin-block:-6px}
+#share-x svg{width:16px;height:16px;stroke-linejoin:round}
 a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
 ol{list-style:none;padding:0}
 .label{padding:0 0 11px;border-bottom:1px solid #b89570}

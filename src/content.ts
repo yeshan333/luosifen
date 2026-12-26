@@ -5,6 +5,7 @@ import {
 } from './atlas.ts'
 import { vessels, served, servingColumns, servingRows, servingTileIndex, vesselCategories, vesselKeywords, designFor, servingFor, vesselFor, type Vessel } from './vessels.ts'
 import { icon, logo } from './icons.ts'
+import { dishIntent } from './share.ts'
 import { controls, landmarks, type Layout, type Node } from './layout.ts'
 
 export const esc = (s: string) => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -214,9 +215,12 @@ export function magnifier(d:Dish) {
   </div>`
 }
 
-export function detail(d: Dish, saved: Set<string>, related: Dish[]) {
+export function detail(d: Dish, saved: Set<string>, related: Dish[], native=false, view='graph') {
   const featured = ['桂林米粉','南宁老友粉','蒙自过桥米线','重庆酸辣粉'].indexOf(d.name)
   const vessel=vesselFor(d)
+  const share=icon('share',15)+t('分享到 X')
+  const shareButton=native?`<button class="share-x" data-act="share-x">${share}</button>`:
+    `<a class="share-x" href="${esc(dishIntent(d,view))}" rel="noopener noreferrer" target="_blank">${share}</a>`
   const cover = d.name === '柳州螺蛳粉' || featured >= 0
   const image=vessel.dish?`<div class="cover special served-photo shop-photo" style="${servingTile(vessel,true)}" role="img" aria-label="${t('盛粉示意')} · ${esc(titleOf(d))} · ${esc(vesselName(vessel))}"></div>`:
     `<div class="cover ${cover?(featured<0?'special':'special plate-set p'+featured):''}" role="img" aria-label="${t('示意插画')} · ${cover?titleOf(d):t('同类粉食')}">${cover?'':art(d)}</div>`
@@ -233,7 +237,7 @@ export function detail(d: Dish, saved: Set<string>, related: Dish[]) {
     ${english()?`<p lang="zh-CN" class="original-name">${esc(d.name)}</p>`:''}
     <div class="metadata">${badge('base')}<i></i>${badge('method')}<i></i>${badge('taste')}</div>
     <p class="description">${esc(about(d))}</p>
-    <div class="ingredients"><h3>${t(d.method==='制粉'?'制粉原料':'常见配料')}</h3>
+    <div class="ingredients"><div class="ingredient-title"><h3>${t(d.method==='制粉'?'制粉原料':'常见配料')}</h3>${shareButton}</div>
       <div class="chips">${d.ingredients.map(a=>`<button data-act="relation" data-v="ingredient:${esc(a)}">${esc(term(a))}</button>`).join('')}</div>
     </div>
     <div class="record-actions">

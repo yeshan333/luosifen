@@ -31,6 +31,7 @@ const paths: Record<string, string> = {
   back: '<path d="m10 5-7 7 7 7M4 12h17"/>',
   go: '<path d="m14 5 7 7-7 7M20 12H3"/>',
   ext: '<path d="M14 4h6v6m0-6L10 14m-1-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+  share: '<path d="M12 15V3m-5 5 5-5 5 5M5 11H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9h-1"/>',
   plus: '<path d="M5 12h14m-7-7v14"/>',
   minus: '<path d="M5 12h14"/>',
   center: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.7"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/>',
