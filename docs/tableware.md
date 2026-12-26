@@ -6,15 +6,21 @@
 
 在「看碗」中拖动能看到口沿、碗腹和收底的轮廓。点碗名，可以读到选择这只碗的理由，或打开资料原文。在 ThreeRT 桌面版点击资料按钮可复制网址。碗谱支持按地名、粉名和碗名组合搜索。
 
-![柳州的宽底盆、桂林的收底碗、南宁的红线绿边碗，以及各自的粉身](guangxi-bowls.png)
+![柳州的浅弧盆、桂林的收底碗、南宁的红线绿边碗，以及各自的粉身](guangxi-bowls.png)
 
 ## 柳州为什么用铁盆
 
-[《在柳州》2025 年 3 月 31 日的报道](https://a.lzgd.com.cn/news/share_news.aspx?id=133456)采访了柳南区城站路一家炒螺蛳粉店，也走访了消毒餐具企业。报道提到柳州螺蛳粉店的不锈钢消毒碗覆盖率超过 90%。统计口径是消毒钢碗，不能解读成同一款宽底盆的占比。可以对照[中新网的柳州街头照片](https://www.chinanews.com.cn/sh/2025/03-09/10380299.shtml)，也可以读[柳州本地对「铁 piang」的介绍](https://v.gxnews.com.cn/a/21963942)。
+[《在柳州》2025 年 3 月 31 日的报道](https://a.lzgd.com.cn/news/share_news.aspx?id=133456)采访了柳南区城站路一家炒螺蛳粉店，也走访了消毒餐具企业。报道提到柳州螺蛳粉店的不锈钢消毒碗覆盖率超过 90%。统计口径是消毒钢碗，不能解读成同一款铁盆的占比。可以对照[中新网的柳州街头照片](https://www.chinanews.com.cn/sh/2025/03-09/10380299.shtml)，也可以读[柳州本地对「铁 piang」的介绍](https://v.gxnews.com.cn/a/21963942)。
 
-模型取街头能看到的宽底、近直壁、翻边不锈钢盆。柳州炒螺蛳粉有店内报道支持。干捞和牛杂两种借用同类店家的钢盆，标成「同类参照」。[螺蛳粉火锅](https://fenatlas.surge.sh/?view=vessel#柳州螺蛳粉火锅)另用汤锅。
+[拉堡粉店走访的末张用餐照](https://k.sina.cn/article_7879922979_1d5ae152301901q0re.html)拍到了铁盆的侧面。口沿薄而外翻，下半段的弧度更明显，盆底只占盆口宽度的一部分。图谱用这只盆作为造型参考，省去木托，保留卷边和压出的平底。模型的盆高约为口径的 28%，着桌处约为口径的 45%。这两个比例用于绘图，未对实物量尺。
 
-![市区螺蛳粉用宽底铁盆，融安滤粉配小碗汤，融水刮盆粉用钢碗](liuzhou-bowls.png)
+![相同机位拍摄的旧版高直壁盆和新版浅弧钢盆](liuzhou-basin.png)
+
+对照图取自 v2.3.0 和 v2.3.1 的简体离线版。在 1440 × 900 的窗口打开柳州螺蛳粉，进入「看碗」，按一次向下方向键，截取相同位置的盆身。
+
+柳州炒螺蛳粉有店内报道支持。干捞和牛杂两种借用同类店家的钢盆，标成「同类参照」。[螺蛳粉火锅](https://fenatlas.surge.sh/?view=vessel#柳州螺蛳粉火锅)另用汤锅。
+
+![拉堡粉店的螺蛳粉用浅弧铁盆，融安滤粉配小碗汤，融水刮盆粉用钢碗](liuzhou-bowls.png)
 
 [新华社的融安惠玲滤粉店实拍](https://difang.gmw.cn/gx/2026-03/26/content_38670562.htm)里，大小钢碗并排，旁边的小碗盛着葱花汤。换到[融水张氏刮盆粉](https://www.gxnews.com.cn/staticpages/20161122/newgx5833a8de-19375200.shtml)，薄铁盘用来蒸米皮，上桌时能看到卷边钢碗。这两例都只呈现照片里的店家做法。
 
@@ -40,7 +46,7 @@
 
 | 地方 | 打开三维档案 | 器形 | 依据 | 查阅原文 |
 | --- | --- | --- | --- | --- |
-| 柳州 | [柳州螺蛳粉](https://fenatlas.surge.sh/?view=vessel#柳州螺蛳粉) | 柳州铁盆 | 当地用法 | [资料](https://a.lzgd.com.cn/news/share_news.aspx?id=133456) · [图文](https://www.chinanews.com.cn/sh/2025/03-09/10380299.shtml) · [延伸](https://v.gxnews.com.cn/a/21963942) |
+| 柳州 | [柳州螺蛳粉](https://fenatlas.surge.sh/?view=vessel#柳州螺蛳粉) | 柳州铁盆 | 当地用法 | [资料](https://a.lzgd.com.cn/news/share_news.aspx?id=133456) · [图文](https://k.sina.cn/article_7879922979_1d5ae152301901q0re.html) · [延伸](https://v.gxnews.com.cn/a/21963942) |
 | 桂林 | [桂林米粉](https://fenatlas.surge.sh/?view=vessel#桂林米粉) | 桂林卷边钢碗 | 当地用法 | [资料](https://epaper.guilinlife.com/glrbh5/glrb/20260330/Articel02001NR.htm) · [图文](https://epaper.guilinlife.com/glrbh5/glrb/20260504/Articel01003NR.htm) |
 | 南宁 | [南宁老友粉](https://fenatlas.surge.sh/?view=vessel#南宁老友粉) | 红线绿边碗 | 图文实例 | [资料](https://v.gxnews.com.cn/a/21935225) |
 | 桂林 | [桂林马肉粉](https://fenatlas.surge.sh/?view=vessel#桂林马肉粉) | 马肉粉小盏 | 旧时吃法 | [资料](https://epaper.guilinlife.com/glrbh5/glrb/20250729/Page06BC.htm) |
@@ -179,8 +185,8 @@
 ## 怎样维护
 
 1. 优先查粉店出餐的图片、视频和地方报道，区分制作、拌料、盛装三种用途。按菜名在 [data/servings.json](../data/servings.json) 记录日常用碗。`kind` 取 `local`、`example`、`shop` 或 `historic`。`url`、`photo`、`extra` 分别用于主要证据、图文和相关报道。没有资料时不补造出处，保留 `generic` 回退。用碗说明和图案说明各有中英文，繁体随 `npm run locales` 生成。
-2. [src/vessels.ts](../src/vessels.ts) 的 `servingFor` 按粉名优先，再按吃法回退。[src/serveware.ts](../src/serveware.ts) 管理碗壁截面、足底高度、表面材质与相对比例。把资料补到[本页](tableware.md)，同步核对各种证据的数量。
+2. [src/vessels.ts](../src/vessels.ts) 的 `servingFor` 按粉名优先，再按吃法回退。[src/serveware.ts](../src/serveware.ts) 管理碗壁截面、足底高度、表面材质与相对比例。钢盆的器形分类统一保留为 `basin`，柳州四种粉另标 `profile = liuzhou`，以免和其他钢盆共用同一张空碗图。把资料补到[本页](tableware.md)，同步核对各种证据的数量。
 3. 创作单独放在 [data/vessels.json](../data/vessels.json)。广西按 `place` 第一个地市名取样，桂林市区干拌粉取 `桂林·卤粉`，其他地方按 `province`。器形见 [src/turning.ts](../src/turning.ts)，装饰由 [scripts/vessels.mjs](../scripts/vessels.mjs) 绘制。这个选择只保存在当前页面，每道粉独立。
-4. 在项目根目录执行 `npm ci`。改动日常器形、条目顺序、粉食几何或配料时，运行 `npm run servings`。它用 [三维场景](../scripts/tableware-scene.ts) 生成 [servings.webp](../assets/servings.webp)，每种器形只渲染一次空碗，每道有记录的粉另有一张盛粉图。先画空器，再画盛粉图，按视图实际顺序排版。脚本还会为 126 道没有用碗资料的粉食单独生成 [previews.webp](../assets/previews.webp)，以通用器形展示粉身，不计入日常用碗记录。重绘需要 `cwebp` 和 Chrome 或 Chromium，可用 `CHROME_BIN` 指定浏览器路径。
+4. 在项目根目录执行 `npm ci`。改动日常器形、条目顺序、粉食几何或配料时，运行 `npm run servings`。它用 [三维场景](../scripts/tableware-scene.ts) 生成 [servings.webp](../assets/servings.webp)，同一器形和轮廓只渲染一次空碗，每道有记录的粉另有一张盛粉图。先画空器，再画盛粉图，按视图实际顺序排版。脚本还会为 126 道没有用碗资料的粉食单独生成 [previews.webp](../assets/previews.webp)，以通用器形展示粉身，不计入日常用碗记录。重绘需要 `cwebp` 和 Chrome 或 Chromium，可用 `CHROME_BIN` 指定浏览器路径。
 5. 改动风物创作时运行 `npm run vessels`，额外需要 `rsvg-convert`。脚本重绘[环绕贴图](../assets/vessels.webp)、[创作缩略图](../assets/tableware.webp)及日常用碗图集。常规构建直接用已有 WebP。单文件网页将大图集直接嵌入样式规则，避免超长 CSS 变量被浏览器丢弃。
 6. `npm run verify` 校验数据与三语导出，离线点开碗谱并核对每个实例、两种缩略图和资料链接。`npm run showcase` 更新广西三碗和柳州三地对照图，`npm run demo` 更新操作视频。制作 ThreeRT 包和 Mac 桌面版见[使用说明](../README.md)。

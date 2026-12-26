@@ -1,18 +1,18 @@
 # 中国粉食图谱 · Fen Atlas
 
-**[在线逛图谱](https://fenatlas.surge.sh/) · [看配乐导览](https://fenatlas.surge.sh/tour/) · [繁體中文](https://fenatlas.surge.sh/?lang=zh-TW) · [English](https://fenatlas.surge.sh/?lang=en) · [离线下载](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/FenAtlas-web.zip) · [粉店用碗考据](docs/tableware.md)**
+**[在线逛图谱](https://fenatlas.surge.sh/) · [看配乐导览](https://fenatlas.surge.sh/tour/) · [繁體中文](https://fenatlas.surge.sh/?lang=zh-TW) · [English](https://fenatlas.surge.sh/?lang=en) · [离线下载](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/FenAtlas-web.zip) · [粉店用碗考据](docs/tableware.md)**
 
-从柳州螺蛳粉开始，点一下酸笋，看看哪些地方也用它。转到碗的侧面，比较柳州的宽底铁盆和桂林的卷边钢碗。
+从柳州螺蛳粉开始，点一下酸笋，看看哪些地方也用它。转到碗的侧面，比较柳州的浅弧铁盆和桂林的卷边钢碗。
 
 图谱收录 **692 条粉食档案**，覆盖 34 个省级地区。广西有 173 条，分布在全部 14 个地级市。支持简体中文、繁體中文和 English，可按地名、粉名、拼音和配料检索。
 
 [![中国粉食图谱，柳州螺蛳粉、配料与相关粉食](docs/atlas.png)](https://fenatlas.surge.sh/)
 
-**[Fen Atlas](https://fenatlas.surge.sh/?lang=en)** is a trilingual, interactive atlas of 692 Chinese rice noodle, starch noodle and related dishes. Explore by region, ingredients or cooking method. Download the [offline edition](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/FenAtlas-web.zip), open `index.html` and select English in the globe menu. Choose **Share on X** on a dish or video chapter to open an editable draft with a link in your language. Built with [ThreeRT](https://threert.dev/) and [Three.js](https://threejs.org/).
+**[Fen Atlas](https://fenatlas.surge.sh/?lang=en)** is a trilingual, interactive atlas of 692 Chinese rice noodle, starch noodle and related dishes. Explore by region, ingredients or cooking method. Download the [offline edition](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/FenAtlas-web.zip), open `index.html` and select English in the globe menu. Choose **Share on X** on a dish or video chapter to open an editable draft with a link in your language. Built with [ThreeRT](https://threert.dev/) and [Three.js](https://threejs.org/).
 
 ## 先逛一圈
 
-解压 [离线网页版](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/FenAtlas-web.zip)，双击其中的 `index.html` 即可浏览，不需要联网。Apple 芯片 Mac 也可以下载 [ThreeRT 桌面程序](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/FenAtlas-Desktop-macOS-arm64.zip)，解压后运行 `FenAtlas-Desktop/threert-hybrid`。请保留整个文件夹，桌面开发版仅在本机签名，未做 Apple 公证。
+解压 [离线网页版](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/FenAtlas-web.zip)，双击其中的 `index.html` 即可浏览，不需要联网。Apple 芯片 Mac 也可以下载 [ThreeRT 桌面程序](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/FenAtlas-Desktop-macOS-arm64.zip)，解压后运行 `FenAtlas-Desktop/threert-hybrid`。请保留整个文件夹，桌面开发版仅在本机签名，未做 Apple 公证。
 
 在线版点播放图标可以[观看约 46 秒的配乐导览](https://fenatlas.surge.sh/tour/)。在小屏上，点问号再选「观看演示视频」。导览分为八章，点击章节会从对应镜头播放。点「在图谱里看这一碗」即可打开相应档案。
 
@@ -34,7 +34,7 @@
 
 ![柳州螺蛳粉、桂林米粉和南宁老友粉的三维碗身、粉条及配料](docs/guangxi-bowls.png)
 
-[柳州螺蛳粉](https://fenatlas.surge.sh/?view=vessel#柳州螺蛳粉)用宽底、直壁、翻边的不锈钢盆。柳州人也叫它[「铁 piang」](https://v.gxnews.com.cn/a/21963942)。[《在柳州》2025 年 3 月 31 日的报道](https://a.lzgd.com.cn/news/share_news.aspx?id=133456)说，当地螺蛳粉店不锈钢消毒碗的覆盖率超过 90%。这一数字指不锈钢消毒碗，报道没有细分盆型。建模时另看了[店内的实拍](https://www.chinanews.com.cn/sh/2025/03-09/10380299.shtml)。
+[柳州螺蛳粉](https://fenatlas.surge.sh/?view=vessel#柳州螺蛳粉)的铁盆参照[拉堡粉店食客面前的那只钢盆](https://k.sina.cn/article_7879922979_1d5ae152301901q0re.html)。转到侧面，可以看到薄薄的翻边，盆壁往下收，靠近桌面时弯成一小片平底。柳州人也叫它[「铁 piang」](https://v.gxnews.com.cn/a/21963942)。[《在柳州》2025 年 3 月 31 日的报道](https://a.lzgd.com.cn/news/share_news.aspx?id=133456)说，当地螺蛳粉店不锈钢消毒碗的覆盖率超过 90%。这一数字指不锈钢消毒碗，报道没有细分盆型。另可对照[中新网的俯拍](https://www.chinanews.com.cn/sh/2025/03-09/10380299.shtml)看盆口。
 
 在柳州的县城里，用碗也有差别。[融安长安滤粉](https://fenatlas.surge.sh/?view=vessel#长安滤粉)依据[惠玲滤粉店的照片](https://difang.gmw.cn/gx/2026-03/26/content_38670562.htm)摆成一大一小两只钢碗，小碗装葱花汤。[融水刮盆粉](https://fenatlas.surge.sh/?view=vessel#融水刮盆粉)展示[张氏店里的吃法](https://www.gxnews.com.cn/staticpages/20161122/newgx5833a8de-19375200.shtml)，用薄铁盘蒸米皮，刮进钢碗后再加料。
 
@@ -44,7 +44,7 @@
 
 **风物创作**保留 48 款原创设计。点开碗名可切换，当前浏览期间只影响选中的那道粉。比如[柳江紫荆](https://fenatlas.surge.sh/?view=vessel&bowl=art#柳州螺蛳粉)的花纹取自江边的洋紫荆。查吃法时请看「粉店用碗」。
 
-[逛碗谱](https://fenatlas.surge.sh/?view=bowls) · [柳州三地](docs/liuzhou-bowls.png) · [广西三碗粉](docs/guangxi-bowls.png) · [68 例长图](docs/all-bowls.png) · [粉身微距](docs/macro.png) · [细看酸笋](docs/bamboo.png) · [逐碗查出处](docs/tableware.md)
+[逛碗谱](https://fenatlas.surge.sh/?view=bowls) · [铁盆改版前后](docs/liuzhou-basin.png) · [柳州三地](docs/liuzhou-bowls.png) · [广西三碗粉](docs/guangxi-bowls.png) · [68 例长图](docs/all-bowls.png) · [粉身微距](docs/macro.png) · [细看酸笋](docs/bamboo.png) · [逐碗查出处](docs/tableware.md)
 
 ### 跨语言查找
 
@@ -72,7 +72,7 @@
 
 广西包括南宁 26、桂林 20、梧州 14、贵港 13、钦州 12、玉林 12、河池 12、柳州 11、北海 11、防城港 10、崇左 10、百色 8、来宾 8、贺州 6。
 
-本版补入 119 条，其中广西 28 条。可从[马山生榨粉](https://fenatlas.surge.sh/?view=inspect#马山生榨粉)看它与蒲庙做法的区别，放大看[合浦乾江沙谷米](https://fenatlas.surge.sh/?view=food#乾江沙谷米)细小的红薯粉粒，或者转到云南，看看[雨露瓦片凉粉](https://fenatlas.surge.sh/?view=vessel#雨露瓦片凉粉)用的弧形瓦。
+v2.3.0 补入 119 条，其中广西 28 条。可从[马山生榨粉](https://fenatlas.surge.sh/?view=inspect#马山生榨粉)看它与蒲庙做法的区别，放大看[合浦乾江沙谷米](https://fenatlas.surge.sh/?view=food#乾江沙谷米)细小的红薯粉粒，或者转到云南，看看[雨露瓦片凉粉](https://fenatlas.surge.sh/?view=vessel#雨露瓦片凉粉)用的弧形瓦。
 
 按地方叫法、主要原料和成品形态分成 16 类，包括米粉、米线、河粉与粿条、粉干与排粉、粉丝、粉条与宽粉、粉皮与拉皮、卷粉与肠粉、凉粉、凉皮与酿皮、碗托与焖子、冰粉与甜粉、饵丝与米苔目、濑粉、粉汤和粉制小吃。收录了部分工艺相近的地方米食和淀粉小吃，以及以粉条、粉丝等为重要组成的地方菜。普通面条、调味粉和通用烘焙原料不在范围内。
 
@@ -94,18 +94,18 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [离线网页](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/FenAtlas-web.zip) | 单文件图谱、原始档案、三语关系图和许可说明。缺少 GPU 时可用平面视图 |
-| [静态站点](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/FenAtlas-site.zip) · [校验值](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/FenAtlas-site.zip.sha256) | 用于部署的完整网站，包含 MP4、WebM 和三语视频导览。解压后将包含 `index.html` 的目录交给静态服务器 |
-| [桌面版](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/FenAtlas-Desktop-macOS-arm64.zip) | Apple 芯片 Mac 的 ThreeRT 原生开发版 |
-| [ThreeRT 运行包](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/FenAtlas-ThreeRT.zip) | 含 `files.json`、`game.js`、`index.html`、素材与声明文件，需支持 hybrid 的 ThreeRT 宿主 |
-| [源码](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/FenAtlas-source.zip) | 源码、数据、配乐、文档与测试，不含 SDK、编译产物和依赖目录 |
-| [粉食档案](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/atlas.json) | 含 `dishes`、`sources` 和 `connections` |
-| [简体图谱](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/graph.json) · [繁體圖譜](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/graph.zh-TW.json) · [English](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/graph.en.json) | 2,983 个节点、8,431 条边。三语使用相同的节点和边标识 |
-| [视频 MP4](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/FenAtlas-3D.mp4) · [WebM](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/FenAtlas-3D.webm) | 1440 × 900，30 帧每秒，约 46 秒，含原创器乐配乐 |
-| [实机截图](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/FenAtlas-gallery.zip) | 25 张图，包含三语界面、手机分享、视频导览、微距、广西索引和两套碗谱 |
-| [SHA-256 校验表](https://github.com/yeshan333/luosifen/releases/download/v2.3.0/SHA256SUMS.txt) | 核对站点包以外的发布文件 |
+| [离线网页](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/FenAtlas-web.zip) | 单文件图谱、原始档案、三语关系图和许可说明。缺少 GPU 时可用平面视图 |
+| [静态站点](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/FenAtlas-site.zip) · [校验值](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/FenAtlas-site.zip.sha256) | 用于部署的完整网站，包含 MP4、WebM 和三语视频导览。解压后将包含 `index.html` 的目录交给静态服务器 |
+| [桌面版](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/FenAtlas-Desktop-macOS-arm64.zip) | Apple 芯片 Mac 的 ThreeRT 原生开发版 |
+| [ThreeRT 运行包](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/FenAtlas-ThreeRT.zip) | 含 `files.json`、`game.js`、`index.html`、素材与声明文件，需支持 hybrid 的 ThreeRT 宿主 |
+| [源码](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/FenAtlas-source.zip) | 源码、数据、配乐、文档与测试，不含 SDK、编译产物和依赖目录 |
+| [粉食档案](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/atlas.json) | 含 `dishes`、`sources` 和 `connections` |
+| [简体图谱](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/graph.json) · [繁體圖譜](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/graph.zh-TW.json) · [English](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/graph.en.json) | 2,983 个节点、8,431 条边。三语使用相同的节点和边标识 |
+| [视频 MP4](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/FenAtlas-3D.mp4) · [WebM](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/FenAtlas-3D.webm) | 1440 × 900，30 帧每秒，约 46 秒，含原创器乐配乐 |
+| [实机截图](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/FenAtlas-gallery.zip) | 25 张图，包含三语界面、手机分享、视频导览、微距、广西索引和两套碗谱 |
+| [SHA-256 校验表](https://github.com/yeshan333/luosifen/releases/download/v2.3.1/SHA256SUMS.txt) | 核对站点包以外的发布文件 |
 
-[data/servings.json](data/servings.json) 按粉名维护用碗记录。三份关系图均可沿 `粉食/柳州螺蛳粉` → `用碗资料` → `盛器/柳州螺蛳粉` 查到说明、依据类别、器形和原文链接。筛选 `shape = basin` 可查用宽底钢盆的记录。`references` 中的链接和粉食条目的来源分开统计。通用器形和 [data/vessels.json](data/vessels.json) 的风物创作都不产生盛器节点。
+[data/servings.json](data/servings.json) 按粉名维护用碗记录。三份关系图均可沿 `粉食/柳州螺蛳粉` → `用碗资料` → `盛器/柳州螺蛳粉` 查到说明、依据类别、器形和原文链接。筛选 `shape = basin` 可查钢盆。再筛选 `profile = liuzhou`，可以找出按拉堡实拍绘制的四款。`references` 中的链接和粉食条目的来源分开统计。通用器形和 [data/vessels.json](data/vessels.json) 的风物创作都不产生盛器节点。
 
 在 [data/dishes.json](data/dishes.json) 维护粉名、`province`、以 `·` 分层的 `place`、粉类、主原料、做法、口味、配料、别名、来源编号、插图编号及描述。在 [data/connections.json](data/connections.json) 维护 214 组直接对照。图谱的其余关系由 [src/atlas.ts](src/atlas.ts) 从条目字段生成。每个来源节点带原始网址，可以从 `粉食/柳州螺蛳粉` 沿 `参考资料` 边找到来源，或沿 `地方代表` 和 `位于` 追到市和省。节点的 `id` 唯一，边的 `from`、`to` 使用该编号。直接对照只在文件中存一条边，界面可从任一端进入。
 

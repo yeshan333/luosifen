@@ -1,11 +1,11 @@
-import { BoxGeometry, Color, DoubleSide, Float32BufferAttribute, LatheGeometry, MeshPhongMaterial, Vector2 } from 'three/webgpu'
+import { BoxGeometry, Color, CubicBezierCurve, DoubleSide, Float32BufferAttribute, LatheGeometry, MeshPhongMaterial, Vector2 } from 'three/webgpu'
 import type { Vessel } from './vessels.ts'
 
 // Shop vessels have their own cross sections. Dimensions are relative to
 // the serving, not measurements of an individual restaurant's tableware.
 const plates=new Set(['plate','flower','skyplate','lotus'])
 export const servingScale=(v:Vessel)=>v.kind==='art'?1:v.shape==='pair'?.644:v.shape==='teacup'?.765:v.shape==='earth'||v.shape==='large'?1.036:1
-export const baseLift=(v:Vessel)=>v.kind==='art'?0:plates.has(v.shape)?.365:v.shape==='tile'?.584:v.shape==='shallow'?.259:0
+export const baseLift=(v:Vessel)=>v.kind==='art'?0:v.profile==='liuzhou'?.202:plates.has(v.shape)?.365:v.shape==='tile'?.584:v.shape==='shallow'?.259:0
 
 export function shopFinishes(){
   const finish=(specular:string,shininess:number)=>new MeshPhongMaterial({vertexColors:true,side:DoubleSide,specular,shininess})
@@ -24,9 +24,30 @@ export function shopFinish(v:Vessel){
 
 type Row=[number,number,string?]
 const white='f6f5ee'
-function outline(shape:string):Row[]{
+// Sample the curve directly so a highlight moves smoothly over the turn.
+function press(fine:boolean,a:Row,b:Row,c:Row,d:Row):Row[]{
+  const point=([x,y]:Row)=>new Vector2(x,y)
+  const curve=new CubicBezierCurve(point(a),point(b),point(c),point(d))
+  return curve.getPoints(fine?88:12).map(p=>[p.x,p.y])
+}
+function outline(shape:string,fine:boolean):Row[]{
+  // Liuzhou, Labao shop, side view. A pressed sheet curls over a narrow
+  // flange, then follows a single continuous curve into the recessed base.
+  // Keep the wet edge at the same radius as the broth in food.ts.
+  if(shape==='liuzhou')return [
+    [.001,-.502],[.37,-.502],[.404,-.503],[.427,-.508],[.442,-.515],
+    [.455,-.517],[.485,-.517],[.501,-.514],[.512,-.507],[.52,-.497],
+    ...press(fine,[.537,-.489],[.803,-.432],[.894,-.322],[.974,.019]),
+    [.981,.033],[.992,.042],
+    [1.006,.047],[1.036,.05],[1.049,.049],[1.056,.044],[1.063,.044],
+    [1.071,.05],[1.075,.058],[1.074,.066],[1.069,.074],[1.058,.078],
+    [1.042,.079],[1.006,.076],[.981,.073],[.964,.067],[.951,.057],
+    [.942,.044],...press(fine,[.936,.025],[.858,-.285],[.77,-.404],[.527,-.452]),
+    [.494,-.456],
+    [.454,-.458],[.409,-.455],[.366,-.449],[.001,-.449]
+  ]
   if(shape==='basin'||shape==='canteen'||shape==='hotpot'){
-    // The pressed basin rests on a wide, flat bottom with a short shoulder.
+    // The other steel basins retain their wide, flat bottoms and short shoulders.
     // The wall of the Guilin bowl curves in much further under the rim.
     const wall:Row[]=shape==='canteen'?[
       [.001,-.686],[.405,-.686],[.426,-.696],[.443,-.718],[.481,-.719],
@@ -115,7 +136,7 @@ function outline(shape:string):Row[]{
   ]
 }
 const clamp=(n:number)=>Math.max(0,Math.min(1,n))
-function steel(angle:number,y:number,r:number,ny:number,inner:boolean){
+function steel(angle:number,y:number,r:number,ny:number,inner:boolean,curved:boolean){
   const reflect=(center:number,width:number)=>Math.exp(-width*(1-Math.cos(angle-center)))
   const bright=reflect(-.59,63)+.72*reflect(.29,38)+.86*reflect(1.32,110)+
     .6*reflect(-1.71,57)+.8*reflect(2.42,49)+.53*reflect(-2.86,34)
@@ -124,12 +145,15 @@ function steel(angle:number,y:number,r:number,ny:number,inner:boolean){
   const streak=.53*reflect(.34,810)+.43*reflect(-.42,1390)+.42*reflect(-1.18,720)+.41*reflect(1.7,270)+.46*reflect(-2.64,360)
   const seam=1-.56*reflect(-.04,206)-.65*reflect(.78,320)-.31*reflect(-.987,401)
   const brush=.009*Math.sin(814*y+1.2*Math.sin(11*angle))+.008*Math.cos(419*y+angle*6)
-  const bend=ny<-.2?.64-.21*Math.abs(ny):1
+  // The rounded belly reflects a progressively warmer, darker tabletop.
+  // A step in reflectance at one normal angle would draw a false seam.
+  const bend=curved?1-.75*clamp(-ny-.16):ny<-.2?.64-.21*Math.abs(ny):1
   const spec=y>.042&&r>.964?.28+.35*Math.cos(y*320+ny*1.6):0
   const edge=y>.04?.69:1
   const k=((sky+bright+streak)*bands+brush+spec)*seam
-  const f=Math.max(.044,k)*(.56+.48*clamp((y+.712)*7))*bend*edge
-  const warm=inner?.23*reflect(0,2):.14*clamp((-y-.39)*3.2)
+  const contact=curved?.34+.66*clamp((y+.516)*13):.56+.48*clamp((y+.712)*7)
+  const f=Math.max(.044,k)*contact*bend*edge
+  const warm=inner?.23*reflect(0,2):curved?.38*clamp((-y+.03)*2.3):.14*clamp((-y-.39)*3.2)
   return [f*(.89+warm),f*(.97-warm*.2),f*(1.08-warm*1.3)]
 }
 
@@ -156,13 +180,14 @@ export function tileBody(fine:boolean){
 }
 export function shopGeometry(fine:boolean,v:Vessel){
   if(v.shape==='tile')return tileBody(fine)
-  const metal=shopFinish(v)==='polished',profile=outline(v.shape==='pair'?'canteen':v.shape)
+  const metal=shopFinish(v)==='polished',pressed=v.profile==='liuzhou'
+  const profile=outline(v.shape==='pair'?'canteen':v.profile??v.shape,fine)
   const rows:Vector2[]=[],colors:Color[]=[]
   let tint=new Color('#'+(profile[0][2]??white))
   for(let i=0;i<profile.length;i++){
     const [r,y,c]=profile[i],last=profile[i-1]
     if(c)tint=new Color('#'+c)
-    const detail=fine&&(metal||v.shape==='speckle'||v.shape==='rust'||v.shape==='glass'||v.shape==='jar')
+    const detail=fine&&!pressed&&(metal||v.shape==='speckle'||v.shape==='rust'||v.shape==='glass'||v.shape==='jar')
     const count=detail&&last?Math.max(1,Math.ceil(Math.abs(y-last[1])/.009)):1
     for(let j=1;j<=count;j++){
       const a=j/count
@@ -170,13 +195,14 @@ export function shopGeometry(fine:boolean,v:Vessel){
       colors.push(tint)
     }
   }
+  const innerStart=pressed?rows.findIndex(p=>p.y>.07&&p.x>1):rows.length*.55
   const geometry=new LatheGeometry(rows,fine?192:56)
   const pos=geometry.getAttribute('position'),normal=geometry.getAttribute('normal')
   const paint:number[]=[]
   for(let i=0;i<pos.count;i++){
     const row=i%rows.length, {x:r,y}=rows[row],a=Math.atan2(pos.getX(i),pos.getZ(i))
     if(metal){
-      paint.push(...steel(a,y,r,normal.getY(i),row>rows.length*.55))
+      paint.push(...steel(a,y,r,normal.getY(i),row>innerStart,pressed))
       continue
     }
     if(v.shape==='lotus'||v.shape==='flower'){

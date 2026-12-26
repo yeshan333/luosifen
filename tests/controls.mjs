@@ -22,7 +22,7 @@ const ready=()=>page.evaluate(async()=>{
 const resize=async([width,height])=>{await page.setViewportSize({width,height});await ready()}
 const click=selector=>page.locator(selector).first().click()
 
-async function inspectControls({count,filtered=false,panned=false}){
+async function inspectControls({count,filtered=false,pinsOnly=false}){
   const $=selector=>document.querySelector(selector)
   const visible=selector=>[...document.querySelectorAll(selector)].filter(e=>e.offsetWidth&&e.offsetHeight)
   const rect=e=>e.getBoundingClientRect()
@@ -61,7 +61,7 @@ async function inspectControls({count,filtered=false,panned=false}){
       }
     }
   }
-  if(panned)return checkPins()
+  if(pinsOnly)return checkPins()
   if(filtered){
     const clear=$('.filters .clear')
     check(visible('.filters .chosen').length===3&&visible('.back-btn').length===1&&clear.offsetWidth,'未进入已筛选状态')
@@ -134,10 +134,34 @@ try{
       await page.keyboard.up('Shift')
       await ready()
       assert.ok(await left()>start+100,'拖动未实际移动标注')
-      await page.evaluate(inspectControls,{count,panned:true})
+      await page.evaluate(inspectControls,{count,pinsOnly:true})
     }
   }
   console.log('✓ 三语焦点框、碗名、微距计数及整碗标注，'+screens.length*cases.length+' 组')
+  // Below the stacked controls the full left column is available. Exercise
+  // the measured, two-line English label after a real zoom and locale swap.
+  await resize([960,540])
+  await page.goto(file+'?lang=zh-CN&view=inspect#'+encodeURIComponent('柳州螺蛳粉'))
+  await page.locator('#ingredients3d .pin span').first().waitFor()
+  await click('#tools [data-act="in"]')
+  // WKWebView on macOS measured a 161 px toolbar and a 148 px two-line
+  // label with enlarged text. Reproduce the occupied space in Chromium.
+  const enlarged=await page.addStyleTag({content:`
+    html[lang=en] .lens-controls{min-width:161px}
+    html[lang=en] .pin span{font-size:18px}
+  `})
+  await click('header [data-act="language"]')
+  await click('#languages [data-v="en"]')
+  await ready()
+  assert.equal(await page.locator('#percent').textContent(),'120%')
+  assert.equal(await page.locator('#ingredients3d [data-v="ingredient:酸笋"]').textContent(),'Pickled bamboo')
+  await page.evaluate(inspectControls,{count:6,pinsOnly:true})
+  const bamboo=await page.locator('#ingredients3d [data-v="ingredient:酸笋"] span').boundingBox()
+  const stacked=await page.locator('.lens-controls').boundingBox()
+  assert.ok(stacked.width>=161&&bamboo.width>=147&&bamboo.height>40,'应实际覆盖大字号换行')
+  assert.ok(bamboo.y>stacked.y+stacked.height&&bamboo.x<stacked.x+stacked.width,'工具栏下方可放标注')
+  await enlarged.evaluate(el=>el.remove())
+  console.log('✓ 960 × 540 放大到 120% 后切英语，六个配料标注完整且无遮挡')
   // The wide graph shows both recommendations needed to build a back stack.
   await resize([1440,900])
   await page.goto(file+'?lang=en&view=graph#'+encodeURIComponent('柳州螺蛳粉'))

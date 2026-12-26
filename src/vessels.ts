@@ -3,7 +3,7 @@ import service from '../data/servings.json' with {type:'json'}
 import type { Dish } from './atlas.ts'
 
 export type Vessel=typeof records[number]&{
-  index:number, kind:'art'|'local'|'example'|'historic'|'shop'|'generic', dish?:string, photo?:string, extra?:string
+  index:number, kind:'art'|'local'|'example'|'historic'|'shop'|'generic', dish?:string, photo?:string, extra?:string, profile?:string
 }
 export const vesselCategories={local:'当地用法',historic:'旧时吃法',example:'图文实例',shop:'同类参照',generic:'器形示意',art:'风物创作'} as const
 export function vesselKeywords(v:Vessel){
@@ -19,12 +19,14 @@ export const serviceWare:Vessel[]=service.map((entry,i)=>({
 export const served=serviceWare.filter(v=>v.dish)
 // Plain vessels are reused across dishes. Each unique shape is photographed
 // empty only once. The remaining tiles show the actual dish on that shape.
-export const emptyWare=[...new Map(serviceWare.map(v=>[v.shape,v])).values()]
+// A serving can share a category with another vessel but have a distinct rim and foot.
+const profileKey=(v:Vessel)=>v.profile??v.shape
+export const emptyWare=[...new Map(serviceWare.map(v=>[profileKey(v),v])).values()]
 export const servingTiles=[...emptyWare,...served]
 export const servingColumns=Math.ceil(Math.sqrt(servingTiles.length*30/46))
 export const servingRows=Math.ceil(servingTiles.length/servingColumns)
 export function servingTileIndex(v:Vessel,filled:boolean){
-  return filled&&v.dish?emptyWare.length+served.indexOf(v):emptyWare.findIndex(t=>t.shape===v.shape)
+  return filled&&v.dish?emptyWare.length+served.indexOf(v):emptyWare.findIndex(t=>profileKey(t)===profileKey(v))
 }
 const orders=new Map(served.map(v=>[v.dish,v]))
 const plain=new Map(serviceWare.filter(v=>v.kind==='generic').map(v=>[v.shape,v]))

@@ -108,7 +108,7 @@ try{
     assert.equal(await get('#detail .design-card strong').textContent(),bowl)
     assert.equal(await get('#detail .design-card span').textContent(),v.note)
     await checkTile('#detail .cover.served-photo',emptyWare.length+i)
-    await checkTile('.design-card i',emptyWare.findIndex(w=>w.shape===v.shape))
+    await checkTile('.design-card i',emptyWare.findIndex(w=>w.shape===v.shape&&w.profile===v.profile))
     const image=await page.screenshot({clip:{x:265,y:422,width:500,height:234},style:'#app{visibility:hidden!important}'})
     assert.ok(image.length>35000,name+' 模型缺失')
     await click('#lens [data-act=design]')

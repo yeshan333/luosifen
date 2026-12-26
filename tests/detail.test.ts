@@ -120,6 +120,7 @@ test('混合搜铁盆和三语图谱查到相同用碗记录，临时创作不�
       assert.equal(record.label,v.name)
       assert.equal(record.kind,v.kind)
       assert.equal(record.shape,v.shape)
+      assert.equal(record.profile,v.profile)
       assert.deepEqual(record.references,[v.url,v.photo,v.extra].filter(Boolean))
       assert.ok(links.some(e=>e.from==='粉食/'+v.dish&&e.to===id))
     }
@@ -129,6 +130,7 @@ test('混合搜铁盆和三语图谱查到相同用碗记录，临时创作不�
         const record=records.find(n=>n.id==='盛器/'+v.dish)!
         assert.equal(record.label,lang==='en'?v.english:traditional(v.name))
         assert.equal(record.description,lang==='en'?v.about:traditional(v.note))
+        assert.equal(record.profile,v.profile)
         assert.equal(record.category,graph.nodes.find(n=>n.id===record.id)!.category)
         assert.ok(record.categoryLabel)
         if(lang==='en')assert.doesNotMatch(String(record.categoryLabel),/\p{Script=Han}/u)
@@ -141,13 +143,14 @@ test('混合搜铁盆和三语图谱查到相同用碗记录，临时创作不�
   }finally{selectDesign(focus,false)}
 })
 
-test('日常用碗两档网格都贴合底座，铁盆宽底直壁翻边，桂林钢碗收底，档案图与盛粉图无串格',()=>{
+test('日常用碗两档网格落地，柳州收底盆与其他宽底盆各有翻边，桂林钢碗收底，档案图与盛粉图无串格',()=>{
   const cells=new Set<number>()
   for(const v of serviceWare){
     for(const filled of v.dish?[false,true]:[false]){
       const cell=servingTileIndex(v,filled)
       assert.ok(cell>=0&&cell<servingRows*servingColumns)
       assert.equal(servingTiles[cell].shape,v.shape)
+      assert.equal(servingTiles[cell].profile,v.profile)
       if(filled)assert.equal(servingTiles[cell].dish,v.dish)
       cells.add(cell)
     }
@@ -166,11 +169,12 @@ test('日常用碗两档网格都贴合底座，铁盆宽底直壁翻边，桂�
         let foot=0,wall=0,lip=0
         for(let i=0;i<p.count;i++){
           const r=Math.hypot(p.getX(i),p.getZ(i)),y=p.getY(i)
-          if(y<-.712)foot=Math.max(foot,r)
+          if(y<-.712+baseLift(v))foot=Math.max(foot,r)
           if(y<0)wall=Math.max(wall,r)
           if(y>.04)lip=Math.max(lip,r)
         }
-        assert.ok(v.shape==='basin'?foot>.75:foot<.51)
+        if(v.profile==='liuzhou')assert.ok(foot/lip>.40&&foot/lip<.5)
+        else assert.ok(v.shape==='basin'?foot>.75:foot<.51)
         assert.ok(lip>wall+.055)
         if(v.shape==='basin')assert.ok(lip>1.06&&wall<1)
       }
@@ -179,6 +183,46 @@ test('日常用碗两档网格都贴合底座，铁盆宽底直壁翻边，桂�
   }
   assert.equal(cells.size,servingTiles.length)
   assert.ok(servingScale(servingFor(dish('桂林马肉粉')))<servingScale(servingFor(dish('桂林米粉'))))
+})
+
+test('柳州四种粉共用弧壁铁盆，两档实物轮廓都从翻边平滑收到小平底，空碗与其他钢盆分格',()=>{
+  const local=['柳州螺蛳粉','柳州炒螺蛳粉','柳州干捞螺蛳粉','柳州牛杂螺蛳粉']
+  const ware=servingFor(dish(local[0]))
+  assert.deepEqual(served.filter(v=>v.profile==='liuzhou').map(v=>v.dish),local)
+  assert.match(ware.photo!,/article_7879922979_1d5ae152301901q0re/)
+  assert.doesNotMatch(ware.note,/直壁/)
+  const index=servingTileIndex(ware,false)
+  for(const name of local)assert.equal(servingTileIndex(servingFor(dish(name)),false),index)
+  for(const name of ['都安榨粉','桥圩鸭肉粉','哈尔滨大拉皮']){
+    const v=servingFor(dish(name))
+    assert.equal(v.shape,'basin')
+    assert.notEqual(servingTileIndex(v,false),index,name)
+  }
+  for(const fine of [false,true]){
+    const g=porcelainBody(fine,ware),p=g.getAttribute('position'),uv=g.getAttribute('uv')
+    let n=0
+    while(uv.getX(n)===uv.getX(0))n++
+    // The first revolution column contains both skins of the spun sheet.
+    const section=(y:number)=>{
+      const radii:number[]=[]
+      for(let i=1;i<n;i++){
+        const a=p.getY(i-1),b=p.getY(i)
+        if(y<Math.min(a,b)||y>=Math.max(a,b))continue
+        radii.push(p.getZ(i-1)+(p.getZ(i)-p.getZ(i-1))*(y-a)/(b-a))
+      }
+      assert.equal(radii.length,2,'内外壁在 '+y+' 高度各过一次')
+      assert.ok(radii[0]>radii[1]&&radii[0]-radii[1]<.12,'钢盆内外壁不能相交或过厚')
+      return radii
+    }
+    g.computeBoundingBox()
+    const bounds=g.boundingBox!,ratio=(bounds.max.y-bounds.min.y)/(bounds.max.x-bounds.min.x)
+    assert.ok(ratio>.25&&ratio<.30,'侧视应呈浅盆')
+    const [top,wet]=section(.025),[middle]=section(-.18),[lower]=section(-.355),[heel]=section(-.43)
+    assert.ok(wet<.946&&top>.946,'汤面的外缘在钢板厚度内')
+    assert.ok(top-middle>.045&&middle-lower>.085&&lower-heel>.075,'盆壁从口沿下方向内收，底部转弯更快')
+    assert.ok(bounds.max.x-top>.08,'翻边伸在盆壁之外')
+    g.dispose()
+  }
 })
 
 test('四个碗壁接缝的顶点与法线连续，大小两档网格只采样本地纹样，圈足落在托盘上',()=>{

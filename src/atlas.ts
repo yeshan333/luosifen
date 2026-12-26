@@ -336,6 +336,7 @@ export function exportGraph(data = dishes) {
     if(v.dish){
       edge(dish,'用碗资料',node('盛器',v.name,d.name,{
         category:vesselCategories[v.kind],kind:v.kind,shape:v.shape,description:v.note,
+        ...(v.profile?{profile:v.profile}:{}),
         references:[v.url,v.photo,v.extra].filter(Boolean)
       }))
     }

@@ -24,7 +24,7 @@ export class Viewport {
   private motion?:{from:View,start:Point,time:number}
   private pinData?:unknown
   private pinNodes:{node:HTMLElement,line:HTMLElement,width:number,height:number}[]=[]
-  private pinBounds?: {top:number,left:number,widest:number}
+  private pinBounds?: {top:number,left:number,controlsBottom:number,widest:number}
   private paused=false
   private ticking = false
   private contacts = new Map<number, Contact>()
@@ -369,6 +369,7 @@ export class Viewport {
       this.pinBounds={
         top:side?box.top:Math.max(box.top,rect.bottom+6),
         left:side?rect.right+6:6,
+        controlsBottom:rect.bottom+6,
         widest:Math.max(0,...this.pinNodes.map(p=>p.width))
       }
     }
@@ -380,7 +381,7 @@ export class Viewport {
     entries.sort((a,b)=>a.x-b.x)
     const mid=Math.ceil(entries.length/2)
     const {radius}=this.table
-    const {top,left,widest}=this.pinBounds
+    const {top,left,controlsBottom,widest}=this.pinBounds
     const bottom=this.plan.height-box.bottom
     // Keep two distinct columns even when the bowl is panned to the edge.
     const split=bound(eye.focusX,left+widest+3,box.left-9-widest)
@@ -396,10 +397,14 @@ export class Viewport {
       for(const [rank,p] of column.entries()){
         const {node,line,width,height}=p
         const offset=Math.max(Math.min(w*.39,radius*1.23),radius*.84+width/2)
-        const tx=side ? bound(eye.focusX+offset,split+3+width/2,box.left-6-width/2)
-                      : bound(eye.focusX-offset,left+width/2,split-3-width/2)
         const y=start+h*.524+(rank-(column.length-1)*.5)*step
         const ty=bound(y,cursor+height/2,bottom-remaining+height/2)
+        // A stacked toolbar only occupies the top rows. Pushing the lower
+        // labels in as well can put their centres on the ingredient itself,
+        // which suppresses the leader and hides the label at modest zoom.
+        const margin=ty-height/2>=controlsBottom?6:left
+        const tx=side ? bound(eye.focusX+offset,split+3+width/2,box.left-6-width/2)
+                      : bound(eye.focusX-offset,margin+width/2,split-3-width/2)
         cursor=ty+height/2+gap
         remaining-=height+gap
         node.hidden=near || Math.abs(tx-p.x)<14 || p.y<box.header || p.y>this.plan.height-box.bottom+28

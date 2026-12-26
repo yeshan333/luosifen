@@ -28,12 +28,15 @@ function base(){
   return wood.finish()
 }
 
-function penumbra() {
+function penumbra(pressed=false) {
   const g=new RingGeometry(.0001,1,64,25), position=g.getAttribute('position')
   const c=new Color('#552e14'), a:number[]=[]
   for(let i=0;i<position.count;i++){
     const d=Math.hypot(position.getX(i),position.getY(i))
-    const alpha=.39*Math.exp(-6*d*d)+.22*Math.exp(-2.4*d*d)*(1-d)
+    // A shallow steel foot touches the table around a ring. Keep its contact
+    // shadow dark through that ring and let it fade just outside the foot.
+    const alpha=pressed?.74*Math.exp(-64*Math.max(0,d-.463)**2):
+      .39*Math.exp(-6*d*d)+.22*Math.exp(-2.4*d*d)*(1-d)
     a.push(c.r,c.g,c.b,alpha)
   }
   g.setAttribute('color',new Float32BufferAttribute(a,4))
@@ -60,6 +63,7 @@ export class Stage {
   private vessels=new Map<number,BufferGeometry>()
   private coaster=base()
   private shade=penumbra()
+  private footShade=penumbra(true)
   private brown=new MeshBasicMaterial({transparent:true,vertexColors:true,depthWrite:false})
   private cache=new Map<string,Food>()
   private lines:BufferGeometry[]=[]
@@ -106,6 +110,9 @@ export class Stage {
     const holder=new Group()
     const design=vesselFor(d)
     const lift=baseLift(design), scale=servingScale(design)
+    // The pressed Liuzhou basin sits directly on its small steel foot.
+    const bare=design.profile==='liuzhou'
+    const floor=lift+(hero&&!bare?-.806:floorY)
     const key=design.index*2+Number(hero)
     if(!this.vessels.has(key))this.vessels.set(key,porcelainBody(hero,design))
     const body=new Mesh(this.vessels.get(key),this.surfaces[finishFor(design)])
@@ -131,25 +138,27 @@ export class Stage {
       this.current=scale===1?food:{...food,markers:food.markers.map(({name,point:[x,y,z]})=>({
         name,point:[(x+dx)*scale,y*scale,(z+dz)*scale]
       }))}
-      const rest=new Mesh(this.coaster,this.surfaces.base)
-      rest.position.y=lift
-      rest.scale.set(.864,1,.864)
-      holder.add(rest)
+      if(!bare){
+        const rest=new Mesh(this.coaster,this.surfaces.base)
+        rest.position.y=lift
+        rest.scale.set(.864,1,.864)
+        holder.add(rest)
+      }
       for(const radius of [1.052,1.085]){
         const g=new RingGeometry(radius,radius+(radius<1.07?.008:.003),140).rotateX(-Math.PI/2)
         const ring=new Mesh(g,this.color(radius<1.07?'#c47643':'#d9a975'))
-        ring.position.y=-.801+lift
+        ring.position.y=floor+(bare?-.003:.005)
         holder.add(ring)
         this.lines.push(g)
       }
     }
     const s=new Mesh(this.shade,this.brown)
     s.scale.setScalar(hero?1.62:1.29)
-    s.position.set(hero?.119:.162,(hero?-.811:floorY-.012)+lift,-.05)
+    s.position.set(hero?.119:.162,floor-(hero?.005:.012),-.05)
     s.renderOrder=-7
-    const contact=new Mesh(this.shade,this.brown)
-    contact.scale.setScalar(hero?1.33:.86)
-    contact.position.y=(hero?-.806:floorY)+lift
+    const contact=new Mesh(bare?this.footShade:this.shade,this.brown)
+    if(!bare)contact.scale.setScalar(hero?1.33:.86)
+    contact.position.y=floor
     contact.renderOrder=-6
     holder.add(s,contact)
     holder.position.set(point.x+dx*point.radius*scale,point.y,point.z+dz*point.radius*scale)
@@ -271,7 +280,7 @@ export class Stage {
     this.stock?.dispose()
     for(const item of [
       this.art.geometry,this.art.material as MeshBasicMaterial,...Object.values(this.surfaces), ...this.vessels.values(),
-      this.shade,this.brown,this.coaster,...this.lines,this.beads,...this.pen.values()
+      this.shade,this.footShade,this.brown,this.coaster,...this.lines,this.beads,...this.pen.values()
     ]) item.dispose()
     for(const {geometry} of this.cache.values())geometry.dispose()
     this.cache.clear()
