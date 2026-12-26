@@ -1,0 +1,15 @@
+{
+  "name": "中国粉食图谱",
+  "id": "cn.fenatlas.explorer",
+  "version": "2.1.0",
+  "build": 3,
+  "entry": "src/main.ts",
+  "html": "index.html",
+  "assets": "assets",
+  "input": {
+    "keyboard": { "needs": ["input.text", "input.pointer"] },
+    "touch": { "needs": ["input.touch"], "controls": "page" }
+  },
+  "resolution": 1080,
+  "renderer": "hybrid"
+}

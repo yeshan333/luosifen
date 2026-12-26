@@ -1,0 +1,16 @@
+node_modules/
+.tools/
+.threert/
+dist/
+.artifacts/
+.DS_Store
+*.log
+
+# Local sign-ins and publishing settings
+.env
+.env.*
+.netrc
+.surge/
+.npmrc
+*.pem
+*.key

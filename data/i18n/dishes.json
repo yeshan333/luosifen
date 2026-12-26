@@ -1,0 +1,2802 @@
+{
+  "柳州螺蛳粉": {
+    "title": "Liuzhou Luosifen",
+    "about": "River snails and marrow bones simmer into a broth sharpened by fermented bamboo shoots. Crisp tofu skin, peanuts and wood ear top round rice noodles before the cook pours over the chili-red broth.",
+    "short": "Luosifen"
+  },
+  "桂林米粉": {
+    "title": "Guilin Rice Noodles",
+    "about": "A staple of Guilin’s four classics, lucaifen pairs freshly blanched noodles with thin slices of braised beef and crispy pork belly. A small spoonful of spiced brine coats every strand as you toss.",
+    "short": "Guilin Mifen"
+  },
+  "南宁老友粉": {
+    "title": "Nanning Laoyoufen",
+    "about": "Pickled bamboo shoots, fermented black beans, garlic and chilies sizzle in the wok before broth and flat rice noodles go in. The smoky heat and tart broth cling to the ribbons in this Nanning “old friend” classic.",
+    "short": "Laoyoufen"
+  },
+  "宾阳酸粉": {
+    "title": "Binyang Sour Noodles",
+    "about": "A sweet vinegar dressing coats wide ribbons cut from steamed rice sheets. Char siu, crisp fried pork and pickled cucumber bring warm and cool, soft and crunchy bites together.",
+    "short": "Binyang Fen"
+  },
+  "长安滤粉": {
+    "title": "Chang’an Lüfen",
+    "about": "In Chang’an, Rong’an County, and nearby Rongshui, rice batter drips through a perforated sieve into boiling water. Short round noodles emerge, ready for broth and pickled greens."
+  },
+  "柳州炒螺蛳粉": {
+    "title": "Stir-Fried Luosifen",
+    "about": "The familiar toppings go into a hot wok. Sauce clings to the noodles and a seared aroma joins the unmistakable scent of pickled bamboo.",
+    "short": "Wok Luosifen"
+  },
+  "柳州干捞螺蛳粉": {
+    "title": "Dry-Tossed Luosifen",
+    "about": "Only a little sauce goes into this version. Mix the noodles and bamboo shoots first so the fried tofu skin and peanuts stay crisp until the last bite.",
+    "short": "Dry Luosifen"
+  },
+  "桂林马肉粉": {
+    "title": "Guilin Horse Meat Noodles",
+    "about": "One of Guilin’s four classics comes in a small bowl. Sweet, clear horse bone broth balances the salty slices of cured horse meat on fresh rice noodles.",
+    "short": "Horse Meat Fen"
+  },
+  "全州红油米粉": {
+    "title": "Quanzhou Chili Oil Noodles",
+    "about": "The first aroma comes from a spoonful of chili oil. Underneath, a slow broth of soybeans and pork bones pairs creamy beans with springy round noodles.",
+    "short": "Quanzhou Fen"
+  },
+  "全州凉拌红油粉": {
+    "title": "Quanzhou Cold Chili Noodles",
+    "about": "Freshly pressed noodles cool in water before being tossed with spiced brine, red oil and chopped braised meats. Crisp pork skin and tripe stand out in the cold version.",
+    "short": "Cold Chili Fen"
+  },
+  "荔浦凉拌叉烧粉": {
+    "title": "Lipu Char Siu Noodles",
+    "about": "Wide rice sheets soak up spiced brine and vinegar. Honey-glazed pork adds sweetness, with crushed peanuts, chili and minced garlic scattered between the folds.",
+    "short": "Lipu Char Siu"
+  },
+  "兴安黄豆酱米粉": {
+    "title": "Xing’an Soy Paste Noodles",
+    "about": "A thick soybean paste clings to the noodles in this traditional Xing’an pairing. Neighboring Quanzhou cooks the beans slowly into a broth instead.",
+    "short": "Xing’an Fen"
+  },
+  "桂林原汤粉": {
+    "title": "Guilin Clear Broth Noodles",
+    "about": "Another of Guilin’s four classics, yuantangfen combines fresh rice noodles and hot, delicate meat broth in every spoonful. The dry-tossed version uses only a splash of spiced brine.",
+    "short": "Yuantangfen"
+  },
+  "桂林白果老鸭粉": {
+    "title": "Guilin Duck & Ginkgo Noodles",
+    "about": "Ginkgo nuts from northern Guangxi cook with mature duck. The nuts have a tender, slightly sticky bite alongside the meat and fresh noodles in duck broth.",
+    "short": "Duck & Ginkgo"
+  },
+  "南宁生榨米粉": {
+    "title": "Nanning Shengzha Fen",
+    "about": "In Pumiao, a mild tang from fermented rice marks these noodles. The cook presses the dough straight into boiling water, lifts the strands as they set and serves them at once in broth.",
+    "short": "Shengzha Fen"
+  },
+  "南宁炒粉虫": {
+    "title": "Nanning Fried Fenchong",
+    "about": "Hand-rolled pieces of steamed rice dough taper at both ends. These plump little noodles are fried with shredded pork and onion, with wampee sauce for a fruity tang.",
+    "short": "Fenchong"
+  },
+  "南宁卷筒粉": {
+    "title": "Nanning Rice Rolls",
+    "about": "A thin layer of rice batter steams until it bubbles. The sheet wraps fried minced meat, long beans and preserved mustard, then gets cut into sections and dressed with sweet-tart wampee sauce.",
+    "short": "Rice Rolls"
+  },
+  "南宁干捞粉": {
+    "title": "Nanning Dry-Tossed Noodles",
+    "about": "Slick ribbons cut from steamed rice sheets meet shredded cucumber, crisp bean sprouts and char siu in a sweet and sour dressing.",
+    "short": "Nanning Ganlao"
+  },
+  "南宁粉饺": {
+    "title": "Nanning Rice Dumplings",
+    "about": "A thin rice wrapper folded around a savory meat filling turns translucent in the steamer. On Shuijie, tangy wampee sauce is a favorite dip.",
+    "short": "Nanning Fenjiao"
+  },
+  "隆安粉利": {
+    "title": "Long’an Fenli",
+    "about": "Steamed rice batter sets into firm logs. Slice and stir-fry with cured pork and green garlic, or cut small pieces for a sweet soup."
+  },
+  "武鸣生榨粉": {
+    "title": "Wuming Pressed Noodles",
+    "about": "Wuming gives fermented rice a fuller tang. Minced meat and sprouts top the fresh strands. Some makers also sun-dry the noodles for storage.",
+    "short": "Wuming Fen"
+  },
+  "马山黑山羊肉粉": {
+    "title": "Mashan Black Goat Noodles",
+    "about": "Skin-on pieces of local black goat have a tender chew next to the soft, broth-soaked noodles. Goat blood curd and intestines may also go into the soup.",
+    "short": "Mashan Goat"
+  },
+  "榃僧簸箕粉": {
+    "title": "Tanseng Basket Noodles",
+    "about": "In Tanseng village in Hengzhou, rice is ground on a stone mill. A turn of a woven bamboo tray spreads the batter into a single thin sheet for steaming.",
+    "short": "Basket Noodles"
+  },
+  "梧州牛腩粉": {
+    "title": "Wuzhou Brisket Ho Fun",
+    "about": "Wide, thin rice ribbons carry the flavor of slow-braised brisket when a ladleful of its juices goes into the hot broth.",
+    "short": "Brisket Ho Fun"
+  },
+  "梧州炒河粉": {
+    "title": "Wuzhou Fried Ho Fun",
+    "about": "Fresh, moist rice sheets cut into wide ribbons need a quick turn in a hot wok. The trick is to separate the strands while keeping them supple and intact.",
+    "short": "Fried Ho Fun"
+  },
+  "梧州猪杂粉": {
+    "title": "Wuzhou Pork Offal Ho Fun",
+    "about": "Smooth flat noodles meet the contrasting textures of pork offal in a light, hot broth, a familiar pairing in Wuzhou.",
+    "short": "Offal Ho Fun"
+  },
+  "京南米粉": {
+    "title": "Jingnan Rice Noodles",
+    "short": "Jingnan Fen",
+    "about": "Often stored dry in Cangwu, these noodles cook with fresh meat, dried shrimp and shiitake. Greens go in last, leaving a gentle rice fragrance."
+  },
+  "北海海鲜粉": {
+    "title": "Beihai Seafood Noodles",
+    "about": "Breakfast in Beihai can feature the day’s catch. Shrimp, shellfish and squid cook briefly in boiling stock, with shrimp oil carrying their sweetness to the surface.",
+    "short": "Beihai Seafood"
+  },
+  "侨港卷粉": {
+    "title": "Qiaogang Rice Rolls",
+    "about": "These Tanka rolls reflect food traditions on both sides of the China–Vietnam coast. A bamboo stick lifts the steamed sheet from white cloth, ready to fill and roll while hot.",
+    "short": "Qiaogang Rolls"
+  },
+  "北海猪脚粉": {
+    "title": "Beihai Pork Trotter Noodles",
+    "about": "In Beihai’s lanes, soft braised pork trotters sit over hot noodles. Their spiced juices slowly mingle with the soup.",
+    "short": "Beihai Trotter"
+  },
+  "防城卷粉": {
+    "title": "Fangcheng Rice Rolls",
+    "about": "Soaked rice is stone-ground and steamed in a tray. Minced meat, wood ear and shrimp go onto the thin sheet before the cook rolls it while hot.",
+    "short": "Fangcheng Rolls"
+  },
+  "东兴越南鸡肉粉": {
+    "title": "Dongxing Chicken Pho",
+    "about": "On the streets of Dongxing, Vietnamese-style chicken noodles come in chicken and pork bone broth. Lime or a dash of fish sauce brightens the steaming bowl.",
+    "short": "Chicken Pho"
+  },
+  "防城港海鲜粉": {
+    "title": "Fangchenggang Seafood Noodles",
+    "about": "Near the fishing harbor, fresh shrimp and squid often cover the rice noodles. Their sweet juices season each mouthful of soup.",
+    "short": "Harbor Seafood"
+  },
+  "钦州猪脚粉": {
+    "title": "Qinzhou Pork Trotter Noodles",
+    "about": "A glossy braised trotter crowns noodles in a clear stock of marrow bones and chicken. The skin stays springy, the tendons soften and the braising liquid seeps into the broth.",
+    "short": "Qinzhou Trotter"
+  },
+  "陆屋酸醋粉": {
+    "title": "Luwu Vinegar Noodles",
+    "about": "Local rice is ground and steamed into delicate sheets. A sharp vinegar dressing balances rich char siu or braised pork belly.",
+    "short": "Luwu Sour Fen"
+  },
+  "灵山烧鸭粉": {
+    "title": "Lingshan Roast Duck Noodles",
+    "about": "Slices of roast duck cover this street-side bowl. The noodles underneath catch the juices while the skin on top keeps its roasted aroma.",
+    "short": "Lingshan Duck"
+  },
+  "浦北炸肉粉": {
+    "title": "Pubei Crispy Pork Noodles",
+    "about": "Hot fried pork with a crisp crust meets cool, thin sheets of rice noodles and sweet-sour sauce. Locals also call it zharou dongfen.",
+    "short": "Pubei Crispy Pork"
+  },
+  "黄屋屯炒粉": {
+    "title": "Huangwutun Wok Noodles",
+    "about": "Lean pork, liver, intestine and sprouts flash-fry with rice noodles. Timing keeps the offal tender and the sprouts crunchy.",
+    "short": "Huangwutun Fen"
+  },
+  "玉林牛巴粉": {
+    "title": "Yulin Niuba Noodles",
+    "about": "Thin slices of local beef simmer with spices until deep brown. The chewy niuba releases its aroma slowly against soft rice noodles.",
+    "short": "Yulin Niuba"
+  },
+  "玉林生料粉": {
+    "title": "Yulin Shengliao Fen",
+    "about": "Fresh meat, pork liver and intestine are seasoned with rice wine and added in stages to cook just before serving. Flat noodles catch the delicate broth.",
+    "short": "Shengliao Fen"
+  },
+  "玉林牛腩粉": {
+    "title": "Yulin Brisket Noodles",
+    "about": "Sand ginger and dried citrus peel season seared, braised beef brisket. Separately simmered bone broth unites the topping and Yulin’s fine rice noodles.",
+    "short": "Yulin Brisket"
+  },
+  "博白白切粉": {
+    "title": "Bobai Plain-Cut Ho Fun",
+    "about": "In Bobai’s Hakka tradition, stone-ground rice batter steams into paper-thin Shahe sheets. A simple cut lets the aroma of local rice come through.",
+    "short": "Bobai Ho Fun"
+  },
+  "玉林槐花粉": {
+    "title": "Yulin Blossom Noodles",
+    "about": "Short golden strands slip through chilled brown sugar syrup. In summer, Yulin’s dessert shops serve noodles too.",
+    "short": "Blossom Fen"
+  },
+  "黄姚豆豉粉": {
+    "title": "Huangyao Black Bean Noodles",
+    "about": "Fermented beans simmer in the stock, which is poured over drained noodles, char siu and scallions. In Nanning’s laoyoufen the beans first sizzle in a wok.",
+    "short": "Huangyao Fen"
+  },
+  "昭平石磨粉": {
+    "title": "Zhaoping Stone-Milled Noodles",
+    "about": "Named for the stone mill that grinds the rice, these steamed sheets are cut into ribbons. Shops serve them in broth or with a dressing.",
+    "short": "Zhaoping Fen"
+  },
+  "罗秀米粉": {
+    "title": "Luoxiu Rice Noodles",
+    "about": "From Luoxiu in Guiping, these evenly fine dried noodles turn slightly translucent when cooked. Their springy strands stand up well to simmering.",
+    "short": "Luoxiu Mifen"
+  },
+  "桥圩鸭肉粉": {
+    "title": "Qiaoxu Duck Noodles",
+    "about": "One version uses plum duck. Plums, ginger and rice wine flavor the meat, leaving a hint of tart fruit in the soup long after the duck is gone.",
+    "short": "Qiaoxu Duck"
+  },
+  "东龙酸粉": {
+    "title": "Donglong Sour Noodles",
+    "about": "Pressed rice noodles are chilled and tossed with a sour dressing. Beef is roasted and then fried for a fragrant, chewy contrast to the cool strands.",
+    "short": "Donglong Fen"
+  },
+  "桂平猪脚粉": {
+    "title": "Guiping Pork Trotter Noodles",
+    "about": "A trotter cooks until the meat is tender and the skin retains its bounce. Local rice noodles and hot broth complete the bowl.",
+    "short": "Guiping Trotter"
+  },
+  "贵港烫粉": {
+    "title": "Guigang Blanched Noodles",
+    "about": "A stallholder briefly dips the noodles in hot water. Choosing duck offal, cured sausage or tofu skin from the counter is part of breakfast.",
+    "short": "Guigang Fen"
+  },
+  "贵港藕粉": {
+    "title": "Guigang Lotus Root Starch",
+    "about": "Hot water turns starch extracted from lotus roots into a translucent, thick pudding. Dahua’s similarly named han’oufen comes from edible canna.",
+    "short": "Lotus Root Fen"
+  },
+  "田阳烧鸭粉": {
+    "title": "Tianyang Roast Duck Noodles",
+    "about": "In the Youjiang valley, tender roast duck comes chopped over rice noodles. Eat the skin while it is crisp and leave the juices for the noodles at the bottom.",
+    "short": "Tianyang Duck"
+  },
+  "西林麻鸭粉": {
+    "title": "Xilin Duck Noodles",
+    "about": "Local mottled duck supplies both meat and broth. Street stalls pair it with rice noodles, while some packaged versions use noodles made from edible canna.",
+    "short": "Xilin Duck"
+  },
+  "靖西卷筒粉": {
+    "title": "Jingxi Rice Rolls",
+    "about": "Rice batter sets on taut steamer cloth. A bamboo blade brushed with peanut oil lifts the sheet for a fine filling, then rolls it into a tube while warm.",
+    "short": "Jingxi Rolls"
+  },
+  "平果卷粉": {
+    "title": "Pingguo Rice Rolls",
+    "about": "These large rolls often hold sprouts, long beans and minced meat. Finish with sweet-tart wampee sauce or extra chilies, as you like.",
+    "short": "Pingguo Rolls"
+  },
+  "河池鲜肉煮粉": {
+    "title": "Hechi Fresh Pork Noodles",
+    "about": "Cut rice noodles cook to order with pork, liver and intestine. Diners add pickled long beans, bracken shoots or fish mint root to taste.",
+    "short": "Hechi Pork"
+  },
+  "贡川榨粉": {
+    "title": "Gongchuan Pressed Noodles",
+    "about": "In Dahua County, thin strands pressed from rice dough are soft and faintly tart. They share the fragrance of fermented rice with Nanning shengzha fen.",
+    "short": "Gongchuan Fen"
+  },
+  "大化旱藕粉": {
+    "title": "Dahua Canna Noodles",
+    "about": "Han’ou here means edible canna. Starch extracted from its rhizomes makes translucent, slippery vermicelli whose texture comes through in a clear broth.",
+    "short": "Dahua Canna"
+  },
+  "都安榨粉": {
+    "title": "Du’an Pressed Noodles",
+    "about": "Faintly sour strands drop from the press into hot water. Meat or egg, bone broth and a choice of scallion, garlic and chili finish the bowl.",
+    "short": "Du’an Fen"
+  },
+  "罗城大头粉": {
+    "title": "Luocheng Datou Fen",
+    "about": "In Long’an town, cooks push rice dough through a perforated wooden board into boiling water. These short, thick, springy noodles go with meat, pickles and ground peanuts.",
+    "short": "Datou Fen"
+  },
+  "黄平吊烧粉": {
+    "title": "Huangping Roast Pork Noodles",
+    "about": "Cold cut noodles take chili oil, spiced brine and tangy tomato juice, with chopped beans and sprouts underneath. Warm slices of hanging-roast pork finish the dish.",
+    "short": "Huangping Fen"
+  },
+  "大湾米粉": {
+    "title": "Dawan Rice Noodles",
+    "about": "Dawan uses local Youzhan rice. Enjoy the noodles in soup at a breakfast stall, or dip them briefly in a small hot pot with pickled bamboo and chili.",
+    "short": "Dawan Mifen"
+  },
+  "来宾生榨煮粉": {
+    "title": "Laibin Fresh-Pressed Noodles",
+    "about": "Still warm from the press at the morning market, noodles go into a pot with lean pork, liver and greens. Soup and noodles pour over peanuts and pickled long beans.",
+    "short": "Laibin Fen"
+  },
+  "寺山牛肉粉": {
+    "title": "Sishan Beef Noodles",
+    "about": "In Laibin, the name Sishan calls to mind a breakfast bowl of local rice noodles in hot broth with a generous beef topping.",
+    "short": "Sishan Beef"
+  },
+  "迁江猪脚粉": {
+    "title": "Qianjiang Trotter Noodles",
+    "about": "Here the name of a town in Xingbin signals the topping. Qianjiang offers pork trotters, Sishan beef and Liangtang braised pork belly.",
+    "short": "Qianjiang Pork"
+  },
+  "良塘扣肉粉": {
+    "title": "Liangtang Pork Belly Noodles",
+    "about": "Thick slices of braised pork belly, once a banquet dish, top silky rice noodles for a rich Laibin breakfast.",
+    "short": "Liangtang Fen"
+  },
+  "东乡石磨粉": {
+    "title": "Dongxiang Stone-Milled Noodles",
+    "about": "Makers in Dongxiang, Wuxuan, still grind rice batter with stone mills. Each shop can give its own cut and dressing to the steamed sheets.",
+    "short": "Dongxiang Fen"
+  },
+  "天等鸡肉粉": {
+    "title": "Tiandeng Chicken Noodles",
+    "about": "Poached chicken tops thin rice ribbons in stock made from the bones. Squeeze in a lime and add pickled bamboo shoots for extra tang.",
+    "short": "Tiandeng Chicken"
+  },
+  "龙州鸡肉粉": {
+    "title": "Longzhou Chicken Noodles",
+    "about": "Local free-range chicken gives the broth its flavor. The cook blanches rice noodles in water first, then adds chicken broth, scallions and chili oil to taste.",
+    "short": "Longzhou Chicken"
+  },
+  "龙州生榨粉": {
+    "title": "Longzhou Pressed Noodles",
+    "about": "In Bansong, two people work a wooden press to push rice dough into boiling water. Perilla, pickled bamboo, chili and lemon can brighten the bowl.",
+    "short": "Longzhou Fen"
+  },
+  "龙州桄榔粉": {
+    "title": "Longzhou Palm Starch",
+    "about": "Pounded fishtail palm pith is washed and left to settle. The extracted starch makes a smooth pudding when stirred into hot water.",
+    "short": "Palm Starch"
+  },
+  "中渡干切粉": {
+    "title": "Zhongdu Dried Rice Ribbons",
+    "about": "Steamed sheets are cut and dried for easy storage and travel. Nearby Rong’an makes its lüfen by dripping rice batter through holes.",
+    "short": "Zhongdu Ribbons"
+  },
+  "横州酥肉粉": {
+    "title": "Hengzhou Fried Pork Noodles",
+    "about": "Freshly fried pork softens slowly in hot broth over flat noodles. Order the dry version with a little sour dressing to keep the crust crisp.",
+    "short": "Hengzhou Pork"
+  },
+  "南宁八珍粉": {
+    "title": "Nanning Eight Treasures",
+    "about": "Also called Baxian Fen, this bowl brings together squid, fish dumplings and sliced meat. Staggering their cooking times keeps the squid springy and the meat tender.",
+    "short": "Eight Treasures"
+  },
+  "岑溪石磨粉": {
+    "title": "Cenxi Stone-Milled Noodles",
+    "about": "Soaked rice is milled into batter, steamed in sheets and cut into strips. Their smooth, flat surfaces carry the dressing well.",
+    "short": "Cenxi Fen"
+  },
+  "桂林油茶粉": {
+    "title": "Guilin Oil Tea Noodles",
+    "about": "Some Guilin shops use Gongcheng oil tea as the broth. Local menus call this youcha tao fen, using the Gongcheng word tao for cooking in liquid.",
+    "short": "Oil Tea Fen"
+  },
+  "北海蟹仔粉": {
+    "title": "Beihai Crab Noodles",
+    "about": "For this Vietnamese-style Qiaogang bowl, small crabs are pounded for stock. Tomato lends a little acidity and golden crab paste tops the fine, soft rice noodles.",
+    "short": "Beihai Crab"
+  },
+  "蒲塘卷粉": {
+    "title": "Putang Rice Rolls",
+    "about": "White rice from Putang in Xingye steams into thin sheets. Roll them around char siu, shrimp and shiitake, then cut into sections.",
+    "short": "Putang Rolls"
+  },
+  "长沙米粉": {
+    "title": "Changsha Rice Noodles",
+    "about": "Steamed rice sheets are cut into flat strips, blanched and topped with slow-simmered shredded pork. A clear broth lets both the rice and meat come through.",
+    "short": "Changsha Fen"
+  },
+  "津市牛肉粉": {
+    "title": "Jinshi Beef Noodles",
+    "about": "Round noodles sit in spiced beef broth. Shredded or braised beef, tendon and offal each give the bowl a different bite.",
+    "short": "Jinshi Beef"
+  },
+  "衡阳鱼粉": {
+    "title": "Hengyang Fish Noodles",
+    "about": "Fish and marrow bones cook down to a milky broth. Red pepper and scallions garnish the noodles, unlike the broad slick of chili oil in Chenzhou.",
+    "short": "Hengyang Fish"
+  },
+  "栖凤渡鱼粉": {
+    "title": "Qifengdu Fish Noodles",
+    "about": "The cook simmers fish stock before adding the noodles. Push aside the red oil to find delicate white fish beneath. Chili heat gives way to a savory finish.",
+    "short": "Qifengdu Fish"
+  },
+  "醴陵炒粉": {
+    "title": "Liling Wok Noodles",
+    "about": "Locally made dried zhafen soaks before hitting the hot wok with egg, sprouts, chilies and scallions. The strands absorb the fragrant oil and stay springy.",
+    "short": "Liling Wok Fen"
+  },
+  "攸县米粉": {
+    "title": "Youxian Rice Noodles",
+    "about": "Youxian is known for the smooth bounce its makers give to rice noodles. In nearby Liling, it is the heat of the wok that defines the dish.",
+    "short": "Youxian Mifen"
+  },
+  "湘潭米粉": {
+    "title": "Xiangtan Rice Noodles",
+    "about": "A scallion pancake often comes with a street-side bowl in Xiangtan. Tear it into the broth so the crisp edges soak up the soup between bites of soft noodles.",
+    "short": "Xiangtan Fen"
+  },
+  "岳阳银鱼蛋皮粉": {
+    "title": "Yueyang Whitebait & Egg Noodles",
+    "about": "Tiny whitebait from Dongting Lake and yellow omelet ribbons stand out over flat rice noodles in a pale, delicate chicken broth.",
+    "short": "Yueyang Whitebait"
+  },
+  "岳阳鲫鱼粉": {
+    "title": "Yueyang Carp Noodles",
+    "about": "Rice noodles take up the flavor of crucian carp simmered in hot soup, another way the lake’s fish find their way into a Yueyang breakfast.",
+    "short": "Yueyang Carp"
+  },
+  "益阳炒码粉": {
+    "title": "Yiyang Wok-Topped Noodles",
+    "about": "Fresh pork, liver or scored kidney is stir-fried to order. Hot oil and a hint of smoke reach the waiting noodles with the topping.",
+    "short": "Yiyang Fen"
+  },
+  "邵阳米粉": {
+    "title": "Shaoyang Rice Noodles",
+    "about": "Local rice soaks and ferments before grinding. Drained batter is kneaded and pressed into springy round strands, the base for many local toppings.",
+    "short": "Shaoyang Fen"
+  },
+  "武冈铜鹅粉": {
+    "title": "Wugang Goose Noodles",
+    "about": "The local goose breed is called tong’e. Chunks of goose top Shaoyang-style rice noodles, with the broth carrying the meat’s flavor.",
+    "short": "Wugang Goose"
+  },
+  "芷江鸭肉粉": {
+    "title": "Zhijiang Duck Noodles",
+    "about": "Duck is fried and then stewed, and the cooking liquid becomes the soup. Crisp pickled radish cuts through the richness between bites.",
+    "short": "Zhijiang Duck"
+  },
+  "洪江鸭子粉": {
+    "title": "Hongjiang Duck Noodles",
+    "about": "A noodle shop can turn a single duck into a whole menu of toppings. Choose from meat, wings, feet and intestines for very different textures.",
+    "short": "Hongjiang Duck"
+  },
+  "沅陵猪脚粉": {
+    "title": "Yuanling Trotter Noodles",
+    "about": "Slow-braised, spiced pork trotters cover the noodles. Oil-bloomed chili, ginger, garlic and pepper add another layer of heat.",
+    "short": "Yuanling Fen"
+  },
+  "新晃锅巴粉": {
+    "title": "Xinhuang Griddled Noodles",
+    "about": "Rice batter cooks on a griddle before being cut into strips. Tiny pores hold the broth and seasonings while the edges keep a toasted aroma.",
+    "short": "Xinhuang Fen"
+  },
+  "通道香米烫锅粉": {
+    "title": "Tongdao Fragrant Rice Noodles",
+    "about": "This Dong specialty is tied to tasting the new harvest. Soaked, freshly harvested rice is milled and steamed into soft white noodles with a pronounced rice aroma.",
+    "short": "Tongdao Fen"
+  },
+  "永州砍肉粉": {
+    "title": "Yongzhou Chopped Pork Noodles",
+    "about": "The name captures the cook’s first move. Freshly chopped meat goes straight into bubbling marrow bone broth and comes to the table with rice noodles.",
+    "short": "Yongzhou Pork"
+  },
+  "青树坪米粉": {
+    "title": "Qingshuping Rice Noodles",
+    "about": "The test here is how well dried noodles spring back after soaking. They stand up to a long simmer and remain chewy under richly flavored toppings.",
+    "short": "Qingshuping Fen"
+  },
+  "新化向东街牛肉粉": {
+    "title": "Xiangdong Street Beef Noodles",
+    "about": "On Xiangdong Street in Xinhua, local beef simmers slowly in broth bright with chili oil. The chunks turn tender while the noodles keep their bite.",
+    "short": "Xinhua Beef"
+  },
+  "湘西米粉": {
+    "title": "Xiangxi Rice Noodles",
+    "about": "A little broth and plenty of topping cover springy round noodles. Pickled peppers, long beans and diced radish each bring their own crunch.",
+    "short": "Xiangxi Fen"
+  },
+  "慈利米粉": {
+    "title": "Cili Rice Noodles",
+    "about": "Cili noodle shops in Zhangjiajie set out small side dishes. Try raw garlic slices, fried mustard stem, dressed kelp or salted greens in camellia oil.",
+    "short": "Cili Mifen"
+  },
+  "南昌拌粉": {
+    "title": "Nanchang Tossed Noodles",
+    "about": "Fine rice noodles are blanched, quickly drained and tossed warm with sauce, chilies, peanuts and dried radish. A small crock of soup rounds out breakfast.",
+    "short": "Nanchang Fen"
+  },
+  "景德镇冷粉": {
+    "title": "Jingdezhen Cold Noodles",
+    "about": "These thick, round, chewy noodles take fermented black beans, scallions and chili sauce. Some shops briefly blanch the noodles before tossing, despite the name.",
+    "short": "Jingdezhen Fen"
+  },
+  "萍乡搓菜炒粉": {
+    "title": "Pingxiang Pickle Stir-Fry",
+    "about": "Finely chopped preserved greens called cuocai go into a hot wok with rice noodles. Their salty tang mingles with the chilies throughout.",
+    "short": "Pingxiang Fen"
+  },
+  "九江炒粉": {
+    "title": "Jiujiang Wok Noodles",
+    "about": "Soaked rice noodles need fierce heat and quick tossing. The mark of a good plate is distinct, springy strands cooked all the way through.",
+    "short": "Jiujiang Fen"
+  },
+  "水北腌粉": {
+    "title": "Shuibei Dressed Noodles",
+    "about": "Rinse fresh Xinqiao noodles in cool water and toss with seasonings. Finely cut tangerine peel, soybeans and cilantro give the dish its bright fragrance.",
+    "short": "Shuibei Fen"
+  },
+  "鹰潭牛肉粉": {
+    "title": "Yingtan Beef Noodles",
+    "about": "Near Yingtan South Station, beef and salty, spicy broth arrive together in the bowl. A sheen of chili oil clings to the strands.",
+    "short": "Yingtan Beef"
+  },
+  "安远三鲜粉": {
+    "title": "Anyuan Three Delicacies",
+    "about": "In Anyuan, rice noodles also go by the name fengan. Fresh pork liver, lean pork and small intestine poach in stock and flavor the fine noodles.",
+    "short": "Anyuan Trio"
+  },
+  "赣州客家牛肉粉": {
+    "title": "Ganzhou Hakka Beef Noodles",
+    "about": "Fine Hakka fengan soaks up beef broth beneath a beef topping. Beef is the dominant note here, in contrast to Anyuan’s three delicacies.",
+    "short": "Hakka Beef"
+  },
+  "铅山烫粉": {
+    "title": "Yanshan Blanched Noodles",
+    "about": "Thick, round noodles carry fine strips of tender pork and shiitake. Ginger and cilantro finish the bowl, easy to gather in one lift of the chopsticks.",
+    "short": "Yanshan Fen"
+  },
+  "上饶鳜鱼煮粉": {
+    "title": "Shangrao Mandarin Fish Noodles",
+    "about": "Mandarin fish cooks with rice noodles. Its flavor passes into the broth and then into the noodles, giving this Shangrao specialty a different base from Yanshan’s.",
+    "short": "Shangrao Fish"
+  },
+  "宜春扎粉": {
+    "title": "Yichun Zhafen",
+    "about": "The fine noodles dry in bundles. Soak and stir-fry them for supple, resilient strands that still smell of rice."
+  },
+  "峡江贡粉": {
+    "title": "Xiajiang Gongfen",
+    "about": "A dried rice noodle from Xiajiang, this Jiangxi specialty works equally well in a soup or a hot wok."
+  },
+  "抚州泡粉": {
+    "title": "Fuzhou Paofen",
+    "about": "In Fuzhou, Jiangxi, noodles are cooked ahead. A ladle of boiling broth reheats the long, fine strands for a light local breakfast."
+  },
+  "沙河粉": {
+    "title": "Shahe Ho Fun",
+    "about": "Near Shahe in Guangzhou, soaked late-season indica rice is milled, spread thin and steamed. The wide, smooth strips suit both soup and stir-frying."
+  },
+  "干炒牛河": {
+    "title": "Beef Chow Fun",
+    "about": "A very hot wok browns the wide rice noodles without tearing them. Beef, bean sprouts and scallions take on the soy seasoning, with no puddle of sauce left on the plate."
+  },
+  "西关布拉肠": {
+    "title": "Xiguan Cloth-Steamed Rolls",
+    "about": "Rice batter steams on cloth with shrimp or beef. Pulling up the cloth releases the sheet into a roll, finished with a little soy sauce.",
+    "short": "Xiguan Rolls"
+  },
+  "西关濑粉": {
+    "title": "Xiguan Laifen",
+    "about": "Short, thick noodles sit in a rich rice soup. Dried shrimp adds savor, pork cracklings add crunch and shiitake slowly releases its aroma."
+  },
+  "陈村粉": {
+    "title": "Chencun Rice Sheets",
+    "about": "Exceptionally thin steamed sheets fold into delicate pleats. When steamed alongside pork ribs, those folds catch the meat juices.",
+    "short": "Chencun Fen"
+  },
+  "厚街烧鹅濑粉": {
+    "title": "Houjie Roast Goose Laifen",
+    "about": "Local diners call it “golden goose and silver noodles.” Blanch the long white strands first, arrange the roast goose on top and pour over hot stock last.",
+    "short": "Goose Laifen"
+  },
+  "东莞方排粉": {
+    "title": "Dongguan Rice Squares",
+    "about": "Thread-fine rice noodles dry in compact square blocks for transport. Shilong’s fangpaifen also reflects the local history of machine-made noodles.",
+    "short": "Rice Squares"
+  },
+  "河源米粉": {
+    "title": "Heyuan Rice Vermicelli",
+    "about": "Known locally as misi, these fine noodles absorb broth without breaking easily. They work in breakfast soup and dry stir-fries alike.",
+    "short": "Heyuan Misi"
+  },
+  "新兴排米粉": {
+    "title": "Xinxing Dried Rice Noodles",
+    "about": "Rice and water are milled together. The batter is pressed and strained, formed into fine strands and dried in rows. The name “silver threads” describes their pale, delicate appearance.",
+    "short": "Silver Threads"
+  },
+  "德庆竹篙粉": {
+    "title": "Deqing Bamboo-Pole Noodles",
+    "about": "Traditionally, steamed rice sheets hang over bamboo poles to cool before cutting. The smooth ribbons carry a faint scent of bamboo.",
+    "short": "Bamboo-Pole Fen"
+  },
+  "潮州牛杂粿条": {
+    "title": "Chaozhou Beef Offal Kway Teow",
+    "about": "Thin steamed rice sheets cool before cutting. A spoonful combines sweet, clear broth, springy offal and supple kway teow.",
+    "short": "Offal Kway Teow"
+  },
+  "潮汕牛肉粿条": {
+    "title": "Chaoshan Beef Kway Teow",
+    "about": "Fresh beef slices poach briefly in hot broth before landing on fragrant rice strips. The tenderness of the meat takes center stage in this version.",
+    "short": "Beef Kway Teow"
+  },
+  "潮汕肠粉": {
+    "title": "Chaoshan Rice Rolls",
+    "about": "Rice sheets, meat and vegetables steam in stages for a fuller filling than in many Cantonese cloth rolls. A sprinkle of preserved radish and soy sauce finishes them.",
+    "short": "Chaoshan Rolls"
+  },
+  "西河老鼠粄": {
+    "title": "Xihe Mouse-Tail Noodles",
+    "about": "The short strands taper like mouse tails. In Xihe they can be drained, dressed with minced beef fried in fish sauce and scattered with scallions.",
+    "short": "Mouse-Tail Fen"
+  },
+  "阳江猪肠碌": {
+    "title": "Yangjiang Zhuchanglu",
+    "about": "The name refers to the roll’s resemblance to a piece of pork intestine. Rice sheets enclose stir-fried fillings, sometimes with flat noodles inside for a chewier second layer.",
+    "short": "Zhuchanglu"
+  },
+  "化州牛腩粉": {
+    "title": "Huazhou Brisket Noodles",
+    "about": "Both beef stock and fragrant peanut oil matter here. Brisket and its juices bathe the rice noodles, adding a nutty edge to the rich bowl.",
+    "short": "Huazhou Beef"
+  },
+  "徐闻腌粉": {
+    "title": "Xuwen Dressed Noodles",
+    "about": "Peanuts and pickled greens join the rice noodles. Yan here means tossing them in seasoning, a usage also heard across the strait in Hainan.",
+    "short": "Xuwen Yanfen"
+  },
+  "吴川烂镬炒粉": {
+    "title": "Wuchuan Iron-Wok Noodles",
+    "about": "In Powei village, Meilu, a specially made iron wok brings together roast pork fat and the sweetness of seafood. The rice noodles carry both flavors.",
+    "short": "Wuchuan Wok Fen"
+  },
+  "海南粉": {
+    "title": "Hainan Rice Noodles",
+    "about": "Thick gravy pours over bean sprouts, shredded pork, peanuts and pickled bamboo shoots. Toss while hot so the fine rice noodles take up the sauce.",
+    "short": "Hainan Fen"
+  },
+  "抱罗粉": {
+    "title": "Baoluo Noodles",
+    "about": "Thicker than Hainan fen, these translucent strands have a springy bite. A slowly sweetened bone broth meets Jinshan beef jerky, peanuts and pickled shoots. There is also a dry version."
+  },
+  "后安粉": {
+    "title": "Hou’an Noodles",
+    "about": "Thin, flat noodles lie in milky pork bone broth with a golden sheen. Add pork intestine, lean meat or egg, then a last dusting of pepper and scallions."
+  },
+  "陵水酸粉": {
+    "title": "Lingshui Sour Noodles",
+    "about": "Squid, fish cakes and beef jerky share a bed of fine rice noodles. Sweet-sour gravy coats the strands, peanuts add crunch and chili heat follows.",
+    "short": "Lingshui Fen"
+  },
+  "港门粉": {
+    "title": "Gangmen Seafood Noodles",
+    "about": "Sea fish and sea snails make a delicate broth for white noodles, scallions, sprouts and golden shrimp cakes. Alternate sips of soup and bites of fritter for a Sanya breakfast.",
+    "short": "Gangmen Fen"
+  },
+  "甲子腌粉": {
+    "title": "Jiazi Dressed Noodles",
+    "about": "Thick rice noodles take beef jerky, crisp fried bits and pickles. Ground sesame and peanut oil bind the dressing. A soup version is also served.",
+    "short": "Jiazi Yanfen"
+  },
+  "儋州米烂": {
+    "title": "Danzhou Milan",
+    "about": "Milan are fine local rice noodles. In Changpo, fried dried shrimp and dried squid give the soft strands a savory lift alongside long beans and crushed peanuts."
+  },
+  "黄流酷粉": {
+    "title": "Huangliu Kufen",
+    "about": "This is a hot noodle dish. The cook blanches rice noodles in a strainer, adds tiny shrimp, fish cake, peanuts and pickles, then adds sauce and broth for tossing."
+  },
+  "铺前糟粕醋粉": {
+    "title": "Puqian Lees Vinegar Noodles",
+    "about": "Rice wine lees undergo a second fermentation to yield the tart vinegar behind this broth. Rice noodles, seaweed and seafood share its sharp first sip.",
+    "short": "Puqian Fen"
+  },
+  "枫木腌粉": {
+    "title": "Fengmu Dressed Noodles",
+    "about": "Hainan fen evolved into a local yanfen in Fengmu. Toss in hot gravy and toppings so the sauce coats each strand but leaves the noodles easy to separate.",
+    "short": "Fengmu Yanfen"
+  },
+  "崖州酸粉": {
+    "title": "Yazhou Sour Noodles",
+    "about": "Fermentation during noodle making gives Yazhou fen its tang. Sanya recognizes the craft as local heritage. Lingshui gets its acidity from a sweet-sour dressing.",
+    "short": "Yazhou Fen"
+  },
+  "嘉积牛腩粉": {
+    "title": "Jiaji Brisket Noodles",
+    "about": "In Jiaji, Qionghai, braised brisket tops the bowl. Its cooking juices blend into hot broth that quickly soaks into the noodles.",
+    "short": "Jiaji Beef"
+  },
+  "蒙自过桥米线": {
+    "title": "Mengzi Crossing-the-Bridge Noodles",
+    "about": "A film of chicken fat floats on steaming stock. Thin slices of meat and vegetables arrive on separate plates and cook in the broth at the table. The rice noodles slide in last.",
+    "short": "Bridge Mixian"
+  },
+  "昆明小锅米线": {
+    "title": "Kunming Small-Pot Mixian",
+    "about": "One pot makes one bowl. Minced meat and pickled greens flavor the broth before the rice noodles go in. Chives and pea shoots wilt at the very end.",
+    "short": "Small-Pot Mixian"
+  },
+  "昆明豆花米线": {
+    "title": "Kunming Tofu Mixian",
+    "about": "Silken tofu covers Guandu rice noodles beneath a spoonful of aged bean paste or minced pork sauce. A gentle toss breaks the tofu into soft flakes that cling to each strand.",
+    "short": "Tofu Mixian"
+  },
+  "老昆明炒米线": {
+    "title": "Old Kunming Fried Mixian",
+    "about": "Even strands of rice noodles hit a hot wok with vegetables and seasoning. Searing adds a toasted note to the rice aroma familiar from small-pot mixian.",
+    "short": "Fried Mixian"
+  },
+  "玉溪鳝鱼米线": {
+    "title": "Yuxi Eel Mixian",
+    "about": "Chili and Sichuan pepper oils bring out the flavor of eel in soup. Mint, chives and cilantro give the red broth a cool, herbal finish."
+  },
+  "玉溪凉米线": {
+    "title": "Yuxi Cold Mixian",
+    "about": "Cool white rice noodles take vinegar, soy sauce, garlic water, chili crisp and ground peanuts. Chives add a fresh note to the sweet-sour dressing."
+  },
+  "玉溪扒猪脚米线": {
+    "title": "Yuxi Pork Trotter Mixian",
+    "about": "Long cooking softens the skin and meat of a pork trotter. Small pieces and their rich juices complement the slippery rice noodles.",
+    "short": "Trotter Mixian"
+  },
+  "过手米线": {
+    "title": "Achang Palm-Served Mixian",
+    "about": "Rest a small nest of noodles on your palm, add meat sauce and vegetables and eat it in one bite. A bowl of dried radish soup often accompanies this Achang dish.",
+    "short": "Palm Mixian"
+  },
+  "大理凉鸡米线": {
+    "title": "Dali Cold Chicken Mixian",
+    "about": "Shredded cold chicken meets blanched sprouts and chives. Sweet-sour dressing and crushed walnuts or peanuts make the noodles both refreshing and rich.",
+    "short": "Dali Chicken"
+  },
+  "巍山耙肉饵丝": {
+    "title": "Weishan Braised Pork Ersi",
+    "about": "Pounded rice cakes are sliced into strips and served with meat tender enough to pull apart. Ersi are flatter and chewier than ordinary mixian.",
+    "short": "Weishan Ersi"
+  },
+  "曲靖蒸饵丝": {
+    "title": "Qujing Steamed Ersi",
+    "about": "Cylinders of rice cake are cut into fine strips, steamed until soft, shaken loose and dressed while hot. This method keeps a different chew from Weishan’s soup version.",
+    "short": "Qujing Ersi"
+  },
+  "建水草芽米线": {
+    "title": "Jianshui Cattail Mixian",
+    "about": "Caoya are tender shoots of an aquatic cattail. Even after a dip in the hot soup, the short pieces stay crisp against the soft noodles.",
+    "short": "Cattail Mixian"
+  },
+  "建水肠旺米线": {
+    "title": "Jianshui Changwang Mixian",
+    "about": "Chang refers to pork intestine and wang to blood curd. The three textures fit into one bowl, with slippery noodles, chewy intestine and very tender curd.",
+    "short": "Jianshui Offal"
+  },
+  "河口小卷粉": {
+    "title": "Hekou Mini Rice Rolls",
+    "about": "Thin rice sheets wrap a filling in these small Vietnamese-style rolls from the border town of Hekou. Compare the similar rolls of Qiaogang in Beihai.",
+    "short": "Hekou Rolls"
+  },
+  "文山汆肉米线": {
+    "title": "Wenshan Poached Pork Mixian",
+    "about": "Pork bones and pea sprouts make a clear broth that poaches thin slices of meat. Celery, chives and chili oil season the noodles.",
+    "short": "Wenshan Pork"
+  },
+  "文山焖鸡米线": {
+    "title": "Wenshan Braised Chicken Mixian",
+    "about": "Chicken braises ahead of time and goes over the rice noodles with its sauce. Most of the cooking happens earlier than in Wenshan’s poached pork version.",
+    "short": "Braised Chicken"
+  },
+  "保山稀豆粉米线": {
+    "title": "Baoshan Pea Cream Mixian",
+    "about": "Ground peas cook into a smooth, pourable cream. Spooned hot over noodles, it holds the seasoned oil especially well. Lift from the bottom to mix.",
+    "short": "Pea Mixian"
+  },
+  "昌宁大烧米线": {
+    "title": "Changning Roast Pork Mixian",
+    "about": "Slices of skin-on dashao roast pork cover the hot noodles. Their rich juices seep gradually into the soup.",
+    "short": "Dashao Mixian"
+  },
+  "保山熏肉凉米线": {
+    "title": "Baoshan Smoked Pork Mixian",
+    "about": "Thinly cut smoked meat is tossed with cool noodles in this Baoshan pairing. The noodles taste light and the smoke lingers.",
+    "short": "Smoked Mixian"
+  },
+  "丽江鸡豆凉粉": {
+    "title": "Lijiang Chickpea Jelly",
+    "about": "Naxi cooks soak, grind and simmer local jidou. The mixture cools into dark gray jelly. The character for chicken in the name is part of the local name for the bean.",
+    "short": "Chickpea Jelly"
+  },
+  "普洱老仓醋米线": {
+    "title": "Pu’er Aged Vinegar Mixian",
+    "about": "Local Laocang vinegar accompanies hot rice noodles. Some shops serve a vinegar drink with red rice noodles, while others stir it into rich soup for a bright finish.",
+    "short": "Vinegar Mixian"
+  },
+  "撒撇米线": {
+    "title": "Dai Sapie Mixian",
+    "about": "Dip small mouthfuls of cold rice noodles in a Dai dressing. Lemon sapie tastes fresh and tart, while beef kusa is distinctly bitter.",
+    "short": "Sapie Mixian"
+  },
+  "花溪牛肉粉": {
+    "title": "Huaxi Beef Noodles",
+    "about": "Slow-cooked beef bone broth surrounds rice noodles, sliced beef and pickled cabbage. The smoky aroma of charred chili brings out the sweetness of the beef.",
+    "short": "Huaxi Beef"
+  },
+  "贵阳老素粉": {
+    "title": "Guiyang Laosufen",
+    "about": "Thick, slightly tart rice noodles and mung bean sprouts are blanched, drained and tossed with chili crisp. Peanuts, diced mustard root and scallions add crunch."
+  },
+  "贵阳肠旺粉": {
+    "title": "Guiyang Changwang Fen",
+    "about": "Two toppings give the bowl its name. Slow-simmered pork intestines are chewy, blood curd is silky, and chili oil ties them together in hot rice noodle soup.",
+    "short": "Changwang Fen"
+  },
+  "贵阳脆哨粉": {
+    "title": "Guiyang Crisp Pork Noodles",
+    "about": "Diced pork renders until little golden, crunchy bits remain. A handful scattered on the noodles just before tossing stands out against their softness.",
+    "short": "Crisp Pork Fen"
+  },
+  "贵阳叉烧圆子粉": {
+    "title": "Guiyang Char Siu & Meatballs",
+    "about": "Thin char siu slices and whole meatballs sit in broth with rice noodles. The same pork takes on two very different textures.",
+    "short": "Char Siu & Balls"
+  },
+  "虾子羊肉粉": {
+    "title": "Xiazi Mutton Noodles",
+    "about": "Xiazi is the name of a town in Zunyi. Hot mutton soup pours over rice noodles, topped with thinly sliced meat and fragrant chili crisp.",
+    "short": "Xiazi Mutton"
+  },
+  "水城羊肉粉": {
+    "title": "Shuicheng Mutton Noodles",
+    "about": "Repeated dips in hot broth warm the noodles through. Thin slices of mutton, chili oil and Sichuan pepper add fragrance to the savory soup.",
+    "short": "Shuicheng Mutton"
+  },
+  "金沙羊肉粉": {
+    "title": "Jinsha Mutton Noodles",
+    "about": "Shatu’s simmering pot of mutton broth meets local rice noodles. Warm the strands in the stock, add meat and season with chili to taste.",
+    "short": "Jinsha Mutton"
+  },
+  "兴义羊肉粉": {
+    "title": "Xingyi Mutton Noodles",
+    "about": "A distinctive sauce dissolves slowly into the clear mutton broth surrounding meat and rice noodles. It gives this bowl a different finish from Zunyi’s red oil.",
+    "short": "Xingyi Mutton"
+  },
+  "凯里酸汤粉": {
+    "title": "Kaili Sour Soup Noodles",
+    "about": "Fermented broth gives the noodles their tang as they cook. The little clay pot often comes to the table still bubbling.",
+    "short": "Kaili Sour Fen"
+  },
+  "安顺夺夺粉": {
+    "title": "Anshun Duoduo Fen",
+    "about": "Rice tofu strips, potatoes, sprouts, minced meat and celery simmer in a communal pot of hot-and-sour soup. The longer the pot bubbles, the more flavor the pieces absorb.",
+    "short": "Duoduo Fen"
+  },
+  "安顺裹卷": {
+    "title": "Anshun Guojuan",
+    "about": "A thin rice wrapper encloses a choice of fillings and sauces. Bite through the cool sheet to taste the sour heat inside this little roll."
+  },
+  "平坝鹅肉粉": {
+    "title": "Pingba Goose Noodles",
+    "about": "Goose slices top noodles steeped in goose broth. Poultry fat gives this bowl a different richness from the mutton noodles of nearby Shuicheng.",
+    "short": "Pingba Goose"
+  },
+  "安龙剪粉": {
+    "title": "Anlong Scissor-Cut Noodles",
+    "about": "Cooled sheets of steamed rice are cut to order with scissors. The long, wide ribbons fold over themselves in the bowl, catching the spicy sour dressing.",
+    "short": "Scissor-Cut Fen"
+  },
+  "思南绿豆粉": {
+    "title": "Sinan Mung Bean Noodles",
+    "about": "Wu River mung beans and Youzhan rice give the strands a mixed aroma. Here lüdoufen means noodles sturdy enough for soup.",
+    "short": "Sinan Fen"
+  },
+  "思南千层粉": {
+    "title": "Sinan Layered Noodles",
+    "about": "Before Lunar New Year, rice batter is steamed layer by layer. Slices separate into ribbons in hot soup with cabbage, pork cracklings and pickled greens. Charred chili dip goes alongside.",
+    "short": "Layered Fen"
+  },
+  "鸭溪凉粉": {
+    "title": "Yaxi Pea Jelly",
+    "about": "Peas are soaked, ground, strained and cooked to a smooth paste. The cooled jelly is cut into delicate strips or blocks and dressed with chili."
+  },
+  "务川豆浆粉": {
+    "title": "Wuchuan Soy Milk Noodles",
+    "about": "A Gelao breakfast in Wuchuan uses fresh soy milk as the broth. Handmade rice sheets or griddled mung bean noodles go in, along with crisp fried bits.",
+    "short": "Soy Milk Fen"
+  },
+  "瓮安辣鸡粉": {
+    "title": "Weng’an Chili Chicken Noodles",
+    "about": "Stir-fried chili chicken slides onto rice noodles with its oil and juices. The broth carries the chili flavor into the strands.",
+    "short": "Chili Chicken"
+  },
+  "都匀螺蛳粉": {
+    "title": "Duyun Luosifen",
+    "about": "One local version cooks rice noodles in chicken bone broth with pickled bamboo and beans, wood ear, tofu skin and snail soup seasoning. Liuzhou builds its stock around snails and marrow bones."
+  },
+  "榕江卷粉": {
+    "title": "Rongjiang Rice Rolls",
+    "about": "Rice steams into thin sheets and is rolled up. Similar in shape to Guangxi’s juantongfen across the border, the rolls come with local condiments.",
+    "short": "Rongjiang Rolls"
+  },
+  "剑河红米粉": {
+    "title": "Jianhe Red Rice Noodles",
+    "about": "The name points to the grain itself. Red rice gives the noodles their color, unlike bowls whose redness comes from chili oil.",
+    "short": "Red Rice Fen"
+  },
+  "绵阳米粉": {
+    "title": "Mianyang Rice Noodles",
+    "about": "Fine strands made from Fu River indica rice flash through boiling water. Choose clear soup, spicy red beef broth or a pour of both called duijiao.",
+    "short": "Mianyang Fen"
+  },
+  "白家肥肠粉": {
+    "title": "Baijia Intestine Noodles",
+    "about": "Fresh sweet potato noodles warm in pork intestine broth with red oil and Sichuan pepper. Soft, rich intestine and slippery strands have different kinds of chew.",
+    "short": "Baijia Fen"
+  },
+  "川北凉粉": {
+    "title": "Northern Sichuan Liangfen",
+    "about": "A copper scraper shaves set pea jelly into strips. Garlic water, red oil and fermented black beans dress the cool jelly, making the chili stand out.",
+    "short": "Sichuan Jelly"
+  },
+  "洛带伤心凉粉": {
+    "title": "Luodai “Heartbreak” Jelly",
+    "about": "Delicate pea jelly gets a powerful dressing in Luodai old town. One local explanation of the name is that the chili and Sichuan pepper can bring tears to your eyes.",
+    "short": "Heartbreak Jelly"
+  },
+  "梓潼片粉": {
+    "title": "Zitong Green Sheets",
+    "about": "Chive or greens juice tints mung bean batter. Twirling a shallow pan in boiling water sets it into pale green sheets thin enough to let light through.",
+    "short": "Zitong Pianfen"
+  },
+  "筠连水粉": {
+    "title": "Junlian Sweet Potato Noodles",
+    "about": "These clear, bouncy strands come from local sweet potatoes. A fried soybean brings a surprising crunch among silky noodles and preserved mustard greens.",
+    "short": "Junlian Fen"
+  },
+  "顺庆羊肉粉": {
+    "title": "Shunqing Mutton Noodles",
+    "about": "A familiar Nanchong favorite, this bowl brings thinly sliced mutton and blanched noodles together in a hot, savory broth.",
+    "short": "Shunqing Mutton"
+  },
+  "广元蒸凉面": {
+    "title": "Guangyuan Steamed Liangmian",
+    "about": "Despite the name mian, this dish starts with rice. Milled batter steams in a tray before the cook brushes it with oil, cuts supple strips and tosses them in seasoning.",
+    "short": "Guangyuan Fen"
+  },
+  "重庆酸辣粉": {
+    "title": "Chongqing Hot & Sour Noodles",
+    "about": "Translucent sweet potato noodles go straight into a bowl of vinegar and chili oil. A sharp first taste gives way to numbing Sichuan pepper and fragrant chilies. Fried beans or peanuts add crunch.",
+    "short": "Hot & Sour Fen"
+  },
+  "河包粉条": {
+    "title": "Hebao Starch Noodles",
+    "about": "Artisans shape the strands before cooking them to set the starch. They stay supple and springy through a long simmer with meat and vegetables.",
+    "short": "Hebao Fentiao"
+  },
+  "武隆苕粉": {
+    "title": "Wulong Sweet Potato Noodles",
+    "about": "Sweet potato starch settles several times. In the traditional method, a hot iron wok sets sheets of starch. The noodles absorb broth and hold up well in Sichuan and Chongqing hot pots.",
+    "short": "Wulong Fen"
+  },
+  "玉龙山红薯粉条": {
+    "title": "Yulongshan Sweet Potato Noodles",
+    "about": "Dazu’s Yulongshan noodles are made from locally grown sweet potatoes. Even strands turn translucent after soaking and work well in soup or hot pot.",
+    "short": "Yulongshan Fen"
+  },
+  "武汉糊汤粉": {
+    "title": "Wuhan Thick Fish Soup Noodles",
+    "about": "Rice flour thickens a stock of small crucian carp, seasoned generously with pepper. Fine noodles hide in the soup. Dip torn fried dough into it for a soft outside and crisp center.",
+    "short": "Wuhan Hutangfen"
+  },
+  "武汉牛肉粉": {
+    "title": "Wuhan Beef Noodles",
+    "about": "Bright red oil floats above a savory broth. Stir the beef topping through the rice noodles to mix its mildly spicy juices into the soup.",
+    "short": "Wuhan Beef"
+  },
+  "荆门牛筋粉": {
+    "title": "Jingmen Tendon Noodles",
+    "about": "Choose round or flat noodles under slow-cooked beef tendon. The broth tingles with chili and Sichuan pepper, while the gelatinous tendon makes the noodles seem softer.",
+    "short": "Jingmen Tendon"
+  },
+  "黄潭米粉": {
+    "title": "Huangtan Rice Noodles",
+    "about": "This Tianmen breakfast pairs indica rice noodles with eel broth. Pepper and minced ginger give it a kick, and daylily buds often appear in the bowl.",
+    "short": "Huangtan Fen"
+  },
+  "仙桃鳝鱼米粉": {
+    "title": "Xiantao Eel Noodles",
+    "about": "In the old Mianyang style, eel bones, pork leg bones and skin thicken the stock for fine rice noodles. The name hutang is shared with Wuhan, but here eel flavors the soup.",
+    "short": "Xiantao Eel"
+  },
+  "蕲春酸米粉": {
+    "title": "Qichun Sour Rice Noodles",
+    "about": "Fermentation gives these milky-white strands a tang of their own. It carries through whether they go into soup or a hot wok.",
+    "short": "Qichun Sour Fen"
+  },
+  "沙市牛肉米粉": {
+    "title": "Shashi Beef Rice Noodles",
+    "about": "Thick handmade rice noodles take a topping of beef in savory sauce and a ladle of bone broth. A sesame guokui flatbread often goes alongside.",
+    "short": "Shashi Beef"
+  },
+  "襄阳牛肉粉": {
+    "title": "Xiangyang Beef Rice Noodles",
+    "about": "Alongside Xiangyang’s familiar wheat noodles, breakfast can mean rice noodles in beef soup. The slippery strands carry the rich flavor of the hot broth.",
+    "short": "Xiangyang Beef"
+  },
+  "兴化米粉": {
+    "title": "Xinghua Rice Vermicelli",
+    "about": "The old name for Putian lives on in its pale yellow, thread-fine noodles. They soften quickly in heat and suit stir-fries, soup and soy milk.",
+    "short": "Xinghua Mifen"
+  },
+  "兴化炒米粉": {
+    "title": "Xinghua Fried Vermicelli",
+    "about": "Shrimp, shiitake and lean pork sizzle first. Clear broth softens the fine rice noodles and cooks away, leaving every strand distinct.",
+    "short": "Xinghua Wok Fen"
+  },
+  "莆田豆浆米粉": {
+    "title": "Putian Soy Milk Noodles",
+    "about": "Fresh soy milk cooks down with Xinghua rice noodles in the wok. The strands take on the bean aroma, ready to serve with pickles and a fried egg for breakfast.",
+    "short": "Putian Soy Fen"
+  },
+  "福州捞化": {
+    "title": "Fuzhou Laohua",
+    "about": "The name shortens lao Xinghua, a reference to how quickly Putian’s fine noodles cook. Bone stock forms the usual base, with toppings blanched to order."
+  },
+  "福州鼎边糊": {
+    "title": "Fuzhou Dingbianhu",
+    "about": "Pour rice batter around the hot sides of a wok of boiling clam broth. Scrape the set sheets back into the soup, then add celery and dried shrimp.",
+    "short": "Dingbianhu"
+  },
+  "茶口粉干": {
+    "title": "Chakou Fengan",
+    "about": "Rice and water become bundles of dried noodles in Chakou village, Tazhuang. They absorb flavor in soup and keep a clear rice aroma in stir-fries."
+  },
+  "桐口粉干": {
+    "title": "Tongkou Fengan",
+    "about": "Made in Jingxi, Minhou, these fine white noodles regain their supple texture after soaking. Serve them tossed, stir-fried or boiled."
+  },
+  "湖头米粉": {
+    "title": "Hutou Rice Noodles",
+    "about": "Hutou makers in Anxi select, soak and process rice into fine strands for drying. In southern Fujian stir-fries, they readily soak up the other ingredients’ juices.",
+    "short": "Hutou Mifen"
+  },
+  "洋中拌粉": {
+    "title": "Yangzhong Tossed Noodles",
+    "about": "Rice dough cooks before pressing. The hot, fresh noodles meet lard, soy sauce, fish sauce and ginger preserved in wine lees at the bottom of the bowl.",
+    "short": "Yangzhong Fen"
+  },
+  "长汀簸箕粄": {
+    "title": "Changting Basket Rolls",
+    "about": "Hakka cooks steam a thin rice sheet on the woven tray that gives this snack its name. Inside are stir-fried pork, bamboo shoots, shiitake and bean sprouts.",
+    "short": "Basket Rolls"
+  },
+  "温州炒粉干": {
+    "title": "Wenzhou Fried Fengan",
+    "about": "This dish belongs at both banquets and street stalls. In Lucheng, cooks often choose slightly thicker dried noodles for a fluffy, chewy stir-fry.",
+    "short": "Wenzhou Fengan"
+  },
+  "大荆炒粉干": {
+    "title": "Dajing Seafood Fengan",
+    "about": "Dajing and Yandang favor finer noodles and plenty of seafood. Oysters, dried eel, shrimp and egg lend their flavors to the strands in the wok.",
+    "short": "Dajing Fengan"
+  },
+  "嵊州榨面": {
+    "title": "Shengzhou Zhamian",
+    "about": "Despite the name mian, these noodles start as rice dough. A barrel press forces it through small holes into fine strands that dry for later boiling or frying.",
+    "short": "Zhamian"
+  },
+  "兰溪索粉干": {
+    "title": "Lanxi Suofengan",
+    "about": "Soaked rice is finely milled and pressed into blocks before forming long skeins. Drying keeps the aroma of the rice for soups and stir-fries well into the next season."
+  },
+  "南京鸭血粉丝汤": {
+    "title": "Nanjing Duck Blood Soup",
+    "about": "Silky duck blood curd, springy intestines and firm liver contrast in duck broth. Clear glass noodles slip between fried tofu puffs full of soup.",
+    "short": "Duck Blood Soup"
+  },
+  "镇江清汤鸭血粉丝": {
+    "title": "Zhenjiang Clear Duck Soup",
+    "about": "In this old Zhenjiang style, braised duck liver, gizzard and blood curd share a bowl of glass noodles. Their seasoning slowly flavors the clear duck broth.",
+    "short": "Zhenjiang Duck"
+  },
+  "上海咖喱牛肉粉丝汤": {
+    "title": "Shanghai Curry Beef Vermicelli",
+    "about": "Curry gives the glass noodles a pale gold tint beneath thin slices of beef. Shanghai snack shops pair the soup with crisp-bottomed shengjian buns.",
+    "short": "Curry Beef"
+  },
+  "油豆腐细粉汤": {
+    "title": "Fried Tofu Vermicelli Soup",
+    "about": "Tiny holes in fried tofu puffs soak up broth like little sponges. Smooth, fine vermicelli often accompanies Shanghai pan-fried buns or potstickers.",
+    "short": "Tofu Soup"
+  },
+  "淮南牛肉汤": {
+    "title": "Huainan Beef Soup",
+    "about": "Hot beef broth softens sweet potato vermicelli, clings to tofu sheets and soaks into bean pancakes. Thin slices of beef lie across the top.",
+    "short": "Huainan Beef"
+  },
+  "绩溪炒粉丝": {
+    "title": "Jixi Fried Vermicelli",
+    "about": "Sweet potato noodles share the wok with thin strips of pork, bamboo shoots, red peppers and pressed tofu. The matching cuts make it easy to pick up a little of everything.",
+    "short": "Jixi Vermicelli"
+  },
+  "枞阳山粉圆子烧肉": {
+    "title": "Zongyang Starch Balls & Pork",
+    "about": "Sweet potato starch is shaped into balls and braised with pork. Called shanfen yuanzi, the balls turn translucent and softly chewy as they absorb the juices.",
+    "short": "Starch Balls"
+  },
+  "新竹米粉": {
+    "title": "Hsinchu Rice Vermicelli",
+    "about": "Fine rice noodles steam before wind-drying in Hsinchu, preserving their rice fragrance. Compare Fengkeng’s method of boiling the strands first.",
+    "short": "Hsinchu Mifen"
+  },
+  "新竹西市米粉汤": {
+    "title": "Hsinchu West Market Noodles",
+    "about": "Near the City God Temple, longtime stalls fry shallots before adding dried shrimp and pork stock. Several cuts of pork cook in the same pot as the noodles.",
+    "short": "Market Noodles"
+  },
+  "枫坑米粉": {
+    "title": "Fengkeng Rice Noodles",
+    "about": "The traditional method boils the noodles before wind-drying them to preserve their bounce. People moving to Puli carried the craft with them.",
+    "short": "Fengkeng Mifen"
+  },
+  "埔里炒米粉": {
+    "title": "Puli Fried Rice Noodles",
+    "about": "Cold-soaked noodles absorb the juices of fried shallots, dried shrimp, shiitake and shredded pork. Stalls selling this stir-fry once clustered near the Puli winery.",
+    "short": "Puli Wok Fen"
+  },
+  "澎湖金瓜炒米粉": {
+    "title": "Penghu Pumpkin Noodles",
+    "about": "Soft pumpkin turns rice noodles golden and naturally sweet in the wok. This was once a dish to welcome guests in Penghu.",
+    "short": "Pumpkin Fen"
+  },
+  "台东米苔目": {
+    "title": "Taitung Mi Tai Mu",
+    "about": "Taitung often serves these short, plump rice noodles savory. Sprouts and fish balls accompany the soup version, while minced pork sauce tops the dry one.",
+    "short": "Mi Tai Mu"
+  },
+  "台北粗米粉汤": {
+    "title": "Taipei Thick Rice Noodle Soup",
+    "about": "Thick noodles turn plump and soft in bone broth. Market vendors often slice a plate of meats and offal to order, locally called heibai qie.",
+    "short": "Taipei Fen"
+  },
+  "港式星洲炒米": {
+    "title": "Hong Kong Singapore Noodles",
+    "about": "Hong Kong cafés stir-fry thin rice vermicelli with golden curry, shredded char siu and shrimp. High heat leaves the strands dry and loose.",
+    "short": "Singapore Noodles"
+  },
+  "港式混酱猪肠粉": {
+    "title": "Hong Kong Mixed-Sauce Cheung Fun",
+    "about": "Plain steamed rice sheets roll tightly before being snipped into pieces. Sweet sauce, sesame paste, soy sauce and sesame seeds go on in layers. Pick up a piece with a bamboo skewer.",
+    "short": "Sauced Cheung Fun"
+  },
+  "港式鱼蛋粉": {
+    "title": "Hong Kong Fish Ball Noodles",
+    "about": "Order springy hand-beaten fish balls with thin rice vermicelli or wide ho fun. A clear stock of fish and pork bones complements either choice.",
+    "short": "Fish Ball Fen"
+  },
+  "炸两": {
+    "title": "Zhaliang",
+    "about": "A Cantonese dim sum favorite wraps a crisp fried dough stick in a soft, thin rice sheet. The contrast is best just after slicing."
+  },
+  "澳门缅式鱼汤粉": {
+    "title": "Macao Burmese Fish Noodles",
+    "about": "Around Three Lamps, minced catfish simmers with lemongrass, onion and turmeric into thick soup. Flat rice noodles go in and a thin, crunchy pea fritter goes on top.",
+    "short": "Macao Fish Fen"
+  },
+  "澳门街头猪肠粉": {
+    "title": "Macao Street Cheung Fun",
+    "about": "Old stalls sometimes lay out every condiment. Dress cut rice rolls with sweet sauce, sesame paste and soy sauce, then add chili sauce and sesame seeds to taste.",
+    "short": "Macao Rolls"
+  },
+  "祐汉牛腩粉": {
+    "title": "Iao Hon Brisket Noodles",
+    "about": "Brisket, fish balls and beef balls share the short menus of Iao Hon noodle shops. The braised beef juices blend with broth around silky noodles.",
+    "short": "Iao Hon Beef"
+  },
+  "老北京凉粉": {
+    "title": "Old Beijing Liangfen",
+    "about": "A summer street snack of shaved jelly strips with garlic dressing and vinegar. Old Beijing vendors often sold buckwheat pagao at the same stall.",
+    "short": "Beijing Jelly"
+  },
+  "北京扒糕": {
+    "title": "Beijing Pagao",
+    "about": "Thin buckwheat batter is stirred into hot water until it forms a mass, then cooled in water and sliced. Pagao is darker and firmer than clear mung bean jelly."
+  },
+  "天津煎焖子": {
+    "title": "Tianjin Pan-Fried Menzi",
+    "about": "On the second day of the second lunar month, locals call it “frying dragon scales.” Set mung bean starch is sliced, browned on both sides and served hot with sesame paste and garlic.",
+    "short": "Tianjin Menzi"
+  },
+  "承德煎碗坨": {
+    "title": "Chengde Fried Wantuo",
+    "about": "Buckwheat flour, mung bean flour and spices form a bowl cake that is sliced and pan-fried. A crisp crust surrounds a soft center.",
+    "short": "Chengde Wantuo"
+  },
+  "定州焖子": {
+    "title": "Dingzhou Menzi",
+    "about": "Lean pork and sweet potato starch form a filling that is stuffed, steamed and sliced. The red-and-white cross section sets this meaty menzi apart in northern China."
+  },
+  "卢龙粉条": {
+    "title": "Lulong Sweet Potato Noodles",
+    "about": "Local growers have long extracted starch from fresh sweet potatoes for these noodles. Soak the dried strands before letting them absorb a stew’s juices.",
+    "short": "Lulong Fentiao"
+  },
+  "浑源凉粉": {
+    "title": "Hunyuan Potato Jelly",
+    "about": "Potato starch paste cools into a solid block for shaving into smooth ribbons. Pressed tofu and chili oil add chew and heat.",
+    "short": "Hunyuan Jelly"
+  },
+  "柳林碗团": {
+    "title": "Liulin Wantuan",
+    "about": "A thin coat of buckwheat paste steams in a shallow earthenware bowl. Cut along the sides once cool, then toss the firm, springy sheets with vinegar and chili oil."
+  },
+  "平遥碗托": {
+    "title": "Pingyao Wantuo",
+    "about": "White wheat flour, salt water, spice infusion and rapeseed oil make the batter here. Steam it in saucers, cool and cut into strips. Liulin uses buckwheat for its version."
+  },
+  "准格尔碗托": {
+    "title": "Jungar Wantuo",
+    "about": "Buckwheat batter steams in a bowl and slips out after cooling. Cut and seasoned, it joins liangfen, fenpi and cafen among Jungar’s local snacks."
+  },
+  "鄂尔多斯小米凉粉": {
+    "title": "Ordos Millet Jelly",
+    "about": "Millet gives this cool Ordos snack a distinctive golden color and grain aroma, setting it apart from common bean jellies.",
+    "short": "Millet Jelly"
+  },
+  "清水河羊杂碎粉条": {
+    "title": "Qingshuihe Mutton Offal Soup",
+    "about": "Potatoes and starch noodles cook alongside the mutton offal. The potatoes turn tender and the translucent noodles fill with the flavor of the broth.",
+    "short": "Mutton Offal"
+  },
+  "大连焖子": {
+    "title": "Dalian Menzi",
+    "about": "Sweet potato starch jelly is cut into blocks and fried to crisp the edges. Sesame paste and garlic dress it. A local seafood version adds another layer of flavor."
+  },
+  "大连海凉粉": {
+    "title": "Dalian Seaweed Jelly",
+    "about": "Boil and strain seaweed, then let the liquid set naturally. The clear jelly is cubed and dressed with vinegar and garlic to accompany summer seafood.",
+    "short": "Dalian Jelly"
+  },
+  "丹东炒馇子": {
+    "title": "Dandong Fried Chazi",
+    "about": "Fermented corn makes long strips for stir-frying with seafood. The grain’s aroma comes through with a light tang from fermentation.",
+    "short": "Dandong Chazi"
+  },
+  "吉林煎粉": {
+    "title": "Jilin Jianfen",
+    "about": "Jelly blocks fry until crisp outside and tender inside. Sesame paste, garlic and chili oil go on first, then just enough bone broth to leave some crisp edges above the soup."
+  },
+  "哈尔滨大拉皮": {
+    "title": "Harbin Da Lapi",
+    "about": "Wide, clear starch sheets are cut and tossed with cucumber, carrot and stir-fried pork strips. Garlic, vinegar and chili oil dress the springy sheets and crunchy vegetables.",
+    "short": "Harbin Lapi"
+  },
+  "渍菜粉": {
+    "title": "Pickled Cabbage Noodles",
+    "about": "Finely shredded pickled cabbage and pork belly fry with potato noodles. The cabbage cuts the richness while the clear strands absorb the juices.",
+    "short": "Cabbage Fen"
+  },
+  "猪肉炖粉条": {
+    "title": "Pork & Glass Noodle Stew",
+    "about": "Noodles soften and darken as they slowly absorb the braising liquid. A household favorite across northeast China, this dish also appears in Harbin’s local records.",
+    "short": "Pork Stew"
+  },
+  "青岛海凉粉": {
+    "title": "Qingdao Seaweed Jelly",
+    "about": "On the Laoshan coast, boiled agar weed yields a liquid that sets on cooling. Cut the clear, slippery jelly into pieces and dress it with crushed garlic and vinegar.",
+    "short": "Qingdao Jelly"
+  },
+  "龙口粉丝": {
+    "title": "Longkou Vermicelli",
+    "about": "Mung beans, peas and other pulses supply the starch. Traditional Jiaodong methods include sour slurry fermentation. The fine white strands turn clear when soaked.",
+    "short": "Longkou Fen"
+  },
+  "安阳扁粉菜": {
+    "title": "Anyang Bianfencai",
+    "about": "Wide flat starch noodles cook in bone broth with greens and tofu. A splash of chili oil is optional in this hearty noodle and vegetable soup.",
+    "short": "Bianfencai"
+  },
+  "郑州砂锅土豆粉": {
+    "title": "Zhengzhou Clay Pot Potato Noodles",
+    "about": "Thick, round potato starch noodles simmer with vegetables in a small clay pot that keeps the soup hot. Each slippery strand has a springy bite.",
+    "short": "Potato Fen"
+  },
+  "开封炒凉粉": {
+    "title": "Kaifeng Fried Liangfen",
+    "about": "A flat pan lightly browns pieces of jelly with crushed garlic, bean paste and scallions. Though liang means cool, Kaifeng likes this dish piping hot.",
+    "short": "Fried Liangfen"
+  },
+  "禹州焖子": {
+    "title": "Yuzhou Menzi",
+    "about": "Noodles and starch paste steam together with egg white, ginger and scallions. Short noodle sections show in each slice, ready for browning in a pan."
+  },
+  "通许酸辣粉": {
+    "title": "Tongxu Instant Hot & Sour Noodles",
+    "about": "Tongxu produces a convenient steep-and-serve take on hot and sour noodles. The entry records where this version is made. Its traditional flavors come from Sichuan and Chongqing.",
+    "short": "Tongxu Fen"
+  },
+  "秦镇米皮": {
+    "title": "Qinzhen Mipi",
+    "about": "A thin layer of soaked, milled rice steams on cloth before it is brushed with oil. Wide, supple strips readily take up chili oil and vinegar."
+  },
+  "汉中热米皮": {
+    "title": "Hanzhong Hot Rice Sheets",
+    "about": "The local mianpi usually starts with milled rice. Cut and dressed hot, the sheets stay soft and slightly sticky. In Qinzhen, they cool before cutting.",
+    "short": "Hot Mipi"
+  },
+  "岐山擀面皮": {
+    "title": "Qishan Rolled Noodle Skins",
+    "about": "Wheat dough is washed to extract a starchy liquid, then fermented, heated and rolled into sheets. Serve the firm, chewy strips cold with gluten, vinegar and hot chili oil.",
+    "short": "Qishan Ganmianpi"
+  },
+  "西安麻酱凉皮": {
+    "title": "Xi’an Sesame Liangpi",
+    "about": "Thick sesame paste coats wheat starch sheets. Chili oil and vinegar cut through its richness, and the tiny holes in the gluten soak up sauce.",
+    "short": "Sesame Liangpi"
+  },
+  "安康蒸面": {
+    "title": "Ankang Steamed Noodles",
+    "about": "A layer of flour batter steams before being cut into wide strips and seasoned with chili oil and vinegar. This member of Shaanxi’s liangpi family keeps the name zhengmian.",
+    "short": "Ankang Zhengmian"
+  },
+  "麻辣肝碗托": {
+    "title": "Wantuo with Spicy Liver",
+    "about": "Ground buckwheat is strained and steamed in little bowls. The cooled cakes are turned out, sliced and paired with liver seasoned with chili and Sichuan pepper.",
+    "short": "Liver Wantuo"
+  },
+  "定西宽粉": {
+    "title": "Dingxi Wide Noodles",
+    "about": "Potato starch turns into glossy, supple ribbons as it cooks. Their broad surfaces pick up a generous coating of broth and chili oil.",
+    "short": "Dingxi Kuanfen"
+  },
+  "兰州高担酿皮": {
+    "title": "Lanzhou Gaodan Niangpi",
+    "about": "Thick noodle skins cut into wide strips take cucumber or bean sprouts, chili oil and vinegar. The crisp vegetables complement the supple sheets.",
+    "short": "Gaodan Niangpi"
+  },
+  "民勤酿皮": {
+    "title": "Minqin Niangpi",
+    "about": "Repeatedly washing wheat dough separates starch from gluten. Steam the settled starch into sheets and the gluten into a block, then slice and reunite them on one plate."
+  },
+  "民勤沙米凉粉": {
+    "title": "Minqin Sand Rice Jelly",
+    "about": "Soaked sand rice is crushed to extract liquid and heated gently until thick. Let it set in a container for jelly, or spread it out to make thin sheets.",
+    "short": "Sand Rice Jelly"
+  },
+  "天水呱呱": {
+    "title": "Tianshui Guagua",
+    "about": "Buckwheat starch gives these irregular pieces a soft resilience. The cut edges catch the most chili oil and sesame paste."
+  },
+  "天水然然": {
+    "title": "Tianshui Ranran",
+    "about": "Light brown potato starch sheets are torn into pieces and tossed with cucumber, salted water, vinegar and chili oil. They have more bounce than local guagua."
+  },
+  "张掖鱼儿粉": {
+    "title": "Zhangye Fish-Shaped Noodles",
+    "about": "Bean flour forms short strands shaped like tiny fish, served with seasoning and side vegetables. Hunan’s similarly named yufen takes its name from fish broth.",
+    "short": "Fish-Shaped Fen"
+  },
+  "西宁酿皮": {
+    "title": "Xining Niangpi",
+    "about": "Settled wheat starch batter steams into translucent golden sheets. Cut into ribbons, they take a hot red dressing and slices of gluten that catch the fragrant oil and vinegar."
+  },
+  "西宁黄凉粉": {
+    "title": "Xining Yellow Pea Jelly",
+    "about": "On Xiananguan Street, pea flour cooks with water and a little salt. The golden block cuts into soft slices that retain the aroma of peas.",
+    "short": "Yellow Pea Jelly"
+  },
+  "西吉粉条": {
+    "title": "Xiji Potato Noodles",
+    "about": "Made from locally grown potatoes, Xiji noodles hold their shape during cooking. They absorb meat juices in a stew and keep a firm bite in soup.",
+    "short": "Xiji Fentiao"
+  },
+  "宁夏羊肉粉汤": {
+    "title": "Ningxia Mutton Fentang",
+    "about": "Rich mutton bone broth holds both fine vermicelli and chunks of jelly. Sliced meat, cilantro and chili finish a soup you can eat with chopsticks and a spoon.",
+    "short": "Mutton Fentang"
+  },
+  "宁夏粉汤水饺": {
+    "title": "Ningxia Dumpling Fentang",
+    "about": "Clear jelly cubes share a bowl with mutton dumplings and diced meat. The springy cubes give the broth a little extra body.",
+    "short": "Dumpling Soup"
+  },
+  "新疆炒米粉": {
+    "title": "Xinjiang Fried Rice Noodles",
+    "about": "A thick, spicy sauce clings tightly to the sturdy rice noodles. Chicken or beef is a common choice, and crisp celery adds a fresh note to the rich sauce.",
+    "short": "Xinjiang Wok Fen"
+  },
+  "新疆拌米粉": {
+    "title": "Xinjiang Tossed Rice Noodles",
+    "about": "Thick noodles boil and drain while a chicken or beef sauce cooks separately. The final toss brings them together, unlike the wok-fried version.",
+    "short": "Xinjiang Banfen"
+  },
+  "伊犁烤肉凉粉": {
+    "title": "Ili Grilled Meat & Jelly",
+    "about": "Charcoal-grilled meat lands beside silky bean jelly. A hot-and-sour dressing brings out the contrast between smoky, hot meat and cool jelly.",
+    "short": "Ili BBQ Jelly"
+  },
+  "新疆回族粉汤": {
+    "title": "Xinjiang Hui Fentang",
+    "about": "Pea jelly squares join tomatoes, spinach and wood ear in beef or mutton broth. The slippery, springy pieces are eaten by the spoonful.",
+    "short": "Hui Fentang"
+  },
+  "藏式凉粉": {
+    "title": "Tibetan Liangfen",
+    "about": "Lhasa street vendors cut pea or sweet potato jelly into strips. Local chili oil, roasted peanuts and scallions dress the smooth, resilient strands."
+  },
+  "当当凉粉": {
+    "title": "Dangdang Liangfen",
+    "about": "In Lhasa, soft, slightly sticky dangdang jelly comes with chili seasoning. Compare its yielding texture with the city’s firmer, slippery strips of liangfen.",
+    "short": "Dangdang Jelly"
+  },
+  "老北京炸灌肠": {
+    "title": "Beijing Fried Guanchang",
+    "about": "Steamed sweet potato starch rolls are sliced thin and fried until golden on both sides with curled, crisp edges. Dip the hot slices in garlic sauce.",
+    "short": "Guanchang"
+  },
+  "唐山饹馇": {
+    "title": "Tangshan Gezha",
+    "about": "Round, thin mung bean pancakes can be sliced for stir-frying, deep-frying or stewing. Two local spellings, both read gezha here, refer to the same bean sheet."
+  },
+  "太原荞面灌肠": {
+    "title": "Taiyuan Buckwheat Guanchang",
+    "about": "Steamed buckwheat sheets cool before being cut into strips and dressed with vinegar and garlic. The name is shared with Beijing’s fried sweet potato version.",
+    "short": "Taiyuan Fen"
+  },
+  "应县凉粉": {
+    "title": "Yingxian Liangfen",
+    "about": "Let the local jelly cool completely, cut into strips and add a spicy, sour dressing. Compare this county’s approach with Hunyuan in nearby Datong.",
+    "short": "Yingxian Jelly"
+  },
+  "唐河凉粉": {
+    "title": "Tanghe Mung Bean Jelly",
+    "about": "Tanghe serves the same mung bean jelly in two ways through the year. Dress it cold in summer or stir-fry it in a hot pan in winter.",
+    "short": "Tanghe Jelly"
+  },
+  "洛宁凉粉汤": {
+    "title": "Luoning Jelly Soup",
+    "about": "Jelly pieces heat through in bone broth before scallion, garlic and cilantro go in. Tear a freshly baked shaobing into the soup to soak up the broth.",
+    "short": "Luoning Soup"
+  },
+  "原阳凉粉": {
+    "title": "Yuanyang Liangfen",
+    "about": "Local mung beans soak, then are milled and strained to yield a fine jelly. Yuanyang also serves the jelly stir-fried with egg alongside the cold version.",
+    "short": "Yuanyang Jelly"
+  },
+  "烟台焖子": {
+    "title": "Yantai Menzi",
+    "about": "Coarse sweet potato starch sets into a block. Small pieces are seared until crusty, then dressed with sesame paste and garlic for a crisp outside and supple center."
+  },
+  "美浓粄条": {
+    "title": "Meinong Ban Tiao",
+    "about": "In Meinong, Kaohsiung, Hakka cooks steam rice batter into thin sheets and cut long ribbons. These broad noodles are served with fried shallots or in soup."
+  },
+  "余干桂鱼炒粉": {
+    "title": "Yugan Fish Stir-Fry",
+    "about": "Some handmade Yugan rice noodles dry on bamboo poles. Here they fry with mandarin fish. Nearby Shangrao uses the same fish in a noodle soup.",
+    "short": "Yugan Fish"
+  },
+  "桂林担子米粉": {
+    "title": "Guilin Danzi Noodles",
+    "about": "Street vendors once carried their cooking gear on both ends of a shoulder pole. Some shops still use the name danzi mifen and take pride in their house spiced brine.",
+    "short": "Guilin Danzi"
+  },
+  "梧州牛杂河粉": {
+    "title": "Wuzhou Beef Offal Ho Fun",
+    "about": "Thin, soft ho fun takes a hot dip before beef offal and a ladle of bone broth go in. Each cut offers a different bite in this Wuzhou stock-based bowl.",
+    "short": "Wuzhou Offal"
+  },
+  "梧州扣肉河粉": {
+    "title": "Wuzhou Pork Belly Ho Fun",
+    "about": "Skin-on braised pork belly rests on wide rice noodles. Its dark cooking juices slowly spread through the clear bone broth.",
+    "short": "Pork Belly Ho Fun"
+  },
+  "荔浦鸡汤切粉": {
+    "title": "Lipu Chicken Broth Ribbons",
+    "about": "Hand-cut rice noodles slip into broth from a mature hen with shiitake, jujubes and codonopsis root. Lipu shops also sell cold noodles and offer roast pork with soup.",
+    "short": "Lipu Chicken"
+  },
+  "桂林凉拌米粉": {
+    "title": "Guilin Cold Rice Noodles",
+    "about": "In summer, rinse the noodles in cold water and add spiced brine and rice vinegar. Fried peanuts and crispy pork keep the crunch of lucaifen, with green peppers and garlic for bite.",
+    "short": "Cold Guilin Fen"
+  },
+  "桂林八宝斋粉": {
+    "title": "Guilin Eight-Treasure Mushroom Noodles",
+    "about": "A creative entry reported at Guilin’s noodle tournament pairs local noodles with mushroom broth. Water chestnuts add crunch, tofu skin soaks up soup and ginkgo nuts finish the bowl.",
+    "short": "Mushroom Fen"
+  },
+  "兴安羽衣甘蓝米粉": {
+    "title": "Xing’an Kale Noodles",
+    "about": "A keeper of the Xing’an noodle craft introduced this kale and rice combination at a competition, alongside traditional noodles with soybean paste.",
+    "short": "Xing’an Kale"
+  },
+  "陶圩米粉": {
+    "title": "Taoxu Rice Noodles",
+    "about": "Local rice goes to both workshops and factories in Taoxu, Hengzhou. The finished noodles appear alongside Taoxu chicken at agricultural fairs.",
+    "short": "Taoxu Mifen"
+  },
+  "蒲庙干捞生榨粉": {
+    "title": "Pumiao Dry-Pressed Noodles",
+    "about": "Fresh noodles pressed from slightly tangy fermented rice dough are drained and tossed with minced meat and spiced gravy. Perilla and scallions perfume the strands.",
+    "short": "Pumiao Fen"
+  },
+  "吴圩鸭肉粉": {
+    "title": "Wuxu Duck Noodles",
+    "about": "Duck and marrow bones make a clear stock for firm duck meat. A separate sauce works into the grain of the meat, especially the chewy leg.",
+    "short": "Wuxu Duck"
+  },
+  "南宁凉拌粉虫": {
+    "title": "Nanning Cold Fenchong",
+    "about": "These tapered rice noodles also suit a cold toss. Sesame oil, plum sauce and vinegar dress blanched sprouts and chives for a sweet, tart bite with a little heat.",
+    "short": "Cold Fenchong"
+  },
+  "梧州肠粉": {
+    "title": "Wuzhou Cheung Fun",
+    "about": "Thin rice wrappers hold lean minced pork and egg, sausage or beef. Choose a sauce and add preserved radish, pickled long beans and sesame for crunch.",
+    "short": "Wuzhou Rolls"
+  },
+  "梧州上汤河粉": {
+    "title": "Wuzhou Stock Ho Fun",
+    "about": "Chicken gives the stock sweetness and pork bones give it body. Char siu, tofu skin, beef tripe and trotters are among the toppings for the wide rice noodles.",
+    "short": "Wuzhou Ho Fun"
+  },
+  "京族米粉": {
+    "title": "Jing Rice Noodles",
+    "about": "The Jing community in Fangchenggang also calls these hesi. Rice batter steams, dries and is pressed flat before being cut into fine strands for soup or stir-frying.",
+    "short": "Jing Mifen"
+  },
+  "东兴京族炒米粉": {
+    "title": "Dongxing Fried Jing Noodles",
+    "about": "Gently turn Jing rice noodles in a wok until they start to color, then add salt and soy sauce. The dish often accompanies a seafood meal in Dongxing.",
+    "short": "Fried Jing Fen"
+  },
+  "侨港鸡丝粉": {
+    "title": "Qiaogang Chicken Noodles",
+    "about": "Shops along Qiaogang’s food street often serve this beside crab noodles. One bowl showcases fine shreds of chicken and the other the sweetness of small crabs.",
+    "short": "Qiaogang Chicken"
+  },
+  "柳州牛杂螺蛳粉": {
+    "title": "Liuzhou Beef Offal Luosifen",
+    "about": "An illustrated noodle map of Liuzhou features a Yufeng shop specializing in beef offal. The chewy topping joins rice noodles in a hot, sour river snail broth.",
+    "short": "Offal Luosifen"
+  },
+  "三鲜螺蛳粉": {
+    "title": "Three Delicacies Luosifen",
+    "about": "This version appears in a Guangxi rice noodle competition and in records from a Guigang restaurant brand. The three delicacies in the menu name vary by shop.",
+    "short": "Sanxian Luosifen"
+  },
+  "博白客家卷筒粉": {
+    "title": "Bobai Hakka Rice Rolls",
+    "about": "Thin rice wrappers are generously filled, then cut into small sections resembling spring rolls. Local food guides single out the version from Yashan town.",
+    "short": "Bobai Rolls"
+  },
+  "博白牛腩粉": {
+    "title": "Bobai Brisket Noodles",
+    "about": "Brisket simmers slowly in beef bone broth. The meat turns tender, enriching the soup and leaving a hint of sweetness.",
+    "short": "Bobai Brisket"
+  },
+  "陆川簸箕炊": {
+    "title": "Luchuan Bamboo Tray Cakes",
+    "about": "In Liangtian, Gucheng and Qinghu, rice batter steams in woven bamboo trays. The even layers cut into soft, smooth pieces with a distinct rice fragrance.",
+    "short": "Luchuan Cakes"
+  },
+  "玉林老友扣肉粉": {
+    "title": "Yulin Pork Belly Laoyoufen",
+    "about": "Yulin’s team paired braised pork belly with old-friend noodles at a Guangxi competition. Pickled bamboo and fermented beans balance the layers of lean and fatty meat.",
+    "short": "Yulin Laoyoufen"
+  },
+  "罗秀炒米粉": {
+    "title": "Luoxiu Fried Noodles",
+    "about": "These fine Guiping noodles stay resilient after sun-drying. Besides making meat soup, they can be soaked and fried to leave neatly separate strands.",
+    "short": "Luoxiu Wok Fen"
+  },
+  "老天津拌粉皮": {
+    "title": "Tianjin Cold Starch Sheets",
+    "about": "Accounts of summer meals in old Tianjin put dressed starch sheets beside mustard cucumber and shredded tofu. Each household has its own seasoning.",
+    "short": "Tianjin Fenpi"
+  },
+  "蓟州手工红薯粉条": {
+    "title": "Jizhou Sweet Potato Noodles",
+    "about": "A traditional perforated scoop shapes long strands from sweet potato starch. Local production lines also steam and cool sheets before slicing them into vermicelli.",
+    "short": "Jizhou Fentiao"
+  },
+  "夏各庄红薯粉条": {
+    "title": "Xiagezhuang Sweet Potato Noodles",
+    "about": "At Pinggu’s sweet potato events, makers demonstrate mixing the paste and dropping strands through a sieve. Locals stir-fry the noodles or stew them with meat.",
+    "short": "Xiagezhuang Fen"
+  },
+  "暖泉粉坨": {
+    "title": "Nuanquan Fentuo",
+    "about": "In Nuanquan, Yuxian, yellow pea jelly is cut into fine strips. Vinegar-spiked brine goes on before chili oil. Some locals eat it alongside five-spice pastries."
+  },
+  "割髭岭粉条": {
+    "title": "Geziling Starch Noodles",
+    "about": "In Geziling, Jingxing, villagers grow sweet potatoes, shape noodles through a sieve and choose sunny days for drying. The sturdy strands slowly absorb the juices of a stew.",
+    "short": "Geziling Fen"
+  },
+  "唐山白薯粉坨": {
+    "title": "Tangshan Sweet Potato Fentuo",
+    "about": "Grated sweet potatoes are ground and filtered for starch. Tangshan makers use the same starch for long strands and for whole blocks of jelly.",
+    "short": "Tangshan Fentuo"
+  },
+  "三青山粉条": {
+    "title": "Sanqingshan Potato Noodles",
+    "about": "Production extends across several towns of Changling, including Taipingshan, Jubaoshan and Guangming. Local potato noodle workshops have moved from hand tools to machinery.",
+    "short": "Sanqingshan Fen"
+  },
+  "长白山粉条": {
+    "title": "Changbai Mountain Noodles",
+    "about": "Winter is the busy season for Changbai County’s noodle makers, from the solar terms Major Snow to Major Cold. Mountain potatoes yield pale, supple strands.",
+    "short": "Changbai Fen"
+  },
+  "二十家子村粉条": {
+    "title": "Ershijiazi Village Noodles",
+    "about": "In Jiutai, a scoop with round holes drops fine strands into boiling water. A chain conveyor then takes over, bringing an old craft into the modern workshop.",
+    "short": "Ershijiazi Fen"
+  },
+  "大谭粉条": {
+    "title": "Datan Starch Noodles",
+    "about": "The Datan area of Pulandian grows starch-rich sweet potatoes. Workshops turn the local harvest into noodles bearing the district’s name.",
+    "short": "Datan Fentiao"
+  },
+  "大连三鲜焖子": {
+    "title": "Dalian Seafood Menzi",
+    "about": "Sweet potato jelly sears to form a crust before sea cucumber and shrimp join it. Garlic and soy sauce bring the seafood and crisped pieces together.",
+    "short": "Seafood Menzi"
+  },
+  "六家子红薯粉条": {
+    "title": "Liujiazi Sweet Potato Noodles",
+    "about": "A cooperative in Guanliangjiao village, Chaoyang County, turns the sweet potato harvest into noodles. In winter, row after row hangs in the drying yard.",
+    "short": "Liujiazi Fen"
+  },
+  "奎山粉条": {
+    "title": "Kuishan Potato Noodles",
+    "about": "In Kuishan, Linkou County, potatoes are grown near the workshops that use the traditional sieve method to turn their starch into noodles.",
+    "short": "Kuishan Fen"
+  },
+  "克山农场马铃薯粉条": {
+    "title": "Keshan Farm Potato Noodles",
+    "about": "Beidahuang product records trace these potato starch noodles to Keshan Farm in Keshan County. Boxed and bagged versions share one entry here.",
+    "short": "Keshan Farm"
+  },
+  "奈曼旗手工粉条": {
+    "title": "Naiman Handmade Noodles",
+    "about": "Workshops in Qinglongshan, Naiman Banner, settle and dry sweet potato starch. A cooked binder helps form the smooth dough that makers press through holes into long strands.",
+    "short": "Naiman Fentiao"
+  },
+  "科布尔马铃薯粉条": {
+    "title": "Kebuer Crystal Noodles",
+    "about": "Potato starch is mixed into a slurry and cooked in Kebuer. After resting, the set starch is cut and dried to form clear noodles.",
+    "short": "Kebuer Fen"
+  },
+  "侯庙绿豆粉皮": {
+    "title": "Houmiao Mung Bean Sheets",
+    "about": "Houmiao village in Dingtao makes thin, even circles of translucent mung bean starch. The sheets stay flexible and hold together during boiling.",
+    "short": "Houmiao Fenpi"
+  },
+  "孔庄粉皮": {
+    "title": "Kongzhuang Starch Sheets",
+    "about": "In Dongkong village, Feicheng, makers first learned to swirl sweet potato sheets in a pan. Local records trace the shift to milled, strained mung beans, swirled and cooled before peeling.",
+    "short": "Kongzhuang Fenpi"
+  },
+  "大山根粉条": {
+    "title": "Dashangen Potato Noodles",
+    "about": "Dashangen village in Huangyuan preserves a tradition of potato starch noodles. A method once practiced in separate homes now also runs in the village workshop.",
+    "short": "Dashangen Fen"
+  },
+  "青海洋芋酿皮": {
+    "title": "Qinghai Potato Niangpi",
+    "about": "Qinghai stalls serve soft, yielding potato sheets in strips with chives, crushed garlic and aged vinegar. A spoonful of sizzling chili oil goes on last.",
+    "short": "Potato Niangpi"
+  },
+  "青海黑酿皮": {
+    "title": "Qinghai Dark Niangpi",
+    "about": "Highland barley gives these skins their dark color and substantial bite. Xining stalls also offer pale wheat and soft potato versions, often dressed with vinegar and chili oil.",
+    "short": "Barley Niangpi"
+  },
+  "西宁炒凉粉": {
+    "title": "Xining Fried Jelly",
+    "about": "Along food streets such as Dashi Lane, cubes of jelly are heated and tossed with seasoning in a wok. This last hot step distinguishes them from local yellow jelly."
+  },
+  "贺兰扁豆凉粉": {
+    "title": "Helan Bean Jelly",
+    "about": "Xinhua village in Helan County has a tradition of making jelly from flat beans. The pieces stand alone as a dish or go into Ningxia’s mutton soup."
+  },
+  "银川酿皮": {
+    "title": "Yinchuan Niangpi",
+    "about": "A local Yinchuan snack of cut starch sheets dressed with vinegar and chili oil. Spongy pieces of wheat gluten soak up the dressing and add chew.",
+    "short": "Yinchuan Fen"
+  },
+  "克拉玛依凉皮": {
+    "title": "Karamay Liangpi",
+    "about": "Local guides highlight the generous sauce and range of seasonings in Karamay. The cold, spicy sheets are smooth and supple with a firm bite.",
+    "short": "Karamay Fen"
+  },
+  "石河子凉皮": {
+    "title": "Shihezi Liangpi",
+    "about": "Local winter wheat dough is washed, then the starch settles and is strained. Fermenting and cooking the batter yields smooth, resilient skins once cooled.",
+    "short": "Shihezi Fen"
+  },
+  "霍城凉粉": {
+    "title": "Huocheng Pea Jelly",
+    "about": "In Lucaogou, a circular scraper shaves pea jelly into fine strands. Big pieces of gluten sit on top, followed by a rich, seasoned gravy.",
+    "short": "Huocheng Jelly"
+  },
+  "乌鲁木齐青稞酿皮": {
+    "title": "Urumqi Barley Niangpi",
+    "about": "Dark barley skins from Qinghai take on a local dressing in Urumqi. Repeated washing of the dough produces chewy strips, served with a sharply vinegary sauce.",
+    "short": "Urumqi Niangpi"
+  },
+  "日喀则朋必": {
+    "title": "Shigatse Pengbi",
+    "about": "Pengbi is Shigatse’s tender pea jelly, served with chili seasoning. In Lhasa, some cafés even offer the snack alongside coffee.",
+    "short": "Pengbi"
+  },
+  "年雄豌豆粉条": {
+    "title": "Nianxiong Pea Noodles",
+    "about": "High-altitude peas from Namling County, Shigatse, supply the starch. Here the same crop used for jelly becomes long noodles that keep well.",
+    "short": "Pea Noodles"
+  },
+  "藏式宽粉": {
+    "title": "Tibetan Wide Noodles",
+    "about": "Small shops on Lhasa’s Ramoche Road serve broad, hot-and-sour noodles alongside fried potato strips. Stalls near the Chakpori market also offer them.",
+    "short": "Tibetan Fen"
+  },
+  "南昌炒粉": {
+    "title": "Nanchang Wok Noodles",
+    "about": "A spatula and chopsticks loosen rice noodles in a hot wok with pork strips, greens and chilies. A few soybean sprouts hide among the strands for a surprise crunch.",
+    "short": "Nanchang Wok Fen"
+  },
+  "南昌汤粉": {
+    "title": "Nanchang Soup Noodles",
+    "about": "The simplest local version contains only white rice noodles, clear broth and a few leaves of greens. It offers a lighter taste alongside Nanchang’s spicy tossed and wok-fried styles.",
+    "short": "Nanchang Soup"
+  },
+  "昌南牛骨粉": {
+    "title": "Changnan Beef Bone Noodles",
+    "about": "One Jingdezhen serving style puts spicy beef bones on their own plate beside a bowl of three-delicacy rice noodles. Gnaw on the bones, then enjoy the hot noodles.",
+    "short": "Beef Bones"
+  },
+  "罗家炒粉": {
+    "title": "Luojia Wok Noodles",
+    "about": "Ginger and garlic sizzle before pork strips, cabbage and fresh chilies join Luojia dried noodles. A quick turn in the wok brings out a toasted rice aroma.",
+    "short": "Luojia Fen"
+  },
+  "洄田排粉": {
+    "title": "Huitian Paifen",
+    "about": "Huitian in Leping makes fine, white rice noodles. Jingdezhen’s local snack list preserves the name paifen, alongside Luojia stir-fries and Changnan beef bones."
+  },
+  "南丰水粉": {
+    "title": "Nanfeng Shuifen",
+    "about": "These fine noodles also go by xianfen and chutongfen. Add rich pork bone broth and a choice of beef or catfish for a homestyle breakfast.",
+    "short": "Nanfeng Fen"
+  },
+  "吉安炒粉": {
+    "title": "Ji’an Fried Noodles",
+    "about": "Breakfast stalls often use bean sprouts in the plain version, adding meat or egg on request. Shredded ginger, scallions and red chilies give the noodles fragrance and shine.",
+    "short": "Ji’an Wok Fen"
+  },
+  "会昌米粉": {
+    "title": "Huichang Rice Noodles",
+    "about": "Evenly sized dried strands keep soup clear and stay long in a wok. Local cooks use them in broth or soak them before dry-frying with vegetables.",
+    "short": "Huichang Fen"
+  },
+  "云潭米粉": {
+    "title": "Yuntan Rice Noodles",
+    "about": "Indica rice and local water go through many traditional steps in Yuntan village, Suban. The dried noodles take the name of their village.",
+    "short": "Yuntan Fen"
+  },
+  "嵩口蛋燕": {
+    "title": "Songkou Egg Strips",
+    "about": "In Songkou, Yongtai, egg and sweet potato starch form a batter for thin pancakes. Sliced after cooling, they combine the fragrance of egg with a springy bite.",
+    "short": "Songkou Danyan"
+  },
+  "闽南炒米粉": {
+    "title": "Minnan Fried Rice Noodles",
+    "about": "Hutou noodles fry with shiitake, dried oysters and lean pork strips. The fine strands capture both the woodland aroma of mushrooms and the briny flavor of the sea.",
+    "short": "Minnan Wok Fen"
+  },
+  "闽南米粉汤": {
+    "title": "Minnan Rice Noodle Soup",
+    "about": "The same Hutou noodles open out in hot broth. Shiitake, dried oysters and pork strips cook together to give the soup its rich flavor.",
+    "short": "Minnan Soup"
+  },
+  "福州拌粉干": {
+    "title": "Fuzhou Tossed Fengan",
+    "about": "An old shop in Gulou, Fuzhou, dresses blanched noodles simply with lard and chopped scallions. Their fragrance is the first thing you notice in this pale bowl.",
+    "short": "Fuzhou Fengan"
+  },
+  "沙岗粉干": {
+    "title": "Shagang Fengan",
+    "about": "These dried rice noodles from Fenglin, Yongjia, are familiar along the Nanxi River. A heritage workshop in the town bears the name of the craft."
+  },
+  "海溪粉干": {
+    "title": "Haixi Fengan",
+    "about": "In Huangfan village, rice typically soaks overnight before milling and shaping the next day. Sunshine dries the noodles, leaving a delicate rice fragrance."
+  },
+  "双桥粉干": {
+    "title": "Shuangqiao Fengan",
+    "about": "After soaking, grinding and pressing rice, makers in Shuangqiao, Qujiang, carefully coil the strands and lay them out on broad drying trays.",
+    "short": "Shuangqiao Fen"
+  },
+  "平阳炒粉干": {
+    "title": "Pingyang Fried Fengan",
+    "about": "Dried noodles from Wushizhang village, Nanyan, are tossed in a hot wok with shiitake and minced meat. The fine strands pick up the flavor without losing their bite.",
+    "short": "Pingyang Fen"
+  },
+  "路桥炒米面": {
+    "title": "Luqiao Fried Mimian",
+    "about": "Mimian here means fine rice noodles. Eat the stir-fry on its own, rolled into a thin pancake or tucked inside a stuffed rice cake.",
+    "short": "Luqiao Mimian"
+  },
+  "梓桐粉丝": {
+    "title": "Zitong Vermicelli",
+    "about": "Makers in Chengjiayuan village, Chun’an, still turn sweet potato starch into translucent vermicelli. Lift a bundle to see how well the strands hold together.",
+    "short": "Zitong Fensi"
+  },
+  "上阮山芋粉丝": {
+    "title": "Shangruan Sweet Potato Vermicelli",
+    "about": "Shangruan village in Jintan grows sweet potatoes and supports many small noodle workshops. The local word shanyu refers to the roots supplying the starch.",
+    "short": "Shangruan Fen"
+  },
+  "陆氏绿豆粉皮": {
+    "title": "Lu Family Mung Bean Sheets",
+    "about": "A Suqian family craft turns mung bean starch into thin sheets. Stir briefly in boiling water and lift them out as soon as they curl, ready to toss cold or fry.",
+    "short": "Lu Family Fenpi"
+  },
+  "睢宁水粉皮": {
+    "title": "Suining Fresh Starch Sheets",
+    "about": "Suining’s spicy sheets often take spinach, red pepper, garlic, vinegar and sesame oil. This entry covers the mung bean version. Sweet potato and potato starch are also used.",
+    "short": "Suining Fenpi"
+  },
+  "鱼头粉皮汤": {
+    "title": "Shanghai Fish Head & Starch Sheets",
+    "about": "Shanghai households make pale and red versions of fish head soup. Once the stock is flavorful, the slippery starch sheets go in for a brief simmer.",
+    "short": "Fish Head Soup"
+  },
+  "上海双档粉丝汤": {
+    "title": "Shanghai Double-Portion Soup",
+    "about": "In old Shanghai, single or double referred to the portions of stuffed tofu sheets and other toppings in vermicelli soup. Shops may pair them with stuffed fried gluten or tofu puffs.",
+    "short": "Shuangdang"
+  },
+  "藏溪徽州粉丝": {
+    "title": "Cangxi Huizhou Vermicelli",
+    "about": "Households in Cangxi village, Xiuning, make vermicelli from local sweet potatoes. In winter, neat bundles turn balconies and courtyards into drying racks.",
+    "short": "Huizhou Fensi"
+  },
+  "阜阳红薯粉丝": {
+    "title": "Fuyang Sweet Potato Vermicelli",
+    "about": "Fuyang makers extract starch from fresh sweet potatoes. Local product guides highlight strands that resist breaking, tolerate long cooking and keep broth clear.",
+    "short": "Fuyang Fensi"
+  },
+  "张店山芋粉丝": {
+    "title": "Zhangdian Sweet Potato Vermicelli",
+    "about": "In Tashansi village, Lu’an, a maker taps a perforated ladle to release fine strands. Arranged after cooling, the noodles turn gradually translucent.",
+    "short": "Zhangdian Fen"
+  },
+  "陡沙河粉丝": {
+    "title": "Doushahe Vermicelli",
+    "about": "Lu’an’s heritage register lists this craft in Shangtushi, Huoshan County. The public listing identifies the project and its location but leaves the source of starch unspecified.",
+    "short": "Doushahe Fen"
+  },
+  "天津拌凉粉": {
+    "title": "Tianjin Cold Mung Bean Jelly",
+    "about": "Once also called menzi, this cooled mung bean jelly is sliced and dressed with thinned sesame paste, soy sauce, vinegar and garlic water. Another local menzi goes into a frying pan.",
+    "short": "Tianjin Jelly"
+  },
+  "天津扒糕": {
+    "title": "Tianjin Pagao",
+    "about": "Flat buckwheat cakes steam, cool and are sliced. Stalls often also sell liangfen, with sesame paste and garlic vinegar to dress either snack."
+  },
+  "汝州绿豆粉皮": {
+    "title": "Ruzhou Mung Bean Sheets",
+    "about": "Soften dried sheets in warm water and tear them by hand. The cold dish can include cucumber, mustard and sesame paste, or strips of meat.",
+    "short": "Ruzhou Fenpi"
+  },
+  "代庄粉皮": {
+    "title": "Daizhuang Fenpi",
+    "about": "In Daizhuang, Guan County, extracted mung bean starch is formed into thin sheets. Natural air-drying makes the finished sheets easy to keep and carry."
+  },
+  "黔江绿豆粉": {
+    "title": "Qianjiang Mung Bean Noodles",
+    "about": "Rice is the main grain, milled with mung beans and soybeans. The batter cooks in thin sheets on iron. Cut and dress the strips, serve with a dip or cook them in chili broth.",
+    "short": "Qianjiang Fen"
+  },
+  "黔江渣海椒米豆腐": {
+    "title": "Qianjiang Chili Rice Tofu",
+    "about": "Golden rice tofu takes a vivid red layer of fermented chili meal called zha haijiao. Its salty, sour heat brings out the smooth texture of the rice tofu.",
+    "short": "Chili Rice Tofu"
+  },
+  "重庆烤苕皮": {
+    "title": "Chongqing Grilled Shaopi",
+    "about": "A thin sweet potato sheet turns on a grill until the edges char. Diced pickled radish and scallions roll inside, giving the chewy exterior a crisp, sour filling.",
+    "short": "Grilled Shaopi"
+  },
+  "岳池米粉": {
+    "title": "Yuechi Rice Noodles",
+    "about": "Fresh rice noodles loosen in cold water, blanch in a strainer and land in bone broth. Local shops specialize in different toppings, from mutton to pork intestine and eel.",
+    "short": "Yuechi Mifen"
+  },
+  "武胜凉粉锅盔": {
+    "title": "Wusheng Jelly Flatbread",
+    "about": "Griddling and baking the guokui leaves a pocket for cool jelly dressed with chili oil, garlic, black bean sauce and Sichuan pepper. The bread stays crisp around the slippery filling.",
+    "short": "Jelly Guokui"
+  },
+  "盐亭酸辣粉": {
+    "title": "Yanting Hot & Sour Noodles",
+    "about": "Local accounts follow the making of sweet potato starch dough into noodles. A hot, sour dressing goes over the springy, smooth strands at serving time.",
+    "short": "Yanting Fen"
+  },
+  "成都红糖冰粉": {
+    "title": "Chengdu Brown Sugar Ice Jelly",
+    "about": "Rubbing ice jelly seeds by hand releases the liquid that sets into a chilled summer dessert. Brown sugar syrup goes on top, with raisins, hawthorn or fresh fruit to taste.",
+    "short": "Chengdu Bingfen"
+  },
+  "蚂蚁上树": {
+    "title": "Ants Climbing a Tree",
+    "about": "Glass noodles star in this Sichuan stir-fry. Crisply fried specks of minced meat cling to the strands, explaining the playful name when you lift a bundle.",
+    "short": "Ants on a Tree"
+  },
+  "长沙猪油拌粉": {
+    "title": "Changsha Lard-Tossed Noodles",
+    "about": "In this alternative to the city’s pork broth noodles, heat from the rice noodles melts the lard into a thin, fragrant coating.",
+    "short": "Lard-Tossed Fen"
+  },
+  "衡阳卤粉": {
+    "title": "Hengyang Brine Noodles",
+    "about": "Thick rice noodles take a hot dip before mixing with rich spiced brine and toppings. Hengyang’s fish noodles highlight the broth, while here the sauce coats smooth strands.",
+    "short": "Hengyang Lufen"
+  },
+  "渣江水粉": {
+    "title": "Zhajiang Shuifen",
+    "about": "Makers in Zhajiang, Hengyang County, sell the long, fine noodles fresh. Soft and smooth with a resilient bite, they reveal a light tang as you chew."
+  },
+  "衡山筒子骨粉": {
+    "title": "Hengshan Marrow Bone Noodles",
+    "about": "Hengshan entered both meat and vegetarian bowls in a Hunan noodle competition. The meat version pours marrow bone stock over blanched rice noodles.",
+    "short": "Marrow Bone Fen"
+  },
+  "衡山素粉": {
+    "title": "Hengshan Mushroom Noodles",
+    "about": "Local wild mushrooms slowly infuse camellia oil, then rest to deepen the aroma. The oil coats rice noodles and seasonal vegetables in this meatless bowl.",
+    "short": "Hengshan Fen"
+  },
+  "白露塘杀猪粉": {
+    "title": "Bailutang Fresh Pork Noodles",
+    "about": "Morning deliveries matter to Chenzhou’s Bailutang stalls. Fresh pork, blood curd, liver and kidney cook to order in hot stock. A poached egg is optional.",
+    "short": "Bailutang Pork"
+  },
+  "邵阳牛肉粉": {
+    "title": "Shaoyang Beef Noodles",
+    "about": "Thick, round rice noodles carry beef in red oil, shredded wood ear and tofu puffs. The puffs soak up the soup and release another burst of chili as you bite.",
+    "short": "Shaoyang Beef"
+  },
+  "芙蓉镇米豆腐": {
+    "title": "Furong Town Rice Tofu",
+    "about": "One local tradition mills rice together with chopped scallions. The heated batter sets into soft, smooth blocks, with flecks of green visible inside each slice.",
+    "short": "Furong Rice Tofu"
+  },
+  "武汉热干粉": {
+    "title": "Wuhan Hot Dry Rice Noodles",
+    "about": "For breakfast, the city’s hot dry noodle seasoning also goes on blanched, well-drained rice noodles. Mix in sesame paste, pickled mustard, spiced radish and minced garlic.",
+    "short": "Hot Dry Fen"
+  },
+  "武汉牛肉炒粉": {
+    "title": "Wuhan Beef Stir-Fry",
+    "about": "Wuhan serves beef rice noodles in soup and from the wok. In the stir-fry, the strands take up beef juices and a smoky sear as they tumble with the meat.",
+    "short": "Wuhan Wok Beef"
+  },
+  "黄陂豆丝": {
+    "title": "Huangpi Dousi",
+    "about": "Rice, mung beans and soybeans are milled together. Each ladleful spreads into a pancake, lifted when the edges curl and the underside turns pale gold, then cooled and cut into strips."
+  },
+  "恩施土家豆皮": {
+    "title": "Enshi Tujia Doupi",
+    "about": "Rice and grains such as mung beans and corn gain elasticity from potato starch. Stone-ground batter sets on a hot pan, then the lifted sheets air-dry.",
+    "short": "Tujia Doupi"
+  },
+  "郧阳红薯粉条": {
+    "title": "Yunyang Sweet Potato Noodles",
+    "about": "A Hubei geographical indication notice lists these sweet potato noodles. This entry links the product to its growing area, leaving individual recipes open.",
+    "short": "Yunyang Fen"
+  },
+  "江口米豆腐": {
+    "title": "Jiangkou Rice Tofu",
+    "about": "Pale yellow rice tofu comes as slices, strips, blocks or little shrimp shapes. Local chili oil and vinegar-preserved chilies dress cold and hot versions.",
+    "short": "Jiangkou Tofu"
+  },
+  "贵阳玫瑰冰粉": {
+    "title": "Guiyang Rose Ice Jelly",
+    "about": "Brown sugar syrup and rose jam coat soft ice jelly. Sesame, crushed peanuts and tart hawthorn bring crunch and a little acidity to each spoonful.",
+    "short": "Rose Bingfen"
+  },
+  "桂林手搓冰凉粉": {
+    "title": "Guilin Hand-Rubbed Ice Jelly",
+    "about": "Dessert shops rub shoofly plant seeds to release a liquid that sets and chills. Osmanthus brown sugar syrup, mint juice and a little white vinegar keep each spoonful refreshing.",
+    "short": "Guilin Ice Jelly"
+  },
+  "灵山黑凉粉": {
+    "title": "Lingshan Grass Jelly",
+    "about": "A local herb known as xiancao gives this soft jelly its dark color. In summer, cubes go into sweet syrup or drinks.",
+    "short": "Grass Jelly"
+  },
+  "南宁凉拌米豆腐": {
+    "title": "Nanning Cold Rice Tofu",
+    "about": "Guangxi reports trace the cold dish to Hunan and Guizhou restaurants in Nanning. Springy pieces of rice tofu come with a spicy garlic and chili dip.",
+    "short": "Cold Rice Tofu"
+  },
+  "河源猪脚粉": {
+    "title": "Heyuan Trotter Noodles",
+    "about": "Heyuan’s dried rice noodles keep well. Hakka cooks soften them in water and serve them in broth with a pork trotter, letting the rice strands soak up the flavor.",
+    "short": "Heyuan Trotter"
+  },
+  "湛江簸箕炊": {
+    "title": "Zhanjiang Bamboo Tray Cake",
+    "about": "Rice batter steams one layer at a time in a woven tray. Cut the cake into small squares in place, sprinkle with sesame and add sesame oil and the local garlic sauce.",
+    "short": "Zhanjiang Cake"
+  },
+  "罗定肠粉": {
+    "title": "Luoding Cheung Fun",
+    "about": "Stone mills grind rice and water into the batter for thin steamed rolls. Taste a corner without sauce first to pick out the rice fragrance.",
+    "short": "Luoding Rolls"
+  },
+  "高明濑粉": {
+    "title": "Gaoming Laifen",
+    "about": "Makers test the consistency of their non-glutinous rice batter before shaping the noodles. Hot stock surrounds the strands with thin strips of meat, egg and ginger."
+  },
+  "恩平濑粉": {
+    "title": "Enping Laifen",
+    "about": "Families traditionally joined forces before Mid-Autumn to soak and pound late-harvest rice, sift the flour and press dough into long noodles. They now also appear in everyday meals."
+  },
+  "马冈濑粉": {
+    "title": "Magang Laifen",
+    "about": "In Magang, Kaiping, long noodles symbolize lasting good fortune at the seventh-month festival. Makers press rice dough into strands roughly two millimeters across."
+  },
+  "潮州炒粿条": {
+    "title": "Chaozhou Fried Kway Teow",
+    "about": "Shacha sauce and dark soy coat broad rice strips in a hot wok. Beef, Chinese broccoli and sprouts are one combination. Some stalls use oysters or squid.",
+    "short": "Fried Kway Teow"
+  },
+  "潮州粿汁": {
+    "title": "Chaozhou Kway Chap",
+    "about": "Thin rice pancakes are snipped into triangles and simmered in a slightly thick soup. Scallion lard goes on top, with braised meat or pressed tofu alongside.",
+    "short": "Kway Chap"
+  },
+  "汕头猪杂粿条": {
+    "title": "Shantou Pork Kway Teow",
+    "about": "Choose kidney, liver and pork blood curd at a blanch-to-order stall. Rolling bone broth cooks the selection before it joins the rice strips and local greens.",
+    "short": "Pork Kway Teow"
+  },
+  "汕头海鲜粿条": {
+    "title": "Shantou Seafood Kway Teow",
+    "about": "Diners choose their seafood and the shop cooks it briefly in hot stock. The flavor of the soup around the soft rice strips changes with each selection.",
+    "short": "Seafood Kway Teow"
+  },
+  "中山金吒粉果": {
+    "title": "Zhongshan Jinzha Dumplings",
+    "about": "Shiqi’s plump dumplings have pointed ends. Rice flour and tapioca wrappers enclose diced braised pork cheek with red fermented tofu, ginger and scallions.",
+    "short": "Jinzha Dumplings"
+  },
+  "澳门炒米": {
+    "title": "Macao Fried Vermicelli",
+    "about": "A recreation of a workers’ tea-stall dish combines ham, sprouts, shrimp and char siu with shredded sweet-and-sour pickles. The sharp crunch offsets the savory noodles.",
+    "short": "Macao Mai Fun"
+  },
+  "港式牛腩河": {
+    "title": "Hong Kong Brisket Ho Fun",
+    "about": "In Causeway Bay noodle shops, ho refers to flat rice noodles that carry the brisket broth. The same shops may pair them with fish balls and sliced fish cakes.",
+    "short": "HK Brisket"
+  },
+  "港式车仔米粉": {
+    "title": "Hong Kong Cart Vermicelli",
+    "about": "At a cart noodle stall, first choose the noodles, then toppings and sauce. This rice vermicelli version can take pork blood curd with brisket gravy or satay sauce.",
+    "short": "Cart Noodles"
+  },
+  "开山红薯粉": {
+    "title": "Kaishan Sweet Potato Noodles",
+    "about": "Settled sweet potato starch is mixed with spring water and steamed in sheets. The sheets chill and stretch before being cut at just the right firmness and dried in the sun.",
+    "short": "Kaishan Fen"
+  },
+  "里松蕨粉": {
+    "title": "Lisong Fern Starch",
+    "about": "On Gupo Mountain’s western slopes, Lisong processes local fern into starch. Stirred into water, it makes a smooth pudding with a light, fresh aroma.",
+    "short": "Lisong Fern"
+  },
+  "贺州三角包": {
+    "title": "Hezhou Triangle Dumplings",
+    "about": "Three corners of a starch wrapper fold around chopped pork, green beans, jicama and wood ear. Larger than typical rice dumplings, a plate with dipping sauce makes breakfast.",
+    "short": "Triangle Rolls"
+  },
+  "马峰凉粉": {
+    "title": "Mafeng Seed Jelly",
+    "about": "In Mafeng village, soaked jelly seeds are rubbed in a cloth bag. A little ash water sets the strained liquid into a clear gel, sometimes served with Guangxi pickles.",
+    "short": "Mafeng Jelly"
+  },
+  "龙州卷筒粉": {
+    "title": "Longzhou Rice Rolls",
+    "about": "Also called gao, these rolls combine raw and scalded rice batters. Pork and fennel steam on the sheet before rolling, with wild wampee sauce for dipping.",
+    "short": "Longzhou Rolls"
+  },
+  "江州卷筒粉": {
+    "title": "Jiangzhou Rice Rolls",
+    "about": "Some Chongzuo shops steam the sheet before adding cooked filling. Long beans and wood ear bring crunch, while local pickles and wild wampee sauce add two kinds of tang.",
+    "short": "Jiangzhou Rolls"
+  },
+  "扶绥黄皮果凉拌粉": {
+    "title": "Fusui Wampee Noodles",
+    "about": "A shop on Linjiang Road in Xinning adds sweet-tart wampee fruit to cool noodles. The fruity dressing balances its roast suckling pig.",
+    "short": "Wampee Fen"
+  },
+  "凭祥越南鸡肉粉": {
+    "title": "Pingxiang Chicken Pho",
+    "about": "Vietnamese restaurants in the border city of Pingxiang serve tender chicken over rice noodles in a clear broth, one local breakfast option.",
+    "short": "Pingxiang Pho"
+  },
+  "百色酸甜干捞粉": {
+    "title": "Baise Sweet & Sour Noodles",
+    "about": "Pickled greens, cucumber, blistered peppers and scallions top this summer bowl. Lift from the bottom with chopsticks to distribute the sweet-sour dressing.",
+    "short": "Baise Ganlao"
+  },
+  "百色炒粉虫": {
+    "title": "Baise Fried Fenchong",
+    "about": "Rolling short rice noodles against the back of a bamboo tray leaves ridges. Fry with shredded beef, pickled bamboo, fermented beans, garlic and chilies.",
+    "short": "Baise Fenchong"
+  },
+  "北海猪杂粉": {
+    "title": "Beihai Pork Offal Noodles",
+    "about": "Breakfast stalls blanch sliced pork, liver and intestine to order. Enjoy their different textures while the soup is still steaming.",
+    "short": "Beihai Pork"
+  },
+  "藤县葛根粉丝": {
+    "title": "Tengxian Kudzu Vermicelli",
+    "about": "Local kudzu goes into several foods. This entry covers fine strands, while fresh rice noodles and fenli may also contain varying amounts of kudzu.",
+    "short": "Kudzu Fensi"
+  },
+  "柳州螺蛳粉火锅": {
+    "title": "Liuzhou Luosifen Hot Pot",
+    "about": "A communal take developed by local shops starts with duck feet, chicken feet and winter melon. Eat the meat, dip vegetables and finish with rice noodles in the tangy bamboo-scented broth.",
+    "short": "Luosifen Pot"
+  },
+  "荣昌黄凉粉": {
+    "title": "Rongchang Yellow Jelly",
+    "about": "Soaked local peas are milled and cooked into a golden block. Vendors cut the soft jelly into very fine strands and season with ginger, garlic, scallions and a touch of mala.",
+    "short": "Rongchang Jelly"
+  },
+  "奉节斑鸠叶凉粉": {
+    "title": "Fengjie Leaf Jelly",
+    "about": "Fresh leaves supply the green color. Scalding and pounding releases the juice, which is strained through cloth and set with clarified ash water.",
+    "short": "Fengjie Jelly"
+  },
+  "巫山翡翠凉粉": {
+    "title": "Wushan Jade Jelly",
+    "about": "Pectin in local premna leaves sets this bright green jelly in the Wu Gorge and Daning River area. Pickled chilies, fragrant vinegar and minced garlic add a sharp kick.",
+    "short": "Jade Jelly"
+  },
+  "綦江黄荆凉粉": {
+    "title": "Qijiang Leaf Jelly",
+    "about": "Leaves known locally as huangjing are crushed and strained. In Qijiang, ash from cypress twigs is stirred quickly into the green juice, which sets as it cools.",
+    "short": "Qijiang Jelly"
+  },
+  "龙凤红苕凉粉": {
+    "title": "Longfeng Sweet Potato Jelly",
+    "about": "Longfeng in Hechuan uses sweet potato starch. Compare it with Rongchang’s peas and Wushan’s leaf juice for three different jelly bases within Chongqing.",
+    "short": "Longfeng Jelly"
+  },
+  "武隆颜婆冰粉": {
+    "title": "Wulong Yanpo Ice Jelly",
+    "about": "Yanpo jelly sets with the seeds of the shoofly plant. Like Fengjie’s leaf jelly, this summer snack uses pectin from a plant.",
+    "short": "Yanpo Jelly"
+  },
+  "成都黄凉粉": {
+    "title": "Chengdu Yellow Pea Jelly",
+    "about": "Dongzikou shops cut yellow jelly into squares and toss them with thick sauce and chili oil. Under the coating, each bite still tastes of peas.",
+    "short": "Chengdu Jelly"
+  },
+  "成都旋子凉粉": {
+    "title": "Chengdu Shaved Liangfen",
+    "about": "A perforated scraper called a xuanzi turns over a whole block of white jelly and releases glossy strands. Chili oil and soy sauce dress them.",
+    "short": "Shaved Liangfen"
+  },
+  "成都热米凉粉": {
+    "title": "Chengdu Hot Rice Jelly",
+    "about": "At Dongzikou’s jelly shops, rice jelly also comes hot. The set jelly is diced, heated and seasoned before serving.",
+    "short": "Hot Rice Jelly"
+  },
+  "荥经凉粉": {
+    "title": "Yingjing Liangfen",
+    "about": "Mountain-grown peas give this Sichuan jelly the crisp, refreshing texture noted in local travel guides. It can stand alone as a staple or accompany rice.",
+    "short": "Yingjing Jelly"
+  },
+  "延边橡子凉粉": {
+    "title": "Yanbian Acorn Jelly",
+    "about": "Korean communities in Yanbian use acorn starch to make jelly. A local technical standard documents the process, serving styles and storage.",
+    "short": "Acorn Jelly"
+  },
+  "东北粉耗子": {
+    "title": "Northeast Fenhaozi",
+    "about": "Jilin potato processors make short, plump starch noodles, some with hollow centers. Often sold alongside fresh potato noodles, they suit hot pots and malatang.",
+    "short": "Fenhaozi"
+  },
+  "抚顺麻辣拌宽粉": {
+    "title": "Fushun Mala Wide Noodles",
+    "about": "Choose the ingredients for a Fushun malaban. Here broad noodles, tofu skin, fish balls and cabbage are blanched, drained and dressed with a numbing, hot, sweet-sour sauce.",
+    "short": "Fushun Malaban"
+  },
+  "灵丘苦荞凉粉": {
+    "title": "Lingqiu Buckwheat Jelly",
+    "about": "Vendors draw a willow-leaf blade back and forth to shave fine strips. The local “salt water” is a vinegar and scallion dressing, finished with chili and sesame even in winter.",
+    "short": "Lingqiu Jelly"
+  },
+  "承德绿豆凉粉": {
+    "title": "Chengde Mung Bean Jelly",
+    "about": "A blade shaves set mung bean jelly into silky strips. Each cool bowl is seasoned to taste with sour, salty, numbing and spicy notes.",
+    "short": "Chengde Jelly"
+  },
+  "微山湖鸭蛋炒粉皮": {
+    "title": "Weishan Duck Egg & Starch Sheets",
+    "about": "Near Weishan Lake, broken sweet potato sheets soak while fresh duck eggs fry separately. Garlic and wrinkled peppers flavor the pan before the sheets and eggs come together.",
+    "short": "Duck Egg Fenpi"
+  },
+  "石塘山粉糊": {
+    "title": "Shitang Savory Starch Porridge",
+    "about": "For the winter solstice in this fishing village, vegetables and seafood fry first. A thin starch mixture is stirred in slowly until it gathers the fish and radish into a thick porridge.",
+    "short": "Shitang Porridge"
+  },
+  "温岭炒绿豆面": {
+    "title": "Wenling Fried Lüdoumian",
+    "about": "Though the name mentions mung beans, Wenling presses these noodles from sweet potato starch. A dry, smoky banquet stir-fry often includes seafood and seasonal vegetables.",
+    "short": "Wenling Fen"
+  },
+  "黄岩绿豆面": {
+    "title": "Huangyan Lüdoumian",
+    "about": "In western Huangyan, sweet potato noodles simmer with stuffed tofu knots, little meatballs and bamboo shoots. Vinegar and chopped scallions go in as the hot soup is served.",
+    "short": "Huangyan Fen"
+  },
+  "闽清泥鳅灴粉干": {
+    "title": "Minqing Loach Fengan",
+    "about": "Soak Chakou dried noodles and steam the loach separately. They meet in soup with Minqing greens preserved in lees, baby taro and wine lees.",
+    "short": "Loach Fengan"
+  },
+  "漳州粉粿": {
+    "title": "Zhangzhou Fenguo",
+    "about": "Boiling water is stirred slowly into sweet potato starch slurry until glossy and thick. Once cool, the set gel is cut into strips or chunks and served in syrup.",
+    "short": "Zhangzhou Fen"
+  },
+  "新港粉条冰": {
+    "title": "Xingang Shaved Ice Noodles",
+    "about": "Near the temple in Xingang, Chiayi, vendors hand-make sweet potato noodles early each morning. Clear, springy strands go over shaved ice with brown sugar syrup in summer.",
+    "short": "Xingang Ice"
+  },
+  "融水刮盆粉": {
+    "title": "Rongshui Scraped Noodles",
+    "about": "Each bowl starts with a freshly steamed tray of rice batter. Some shops mill brown rice, steam it in an iron pan and scrape the sheet out with a spoon before adding toppings and brine.",
+    "short": "Scraped Fen"
+  },
+  "思旺桥头粉": {
+    "title": "Siwang Bridgehead Noodles",
+    "about": "In Siwang, Pingnan, long scissors snip cool rice sheets into strips. These “scissor noodles” take scallion-ginger oil when cold, or brisket and char siu in soup.",
+    "short": "Siwang Qiaotou"
+  },
+  "藤县同心米粉": {
+    "title": "Tengxian Tongxin Noodles",
+    "about": "Soaked rice is milled, steamed and sun-dried. The fine, translucent strands keep soup clear and also suit a quick stir-fry with pork strips and egg.",
+    "short": "Tongxin Mifen"
+  },
+  "上思酸粉": {
+    "title": "Shangsi Sour Noodles",
+    "about": "Choose char siu, duck or duck offal as a topping. Crunchy pickled radish, cucumber and fried peanuts join the sweet and sour rice noodles.",
+    "short": "Shangsi Fen"
+  },
+  "平睦石磨粉": {
+    "title": "Pingmu Stone-Milled Noodles",
+    "about": "Both cooked and soaked raw rice go through the mill. A whole sheet steams on a bamboo tray, then hangs on a pole to cool. Egg and sauce can go on at the table.",
+    "short": "Pingmu Fen"
+  },
+  "常德米粉": {
+    "title": "Changde Rice Noodles",
+    "about": "Strained rice batter steams halfway before kneading. The dough is pressed through round holes into boiling water, then cooled. Beef, pork strips and trotters are popular toppings.",
+    "short": "Changde Fen"
+  },
+  "安仁烫皮": {
+    "title": "Anren Tangpi",
+    "about": "A turn of a metal pan spreads japonica rice batter into a thin sheet for steaming. Hosts in Anren reheat the sheets and add egg or pork strips for guests."
+  },
+  "宜章猪蹄粉": {
+    "title": "Yizhang Pork Trotter Noodles",
+    "about": "Street stalls soak local dried rice noodles fully before adding well-seasoned trotters. Soft, sticky skin complements the chewy strands.",
+    "short": "Yizhang Fen"
+  },
+  "宁远猪脑粉": {
+    "title": "Ningyuan Pork Brain Noodles",
+    "about": "This version of Ningyuan shuifen pairs tender pork brain with marrow, pork blood curd and rice tofu. A chopstickful of noodles also catches crisp shreds of taro.",
+    "short": "Ningyuan Fen"
+  },
+  "贵阳砂锅粉": {
+    "title": "Guiyang Clay Pot Noodles",
+    "about": "A Nanming shop fries preserved mustard stem, kelp and daylily buds before adding marrow broth, meatballs and liver. Fine rice noodles go into the boiling pot, which comes straight to the table.",
+    "short": "Clay Pot Fen"
+  },
+  "云县鸡肉米线": {
+    "title": "Yunxian Chicken Mixian",
+    "about": "In Yunxian, Lincang, local chicken makes both the topping and the slow-simmered stock. The fragrant broth pours over hot rice noodles and pieces of meat.",
+    "short": "Yunxian Chicken"
+  },
+  "昭通红烧米线": {
+    "title": "Zhaotong Braised Pork Mixian",
+    "about": "Cabbage, chives and rice noodles cook briefly together. Stock and red-braised pork with its juices go on top, followed by pickles, scallions and chili crisp.",
+    "short": "Zhaotong Mixian"
+  },
+  "腾冲饵丝": {
+    "title": "Tengchong Ersi",
+    "about": "Whole rice grains steam until soft. Pounding them in a stone mortar gives the rice the dense, flexible texture needed to form even strands."
+  },
+  "澄江藕粉": {
+    "title": "Chengjiang Lotus Root Starch",
+    "about": "People grow lotus roots and extract starch on the shores of Fuxian Lake. Stirring in hot water produces a clear, thick pudding with a delicate lotus aroma.",
+    "short": "Chengjiang Fen"
+  },
+  "西湖藕粉": {
+    "title": "West Lake Lotus Root Starch",
+    "about": "Sanjia village outside Hangzhou is famous for this specialty. Makers mill and strain fresh roots, let the starch settle into blocks and shave off thin flakes that thicken in hot water.",
+    "short": "West Lake Fen"
+  },
+  "普宁肠粉": {
+    "title": "Puning Rice Rolls",
+    "about": "Thin yet resilient wrappers often hold fresh shrimp and oysters. There can be enough flavorful liquid on the plate to scoop up with a spoon."
+  },
+  "潮阳海鲜肠粉": {
+    "title": "Chaoyang Seafood Rice Rolls",
+    "about": "Several fillings often share a sheet. Squid, shrimp and pork sit with mushrooms and crunchy preserved radish. Diners can choose the greens.",
+    "short": "Seafood Rolls"
+  },
+  "饶平甜肠粉": {
+    "title": "Raoping Sweet Rice Rolls",
+    "about": "Raoping offers both sweet and savory toppings for steamed rice rolls. Golden syrup and salty bits of preserved radish go over the hot sheets in this version.",
+    "short": "Sweet Rolls"
+  },
+  "潮州沙茶粿": {
+    "title": "Chaozhou Shacha Kueh",
+    "about": "Blanch flat rice noodles twice and drain before mixing with shacha sauce, peanut paste and fish sauce. Poached meat slices or seafood complete the dish.",
+    "short": "Shacha Kueh"
+  },
+  "龙岩清汤粉": {
+    "title": "Longyan Clear Soup Noodles",
+    "about": "Clear stock from fresh pork bones goes over blanched rice noodles before the final topping, called gaitou. The delicate broth leaves room for the rice aroma.",
+    "short": "Longyan Fen"
+  },
+  "澳门咸虾米粉汤": {
+    "title": "Macao Sopa de Lacassá",
+    "about": "Shrimp paste contributes to the savory broth around fine rice noodles. The Macao University of Tourism lists this soup among representative Macanese dishes.",
+    "short": "Lacassá"
+  },
+  "港式碗仔翅": {
+    "title": "Hong Kong Wun Zai Chi",
+    "about": "This street soup uses short glass noodles, shredded meat and shiitake in a thick broth. Ribbons of egg and a few drops of red vinegar finish the bowl.",
+    "short": "Wun Zai Chi"
+  },
+  "宜兰米粉羹": {
+    "title": "Yilan Thick Noodle Soup",
+    "about": "Some shops start with pork bones and shrimp, then thicken the soup with rice noodles and vegetables. A local museum notes that vendors switch bamboo preparations when fresh shoots turn bitter.",
+    "short": "Yilan Soup"
+  },
+  "前门爆肚粉": {
+    "title": "Qianmen Tripe Vermicelli",
+    "about": "A newer street version warms precooked tripe and glass noodles in a paper bowl with sesame paste, chili oil and cilantro. Longtime baodu shops blanch fresh tripe to order.",
+    "short": "Qianmen Tripe"
+  },
+  "天津锅巴菜": {
+    "title": "Tianjin Gabacai",
+    "about": "Ground mung beans and millet cook into thin pancakes cut in willow-leaf strips. Dip in vegetarian gravy and finish with sesame paste, fermented tofu sauce and cilantro."
+  },
+  "河间驴肉焖子": {
+    "title": "Hejian Donkey Broth Menzi",
+    "about": "A huoshao flatbread can hold both donkey meat and a slice of menzi. Sweet potato starch sets in the seasoned cooking broth, capturing its meaty flavor.",
+    "short": "Hejian Menzi"
+  },
+  "大同羊杂粉汤": {
+    "title": "Datong Mutton Offal Soup",
+    "about": "Chopped offal shares the hot soup with noodles locally called shanyao fentiao. They catch the mutton broth, which turns red with a spoonful of chili oil.",
+    "short": "Datong Fentang"
+  },
+  "巴盟烩酸菜": {
+    "title": "Bayannur Pickled Cabbage Stew",
+    "about": "This household pot combines noodles, potatoes and ribs under chopped pickled cabbage. The liquid reduces until the potatoes are tender and the strands still silky.",
+    "short": "Bayannur Stew"
+  },
+  "兰州浆水漏鱼": {
+    "title": "Lanzhou Sour “Fish” Noodles",
+    "about": "Thick pea paste drips into little tailed shapes. Once cool, they take a ladle of fermented vegetable brine. Mung bean or wheat flour can also form the little “fish.”",
+    "short": "Jiangshui Louyu"
+  },
+  "汉中粉皮子": {
+    "title": "Hanzhong Fern Sheets",
+    "about": "In the mountains of Hanzhong, fern root starch makes thick, slightly opaque sheets. Sun-drying preserves them, and summer stalls serve them cold with a hot-and-sour dressing.",
+    "short": "Fern Fenpi"
+  },
+  "昌吉丸子汤": {
+    "title": "Changji Meatball Soup",
+    "about": "Fried meatballs and sliced braised beef go into clear beef bone stock. Sweet potato noodles soak up the broth under frozen tofu and king oyster mushrooms.",
+    "short": "Changji Soup"
+  },
+  "徐州蛙鱼": {
+    "title": "Xuzhou Wayu",
+    "about": "Little tadpole shapes made of sweet potato starch slip around the bowl. Sweet vinegar, chopped peanuts and pickled mustard add tang and crunch."
+  },
+  "淮北娃娃鱼": {
+    "title": "Huaibei Wawayu",
+    "about": "An order of “baby fish” in Huaibei brings sweet potato jelly. Pickled mustard cuts through the sweet vinegar, with a spoonful of chili oil for those who like heat."
+  },
+  "沙县泥鳅粉干": {
+    "title": "Shaxian Loach Noodles",
+    "about": "Shaxian street shops pair dried rice noodles with loach in soup. Some use house wine lees and shrimp oil, leaving a faint wine aroma in the broth.",
+    "short": "Shaxian Loach"
+  },
+  "桂林牛腩粉": {
+    "title": "Guilin Brisket Noodles",
+    "about": "One of Guilin’s four classics. A Qixing shop braises brisket with soybeans and dresses the rice noodles with the juices. A ladle of sweet radish broth turns it into soup.",
+    "short": "Guilin Brisket"
+  },
+  "桂林三鲜煮粉": {
+    "title": "Guilin Three Delicacies",
+    "about": "Each order cooks in its own small pot. The three delicacies are pork liver, intestine and lean slices, cooked with crisp lettuce in bone stock.",
+    "short": "Guilin Trio"
+  },
+  "南宁老友炒粉": {
+    "title": "Nanning Fried Laoyoufen",
+    "about": "Pickled bamboo, garlic, chilies and fermented black beans sizzle before the fresh flat noodles hit the wok. A smoky finish marks this fried take on Nanning’s old-friend flavor.",
+    "short": "Fried Laoyoufen"
+  },
+  "南宁老友牛肉干捞粉": {
+    "title": "Nanning Dry Beef Laoyoufen",
+    "about": "Pickled shoots, garlic, chilies and black beans give beef-topped noodles the familiar old-friend flavor. Just a little broth concentrates the sour heat on the meat and noodles.",
+    "short": "Beef Laoyoufen"
+  },
+  "南宁老友猪杂粉": {
+    "title": "Nanning Offal Laoyoufen",
+    "about": "Tender liver and crisp pork intestine join pickled bamboo and fermented black beans. Each Nanning shop adjusts the balance of acidity and chili heat.",
+    "short": "Offal Laoyoufen"
+  },
+  "丹竹梅令粉": {
+    "title": "Danzhu Meiling Fen",
+    "about": "Mix raw and cooked rice batters, steam, cool and hand-cut into strips. Serve with roast duck and pickled chilies, stir-fry in a hot wok or add broth.",
+    "short": "Meiling Fen"
+  },
+  "平南炒湿粉": {
+    "title": "Pingnan Fresh Noodle Stir-Fry",
+    "about": "Shifen is the local name for fresh round or flat noodles. One version fries cured sausage with greens preserved in lees, then tosses in the fresh round strands.",
+    "short": "Pingnan Wok Fen"
+  },
+  "东兴越南卷粉": {
+    "title": "Dongxing Vietnamese Rice Rolls",
+    "about": "In the border city of Dongxing, translucent steamed rice sheets wrap minced pork, wood ear and shallots and come with sauce. Fried spring rolls use a different wrapper.",
+    "short": "Dongxing Rolls"
+  },
+  "北海牛腩粉": {
+    "title": "Beihai Brisket Noodles",
+    "about": "Beihai breakfast stalls also serve beef alongside their seafood options. Finely cut brisket simmers until juicy and tender before joining hot rice noodles in broth.",
+    "short": "Beihai Beef"
+  },
+  "钦州簸箕粉": {
+    "title": "Qinzhou Basket Noodles",
+    "about": "Fresh rice batter spreads across a shallow bamboo basket and steams into a thin sheet. A sliver of bamboo runs around the edge to release it in one piece.",
+    "short": "Qinzhou Basket"
+  },
+  "南宁牛巴剪口粉": {
+    "title": "Nanning Niuba Scissor Noodles",
+    "about": "At Yulin-style shops in Nanning, scissors cut broad, thin rice sheets. A dry toss pairs their softness with the chew of spiced niuba beef.",
+    "short": "Niuba Fen"
+  },
+  "昆明卤米线": {
+    "title": "Kunming Sauced Mixian",
+    "about": "Warm, drained rice noodles take fried meat sauce and Kunming’s sweet soy sauce. Chives, peanuts and chopped preserved cabbage add bite to the salty-sweet mix.",
+    "short": "Kunming Mixian"
+  },
+  "大余烫皮": {
+    "title": "Dayu Tangpi",
+    "about": "Rice batter steams into a translucent sheet in southern Jiangxi. Roll it while soft to slice and dry, or wrap it around fried dried shrimp, pork and pickles."
+  },
+  "丰顺捆粄": {
+    "title": "Fengshun Kunban",
+    "about": "In Fengshun, a broad, thin rice wrapper rolls into a bundle around the filling. Pork, salted vegetables, chives and pressed tofu appear in different combinations."
+  },
+  "信丰萝卜饺": {
+    "title": "Xinfeng Radish Dumplings",
+    "about": "Scalded sweet potato starch makes a dough for local daikon and meat. The steamed wrapper stays supple and translucent enough to show the filling.",
+    "short": "Radish Dumplings"
+  },
+  "刘井粉丝": {
+    "title": "Liujing Sweet Potato Vermicelli",
+    "about": "Liujing, Pizhou, makes both dried strands and thin sheets from sweet potato starch. Xuzhou lists the vermicelli craft as local cultural heritage.",
+    "short": "Liujing Fensi"
+  },
+  "织金荞凉粉": {
+    "title": "Zhijin Buckwheat Jelly",
+    "about": "Cooked buckwheat batter cools fully before shaving into strands. One Zhijin dip blends fried soybeans, fermented tofu, Sichuan pepper oil and vinegar.",
+    "short": "Zhijin Jelly"
+  },
+  "绵阳肥肠米粉": {
+    "title": "Mianyang Intestine Noodles",
+    "about": "The fine rice noodles need only a quick dip in boiling water. Hot broth and a topping of tender pork intestine follow them into the bowl.",
+    "short": "Mianyang Offal"
+  },
+  "牛华豆腐脑": {
+    "title": "Niuhua Doufunao",
+    "about": "This Leshan take on savory tofu pudding adds starch noodles and crisp fried dough twists. Soft tofu, peanuts and steamed meat join the thick sauce."
+  },
+  "罗城滤粉": {
+    "title": "Luocheng Lüfen",
+    "about": "A sieve lets rice batter drip into boiling water, forming short white noodles. Lift the tender strands and add pickled bamboo, minced meat and crushed peanuts.",
+    "short": "Luocheng Lüfen"
+  },
+  "河池凉拌粉": {
+    "title": "Hechi Cold Noodles",
+    "about": "Char siu, pork cracklings and fish mint root sit on cut noodles in a sweet and sour dressing. Lift in bracken, cucumber and fried soybeans for crunch to the last bite.",
+    "short": "Hechi Cold Fen"
+  },
+  "灵城刮粉": {
+    "title": "Lingcheng Scraped Noodles",
+    "about": "Raw and cooked rice batters combine in a thin layer on an oiled steamer tray. Add minced meat and an optional egg, then scrape up the silky steamed sheet.",
+    "short": "Lingcheng Fen"
+  },
+  "桂林油茶鱼粉": {
+    "title": "Guilin Oil Tea Fish Noodles",
+    "about": "A Gongcheng-style shop in Guilin cooks rice noodles and fresh grass carp in freshly beaten oil tea. Toasted rice and fried puffs finish the tea-scented soup.",
+    "short": "Oil Tea Fish"
+  },
+  "兴宾红薯粉": {
+    "title": "Xingbin Sweet Potato Noodles",
+    "about": "At a Shiling harvest festival in Laibin, cooks showed three ways to enjoy these bouncy noodles. Stir-fry them, serve in broth or steam and dip.",
+    "short": "Xingbin Fen"
+  },
+  "防城港猪头肉粉": {
+    "title": "Fangchenggang Pork Head Noodles",
+    "about": "A thick layer of seasoned, cooked pork head meat covers fine rice noodles in this street-side bowl. A ladle of fresh broth goes on last.",
+    "short": "Pork Head Fen"
+  },
+  "宁明生榨粉": {
+    "title": "Ningming Pressed Noodles",
+    "about": "Thick rice batter is pressed through small holes into boiling water to order. Lift the fresh strands and scatter with fried minced meat and seasonings.",
+    "short": "Ningming Fen"
+  },
+  "钦州海鲜粉": {
+    "title": "Qinzhou Seafood Noodles",
+    "about": "One local broth starts with pork and offal. Choose squid, mud crab or prawns to cook over high heat for a soup with the depth of both meat and seafood.",
+    "short": "Qinzhou Seafood"
+  },
+  "钦州卷粉": {
+    "title": "Qinzhou Rice Rolls",
+    "about": "Chopped beans, sprouts, wood ear and minced meat make a crunchy filling for a soft rice wrapper. Sweet and sour wampee sauce brings out the rice aroma.",
+    "short": "Qinzhou Rolls"
+  },
+  "那良炒粉": {
+    "title": "Naliang Fried Noodles",
+    "about": "Naliang is a town in Fangchenggang. At Dongxing’s night market, the dish pairs rice noodles with a whole set of chicken giblets, sprouts and water spinach in a fragrant dry stir-fry.",
+    "short": "Naliang Wok Fen"
+  },
+  "博白凉拌粉": {
+    "title": "Bobai Cold Noodles",
+    "about": "A Bobai-style shop in Guilin rolls chives in thin rice sheets and dresses the pieces with sweet chili sauce and meat brine. Add pickled beans and peanuts for crunch.",
+    "short": "Bobai Cold Fen"
+  },
+  "弥勒卤鸡米线": {
+    "title": "Mile Braised Chicken Mixian",
+    "about": "Black cardamom and star anise infuse slowly cooked chicken. Spoon the braising liquid into the bowl first, then add blanched noodles, chicken slices, chives and chili crisp.",
+    "short": "Mile Chicken"
+  },
+  "遵义米皮": {
+    "title": "Zunyi Rice Sheets",
+    "about": "Chili, soybeans and meat topping stain the white sheets red as you mix. The longtime Liu Erma shop selects Guichao rice from northern Guizhou and pays close attention to its chilies.",
+    "short": "Zunyi Mipi"
+  },
+  "正安蒸米皮": {
+    "title": "Zheng’an Steamed Rice Sheets",
+    "about": "Rice batter steams on taut cloth stretched over a round frame. The cut sheets take ginger, garlic and Sichuan pepper water, vinegar and chili oil, with optional fish mint root.",
+    "short": "Zheng’an Mipi"
+  },
+  "禾亭水粉": {
+    "title": "Heting Shuifen",
+    "about": "Lean pork stock gives Heting’s fine rice noodles a faint sweet tang even without vinegar. Add a savory topping, chopped scallions, soy sauce and chilies."
+  },
+  "永州鱼粉": {
+    "title": "Yongzhou Fish Noodles",
+    "about": "Bighead carp is a frequent choice. The cook separates the head and boneless flesh, lightly fries them and adds just enough broth for the rice noodles to soak up the fish flavor.",
+    "short": "Yongzhou Fish"
+  },
+  "南城水粉": {
+    "title": "Nancheng Shuifen",
+    "about": "Magu rice soaks in spring water for these handmade noodles. Hongmen Lake fish may appear as head, skin or fillet, or be shaped into fish balls for soup."
+  },
+  "梅州腌粉": {
+    "title": "Meizhou Dressed Noodles",
+    "about": "Minced garlic sizzles in oil, then joins soy sauce and lard. Toss into just-blanched rice noodles and finish with a pinch of chopped scallions.",
+    "short": "Meizhou Yanfen"
+  },
+  "梅州鱼散粉": {
+    "title": "Meizhou Minced Fish Noodles",
+    "about": "Boneless mud carp is chopped as small as rice grains and fried with ginger, Hakka wine lees and egg. Fresh rice noodles enter last, with bits of fish between the strands.",
+    "short": "Minced Fish Fen"
+  },
+  "梅州鱼头煮粉": {
+    "title": "Meizhou Fish Head Noodles",
+    "about": "A salted fish head fries slowly with ginger. Once the stock turns milky, loosen the noodles in it and add pepper and scallions for a Meizhou late-night snack.",
+    "short": "Fish Head Fen"
+  },
+  "梅州米粉丸": {
+    "title": "Meizhou Rice Noodle Balls",
+    "about": "Diced pork belly, shiitake, squid and dried shrimp are fried until fragrant and mixed with rice noodles and tapioca starch. Hand-shaped balls then steam together.",
+    "short": "Noodle Balls"
+  },
+  "琼海鸡屎藤粑仔": {
+    "title": "Qionghai Herb Rice Bites",
+    "about": "Skunk vine and sticky rice are milled together into fragrant green morsels. Street vendors serve them with iced coconut milk in summer and warm ginger and brown sugar soup in winter.",
+    "short": "Green Rice Bites"
+  },
+  "福清番薯丸米粉": {
+    "title": "Fuqing Sweet Potato Dumplings",
+    "about": "Mashed sweet potato wraps laver, cabbage and lean pork. In one local soup, the dumplings cook with pickled bamboo, rice noodles and clams.",
+    "short": "Fuqing Dumplings"
+  },
+  "洛阳假海参": {
+    "title": "Luoyang Mock Sea Cucumber",
+    "about": "For the Water Banquet, chopped sweet potato noodles, starch, minced meat and wood ear form long pieces. Steam them first, then braise in stock with pepper and vinegar.",
+    "short": "Luoyang Fen"
+  },
+  "禹州粉条": {
+    "title": "Yuzhou Sweet Potato Noodles",
+    "about": "Local sweet potatoes are washed, pulped and strained for starch. Sieve-formed strands dry in the sun and keep their bite after long cooking. They also go into Yuzhou menzi.",
+    "short": "Yuzhou Fentiao"
+  },
+  "昌图黑猪肉炖酸菜粉": {
+    "title": "Changtu Black Pork & Pickle Stew",
+    "about": "Skin-on belly from local black pigs cooks with pickled northern Liaoning cabbage. Potato noodles absorb the sour broth and pork juices. Some versions include blood sausage.",
+    "short": "Changtu Stew"
+  },
+  "浦北红椎菌米粉": {
+    "title": "Pubei Red Mushroom Noodles",
+    "about": "In Malan near Longmen, makers mix strained mushroom stock into rice batter. Some grind dried red mushrooms directly into the batter for fresh noodles.",
+    "short": "Pubei Mushroom"
+  },
+  "潮汕炒粉签": {
+    "title": "Chaoshan Fried Fenqian",
+    "about": "These thick noodles come from sweet potatoes. A Jieyang-style stall fries egg first, then adds noodles, meat patties, chives, preserved radish and sprouts over high heat.",
+    "short": "Fried Fenqian"
+  },
+  "广州娥姐粉果": {
+    "title": "Guangzhou E-jie Fun Gor",
+    "about": "Cooked rice once formed the wrappers for this dim sum. Later versions use wheat starch blends. The pointed, oval parcels leave room around pork, shrimp, shiitake and bamboo shoots.",
+    "short": "E-jie Fun Gor"
+  },
+  "安远珍珠粉": {
+    "title": "Anyuan Pearl Noodles",
+    "about": "Northern Anyuan shapes rice into little white pearls, also called yuanfen. Simmer them in meat broth and scoop up a spoonful of soft, smooth grains.",
+    "short": "Pearl Fen"
+  },
+  "安远粉皮丝": {
+    "title": "Anyuan Rice Sheet Strips",
+    "about": "Rice and spring water become steamed sheets that dry, flatten and are cut and coiled for a second drying. The cooked strips go into broth with scallions, soy sauce and sesame oil.",
+    "short": "Anyuan Fenpisi"
+  },
+  "兴国鱼丝": {
+    "title": "Xingguo Fish Threads",
+    "about": "Minced grass carp and sweet potato starch steam together. Once the mixture no longer sticks, it is sliced and sun-dried. Serve the fine strands in chicken broth or a cold toss.",
+    "short": "Fish Threads"
+  },
+  "泸西凉鸡米线": {
+    "title": "Luxi Cold Chicken Mixian",
+    "about": "Dried citrus peel and amomum scent the stock. Cold chicken and rice noodles take aged vinegar, Sichuan pepper oil, garlic and cilantro for a tingly, sweet-sour finish.",
+    "short": "Luxi Chicken"
+  },
+  "河口番茄牛腩米线": {
+    "title": "Hekou Tomato Brisket Mixian",
+    "about": "In Hekou, Honghe, small local tomatoes simmer with brisket. The soup tastes lightly tart, and tomato juices cling to every slippery strand you lift.",
+    "short": "Tomato Brisket"
+  },
+  "开远鸡肉鲜花米线": {
+    "title": "Kaiyuan Chicken & Flower Mixian",
+    "about": "One version arrives in a purple pottery bowl. Local chicken and pork bones simmer slowly for the broth, joined in the hot bowl by thin pork loin, ham and flowers.",
+    "short": "Flower Mixian"
+  },
+  "兴县冒汤": {
+    "title": "Xingxian Maotang",
+    "about": "Locally called bianshi, dumplings share this hot soup with potato starch noodles. Mutton and potato add body, with sour, spicy and numbing notes in the broth.",
+    "short": "Maotang"
+  },
+  "西安粉汤羊血": {
+    "title": "Xi’an Sheep Blood Fentang",
+    "about": "Fine strips of sheep blood curd soak in hot broth with vermicelli, Sichuan pepper and chili. Also called “red threads” in Guanzhong, the soup takes torn flatbread well.",
+    "short": "Xi’an Fentang"
+  },
+  "榆林羊杂汤": {
+    "title": "Yulin Mutton Offal Soup",
+    "about": "In Yulin, northern Shaanxi, chopped offal shares rich mutton bone broth with plenty of local starch noodles. Even a small bundle of strands carries the soup’s flavor.",
+    "short": "Yulin Mutton"
+  },
+  "敦煌羊肉粉汤": {
+    "title": "Dunhuang Mutton Soup",
+    "about": "On cold mornings, thin cooked mutton and chunks of jelly go into the bowl first. Spiced mutton bone broth with sliced carrots follows, then a sprinkle of cilantro.",
+    "short": "Dunhuang Soup"
+  },
+  "定西粉汤": {
+    "title": "Dingxi Fentang",
+    "about": "For a welcoming meal in Dingxi, jelly is sliced into thin squares. Soft, slippery pieces nestle among meatballs, chicken, fried pork and sliced meat."
+  },
+  "香港狗仔粉": {
+    "title": "Hong Kong Gau Zai Fan",
+    "about": "Short, hand-rolled rice noodles resemble puppy tails, giving the dish its name. One well-known version adds mushrooms, dried shrimp, scallions, garlic and pickles.",
+    "short": "Gau Zai Fan"
+  },
+  "古早味粉粿": {
+    "title": "Traditional Fen Guo Jelly",
+    "about": "Taiwanese dessert makers use sweet potato or tapioca starch, sometimes with gardenia fruit for color. Soft, springy cubes take dark cane syrup and shaved ice.",
+    "short": "Fen Guo Jelly"
+  },
+  "得莫利炖鱼": {
+    "title": "Demoli Fish Stew",
+    "about": "In Demoli village, Fangzheng, carp, tofu, pork belly and starch noodles simmer together. Northeastern soybean paste seasons the pot as the strands soak up the rich fish broth.",
+    "short": "Demoli Stew"
+  },
+  "澳门猪油渣米粉": {
+    "title": "Macao Pork Crackling Noodles",
+    "about": "On Rua do Almirante Sérgio, diners can choose vermicelli, ho fun or silver needle noodles. A dry toss brings crisp pork cracklings and smooth noodles together in one bite.",
+    "short": "Crackling Fen"
+  },
+  "罗东米苔目冰": {
+    "title": "Luodong Iced Mi Tai Mu",
+    "about": "A longtime stall near Minsheng Market serves bouncy short rice noodles with syrup and fine ice. A mixed bowl can also include grass jelly, aiyu and almonds.",
+    "short": "Iced Mi Tai Mu"
+  },
+  "洛南橡子凉粉": {
+    "title": "Luonan Acorn Jelly",
+    "about": "Autumn acorns from the mountains dry until their shells split. The kernels are soaked and milled. The strained, settled starch is cooked, cooled and sliced for dressing.",
+    "short": "Luonan Jelly"
+  },
+  "哈尼红米线": {
+    "title": "Hani Red Rice Mixian",
+    "about": "Several counties in Honghe make these fine pink strands. Terrace-grown red rice ferments before milling, steaming and pressing into noodles often used for small-pot mixian.",
+    "short": "Hani Red Rice"
+  },
+  "金平百香果凉米线": {
+    "title": "Jinping Passion Fruit Mixian",
+    "about": "Two kinds of tartness meet in these cold noodles. Passion fruit brings pulp and seeds, lemon adds brightness, and bird’s eye chilies and culantro bring heat and fragrance.",
+    "short": "Passion Fruit"
+  },
+  "石屏凉米线": {
+    "title": "Shiping Cold Mixian",
+    "about": "Street vendors serve the noodles in a cool, sweet and sour broth, sometimes with a handful of crisp pickled radish. A plate of grilled tofu is a common companion.",
+    "short": "Shiping Mixian"
+  },
+  "开远铜锅牛肉米线": {
+    "title": "Kaiyuan Copper Pot Beef Mixian",
+    "about": "Beef bones simmer in a copper pot with mint and Sichuan pepper for aroma. The bowl pairs cold, thinly sliced beef with chunks of red-braised beef.",
+    "short": "Copper Pot Beef"
+  },
+  "开远金汤菊花米线": {
+    "title": "Kaiyuan Chrysanthemum Mixian",
+    "about": "Yellow lantern chilies and pumpkin juice turn local chicken broth golden. Hekou lime adds tang, with chrysanthemum flowers and seasonal greens on top.",
+    "short": "Golden Mixian"
+  },
+  "开远干拌米线": {
+    "title": "Kaiyuan Dry-Tossed Mixian",
+    "about": "At local breakfast stalls, fresh noodles are blanched and drained. While still steaming, they are tossed with chilies, peanuts, chives and pickled greens.",
+    "short": "Dry Mixian"
+  },
+  "开远土鸡米线": {
+    "title": "Kaiyuan Chicken Mixian",
+    "about": "A traditional Kaiyuan breakfast features rice noodles in fresh chicken broth. Local tourism guides suggest a separate plate of chili oil chicken alongside.",
+    "short": "Kaiyuan Chicken"
+  },
+  "开远海鲜米线": {
+    "title": "Kaiyuan Seafood Mixian",
+    "about": "Shrimp, shellfish, sea cucumber and squid can make a clear soup. A bolder version fries the seafood with mala sauce before adding broth to pour over the noodles.",
+    "short": "Seafood Mixian"
+  },
+  "个旧麻辣米线": {
+    "title": "Gejiu Mala Mixian",
+    "about": "Fragrant fried mala paste dissolves into stock and leaves red oil on top. A lift of the noodles carries the tingle of Sichuan pepper. Some bowls include a pork chop.",
+    "short": "Gejiu Mala"
+  },
+  "建水汽锅米线": {
+    "title": "Jianshui Steam-Pot Mixian",
+    "about": "Chicken, ham and pork tripe steam with stock in a traditional pot. Thin slices of tender meat and fresh cattail shoots go in later, so the shoots keep their crunch.",
+    "short": "Steam-Pot Mixian"
+  },
+  "朔州羊血粉条": {
+    "title": "Shuozhou Sheep Blood Noodles",
+    "about": "Alongside bowls of mixed mutton offal, Shuozhou offers one centered on soft sheep blood curd and springy potato noodles. The contrast is in each bite.",
+    "short": "Sheep Blood Fen"
+  }
+}

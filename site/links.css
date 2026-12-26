@@ -1,0 +1,3 @@
+.tour-link{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #ead3c4;color:var(--red);border-radius:22px;font-size:14px}
+.tour-link:hover{background:#f9ecdd}
+@media(max-width:1199px){.head-end>.tour-icon{display:none}}

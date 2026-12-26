@@ -1,0 +1,71 @@
+@font-face{font-family:Atlas;src:url(../assets/title.woff2) format('woff2');font-display:swap}
+:root{--ink:#34281d;--red:#a73721;--muted:#71604e;--line:#e4d6c0;--serif:"Songti SC","Noto Serif CJK SC",Georgia,serif;--title:Atlas,"Kaiti SC",var(--serif);background:#fffbf3;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+html[lang=en]{--title:Georgia,var(--serif)}
+*{box-sizing:border-box}
+body,h1,h2,p,ol{margin:0}
+body{min-height:100svh;background:linear-gradient(#fffbf3 34%,#fffbf38f),url(../assets/lijiang.webp) center bottom/100% auto no-repeat}
+a{text-decoration:none;color:inherit}
+select,button{color:inherit;background:transparent;font:inherit;cursor:pointer;border:0}
+:is(a,select,button):focus-visible{outline:3px solid #bf5139;outline-offset:3px}
+header,main{max-width:1420px;padding:0 clamp(24px,5vw,82px);margin:auto}
+header,.brand,.credit,.credit span,.label,.jump,footer{display:flex;align-items:center}
+header{height:80px;gap:24px;border-bottom:1px solid var(--line)}
+.brand{gap:11px;font:27px/1.2 var(--title);margin-right:auto}
+.brand img{transform:rotate(-4deg)}
+#language,.explore{font-size:14px;padding:7px 1px}
+.explore{color:var(--red);display:flex;gap:7px;align-items:center;font-weight:600}
+.explore span+span{font:19px/1 var(--serif)}
+.title{margin:clamp(24px,4.5vh,62px) 0 27px}
+h1{font:clamp(40px,3.8vw,63px)/1.25 var(--title);letter-spacing:.035em}
+html[lang=en] h1{letter-spacing:-.028em}
+.title p{margin-top:8px;color:var(--muted)}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,26%);gap:clamp(25px,3.2vw,58px);align-items:start}
+video{width:100%;height:auto;aspect-ratio:8/5;display:block;background:#e7dccb;border-radius:10px;box-shadow:0 0 0 1px #55310e21,0 13px 38px #45342215}
+.credit,.label,.jump,footer{justify-content:space-between;gap:14px}
+.credit,footer{font-size:14px;color:var(--muted)}
+.credit{margin-top:16px;flex-wrap:wrap}
+.credit svg{stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;width:18px;height:18px}
+.credit>span{gap:7px}
+.credit .downloads{gap:16px;font-size:13px}
+a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+ol{list-style:none;padding:0}
+.label{padding:0 0 11px;border-bottom:1px solid #b89570}
+.label span,time{font:13px/1.45 ui-monospace,monospace;letter-spacing:.02em;color:var(--muted)}
+h2{font:700 20px/1.45 var(--serif)}
+li{border-bottom:1px solid var(--line)}
+li button{position:relative;display:flex;align-items:center;text-align:left;gap:17px;padding:0 17px 0 0;width:100%;min-height:clamp(44px,3.9vw,66px);line-height:1.35}
+button[aria-current],button[aria-current] time,button:hover{color:var(--red)}
+button[aria-current]{font-weight:650}
+button[aria-current]::after{content:"";position:absolute;right:3px;border-left:8px solid var(--red);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.jump{color:var(--red);margin-top:20px;font-size:15px;font-weight:600;line-height:1.4}
+.jump span+span{font:23px/1 Georgia,serif}
+footer{border-top:1px solid var(--line);margin-top:clamp(25px,5vh,75px);padding:19px 0 34px;font-size:13px}
+footer a{white-space:nowrap}
+@media(max-width:960px){
+  .spread{display:block}
+  aside{margin-top:30px}
+  ol{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+  li button{min-height:48px;font-size:15px}
+  main{max-width:860px}
+}
+@media(max-width:620px){
+  header,main{padding:0 18px}
+  header{gap:14px;height:63px}
+  .brand{gap:6px;font-size:21px;white-space:nowrap}
+  .brand img{width:30px;height:30px}
+  #language,.explore{font-size:13px}
+  h1{font-size:35px}
+  .title{margin:25px 0 19px}
+  .title p{font-size:14px}
+  ol{display:block}
+  li button{font-size:15px}
+  .credit{font-size:13px;gap:8px}
+  .credit .downloads{gap:9px;font-size:12px}
+  footer{align-items:baseline}
+}
+@media(max-width:415px){
+  header{gap:9px}
+  #explore{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+  .explore{justify-content:center;min-width:30px;min-height:42px}
+}
+@media(max-width:350px){.brand img{display:none}}

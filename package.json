@@ -1,0 +1,57 @@
+{
+  "name": "fen-atlas",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "vessels": "node scripts/vessels.mjs && node scripts/tableware.mjs && npm run servings",
+    "servings": "node scripts/tableware.mjs --shop",
+    "font": "node scripts/font.mjs",
+    "dev": "node scripts/web.mjs --serve",
+    "build": "node scripts/web.mjs",
+    "site": "node scripts/web.mjs --site",
+    "test:site": "node tests/site.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "test:ui": "node tests/browser.mjs",
+    "test:records": "node tests/records.mjs",
+    "test:layout": "node tests/geometry.mjs && node tests/labels.mjs",
+    "test:3d": "node tests/spatial.mjs",
+    "test:vessels": "node tests/vessels.mjs",
+    "showcase": "node scripts/showcase.mjs",
+    "demo": "node scripts/demo.mjs",
+    "test:native": "node tests/native.mjs",
+    "test:release": "node tests/release.mjs",
+    "dist:mac": "node scripts/distribute.mjs",
+    "dist:app": "node scripts/distribute.mjs --app",
+    "test:app": "node tests/release.mjs --app",
+    "verify": "node scripts/locale-data.mjs --check && npm run check && npm test && npm run build && npm run test:layout && npm run test:ui && npm run test:3d && npm run test:vessels && npm run test:records",
+    "threert": "node scripts/threert.mjs",
+    "package": "npm run threert -- package --release",
+    "desktop": "npm run threert -- build desktop --renderer hybrid --html index.html --quality low --release",
+    "locales": "node scripts/locale-data.mjs",
+    "soundtrack": "node scripts/film.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "0.188.0",
+    "@webgpu/types": "0.1.74",
+    "esbuild": "^0.28.2",
+    "opencc-js": "1.4.2",
+    "pinyin-pro": "3.29.5",
+    "playwright-core": "^1.65.0",
+    "typescript": "^5.9.3"
+  },
+  "description": "中国粉食图谱 · A trilingual 3D atlas of Chinese rice noodles and other fen",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeshan333/luosifen.git"
+  }
+}
