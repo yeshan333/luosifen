@@ -1,3 +1,4 @@
+import type { ServingPose } from './serving.ts'
 import { overviews, type Overview } from './overview.ts'
 import { Stage } from './stage.ts'
 import type { CameraView, Table } from './space.ts'
@@ -198,7 +199,9 @@ export class AtlasScene {
     requestAnimationFrame(tick)
   }
   get markers() { return this.stage?.markers ?? [] }
-  draw(plan: Layout, view: View, table?:Table, eye?:CameraView, whole?:Overview) {
+  get liquid(){return !!this.stage?.liquid}
+  pick(x:number,y:number){return this.stage?.pick(x,y)}
+  draw(plan: Layout, view: View, table?:Table, eye?:CameraView, whole?:Overview, pose?:ServingPose) {
     if (this.failed) return
     try {
       if (table && eye) {
@@ -216,7 +219,7 @@ export class AtlasScene {
         const tick=()=>{
           if (ticket!==this.tracing || this.failed) return
           try{
-            if(stage.render(this.renderer,table,eye,animate,whole)) requestAnimationFrame(tick)
+            if(stage.render(this.renderer,table,eye,animate,whole,pose)) requestAnimationFrame(tick)
           }catch(e){this.fail(e)}
         }
         tick()

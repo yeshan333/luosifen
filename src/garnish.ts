@@ -42,6 +42,7 @@ export function dress(clay:Clay,bed:Bed,d:Dish,kind:Garnish,name:string,[x,y,z]:
   const j=(s:number)=>(rand()-.5)*2*s
   const top=bed.support(x,z)
   const loose=d.name==='融水刮盆粉'||d.name==='长安滤粉'
+  const liuzhou=d.name==='柳州螺蛳粉'
   const h=bound(top,Math.max(.016,y-.116),y+.036)
   const pile=(i:number,count:number,r:number,extra=0):V=>{
     const a=i*2.39996+j(.34), rho=Math.sqrt((count-i-.5)/count)
@@ -54,32 +55,33 @@ export function dress(clay:Clay,bed:Bed,d:Dish,kind:Garnish,name:string,[x,y,z]:
       clay.surface='curd'
       const fried=!/豆皮|皮张/.test(name)
       for(let i=0;i<8;i++){
-        const [px,py,pz]=pile(i,8,.16,i*.014)
+        const [px,py,pz]=liuzhou&&i===5?[.39,.107,.55]:pile(i,8,liuzhou?.196:.16,i*.014)
         const at=axes(px,py+.012,pz,j(2.7),j(.91),j(.38))
-        const len=.134+rand()*.063, width=.084+rand()*.045
+        const len=(liuzhou?.167:.134)+rand()*.063, width=(liuzhou?.108:.084)+rand()*.045
         const phase=rand()*tau
         const chip=(u:number,v:number):V=>{
           const s=2*u-1,t=1-2*v
           const curl=.021*Math.sin(5*t+phase+s*3)+.023*Math.sin(4*s+phase-t)
-          const crinkle=.006*Math.cos(12*s+6*t+phase)*Math.cos(t*8)+.003*Math.sin(13*t+15*s)
+          const crinkle=.009*Math.cos(12*s+6*t+phase)*Math.cos(t*8)+.005*Math.sin(13*t+15*s)
+          const puff=.012*Math.sin(s*16+t*8+i)*Math.cos(t*16+i)
           return at(len*s*(1+.038*Math.sin(t*9+phase)-.09*t*t),
-            curl+(fried?crinkle:0)+(.024+.024*Math.sin(phase))*(s*s+t*t),
+            curl+(fried?crinkle+puff:0)+(.024+.024*Math.sin(phase))*(s*s+t*t),
             t*width*(1+.093*Math.sin(s*7+phase))+.019*Math.sin(s*5+phase))
         }
         const paint:Paint=(_,__,___,u,v)=>{
           const edge=Math.max(Math.abs(u-.5),Math.abs(v-.5))
           const ridge=Math.cos(14*v+4*u+phase)*Math.sin(11*u-v)
           if(!fried)return ink(ridge>0?'#ffe19d':'#efc272')
-          return ink(edge>.478?'#ffd572':ridge>.49?'#ffd067':ridge<-.51?'#ce5c0d':i%3?'#ffad31':'#f58e1e')
+          return ink(edge>.478?'#ffda81':ridge>.49?'#ffe491':ridge<-.51?'#df7b18':i%3?'#ffbf52':'#f9a329')
         }
-        clay.patch(20,14,chip,paint)
+        clay.patch(fried?29:20,fried?23:14,chip,paint)
         for(const end of [0,1]){
           const edge=Array.from({length:21},(_,k)=>chip(k/20,end))
           clay.rope(edge,.0048,end?'#ffc654':'#ec8c15',21,5)
         }
-        if(fried)for(let m=0;m<23;m++){
-          const p=chip(rand(),rand()),r=.005+rand()*.011
-          clay.blob(p,[r*1.31,r*.67,r],m%3?'#ffc451':'#e98411',[j(.78),j(2.83),j(.57)])
+        if(fried)for(let m=0;m<(liuzhou?41:23);m++){
+          const p=chip(rand(),rand()),r=.005+rand()**2*.016
+          clay.blob(p,[r*1.31,r*.72,r],m%4?m%3?'#ffd16b':'#ffe59c':'#df7915',[j(.78),j(2.83),j(.57)])
         }
       }
       return
@@ -87,18 +89,39 @@ export function dress(clay:Clay,bed:Bed,d:Dish,kind:Garnish,name:string,[x,y,z]:
     case 'ear':{
       // Thin, curled, scalloped lobes with a russet cut edge.
       clay.surface='ear'
+      if(liuzhou){
+        // Folded, unevenly cut strips with thin amber edges. Keep the heap
+        // low enough for the back of the lifted bundle to clear it.
+        for(let i=0;i<19;i++){
+          const [px,py,pz]=pile(i,19,.183,.0047*i)
+          const at=axes(px,py+.014,pz,-.34+j(1.22),j(1.1),j(.22))
+          const len=.117+rand()*.079,w=.023+rand()*.037,a=rand()*tau
+          const strip=(u:number,v:number):V=>{
+            const s=2*u-1,t=2*v-1
+            const fold=Math.sin(s*5.7+a+t*.64)
+            return at(len*s+.015*Math.sin(s*4+a),
+              .041*fold+.027*t*t+.01*Math.cos(7*s+t+a),
+              w*t*(1+.24*Math.sin(s*9+2*a))+.039*Math.sin(s*3+a))
+          }
+          clay.patch(24,8,strip,(_,__,___,u,v)=>ink(v<.01||v>.99?'#713623':
+            Math.sin(13*u-4*v+i)>.32?'#42201d':i%2?'#301c17':'#271417'))
+          for(const v of [0,1])clay.rope(Array.from({length:21},(_,k)=>strip(k/20,v)),
+            .0038,i%2?'#69301d':'#562619',21,5)
+        }
+        return
+      }
       for(let i=0;i<9;i++){
-        const [px,py,pz]=pile(i,9,.154,.013*i)
+        const [px,py,pz]=pile(i,9,.181,.008*i)
         const at=axes(px,py-.015,pz,j(3.1),j(.59),j(.45))
         const phase=i*2.37
         const cup=(u:number,v:number):V=>{
-          const a=u*tau, w=.006+.108*v
-          const fold=Math.cos(4*a+phase)*.67+Math.sin(a*7-2.3*phase)*.33
+          const a=u*tau, w=.006+(.092+.027*Math.sin(1.87*i))*v
+          const fold=Math.cos(3*a+phase+1.82*v)*.71+Math.sin(a*6-2.3*phase)*.29
           const r=w*(1+.29*fold-.095*Math.cos(3*a+phase))
-          return at(r*Math.cos(a)*1.19,.093*v*v+.036*v*Math.sin(a*3+phase)-fold*v*.044,r*Math.sin(a))
+          return at(r*Math.cos(a)*1.53,.076*v*v+.031*v*Math.sin(a*3+phase)-fold*v*.045,r*Math.sin(a)*.86)
         }
-        clay.patch(42,8,cup,(_,__,___,u,v)=>ink(v>.91?'#582012':v<.38?'#27110b':Math.cos(10*u+i)>.34?'#2b1008':'#40150b'),true)
-        clay.rope(Array.from({length:42},(_,k)=>cup(k/42,1)),.0058,i%2?'#6f301e':'#552313',42,6,1,true)
+        clay.patch(64,13,cup,(_,__,___,u,v)=>ink(v>.91?'#56281d':v<.38?'#231616':Math.cos(10*u+i)>.34?'#30191a':'#44251c'),true)
+        clay.rope(Array.from({length:42},(_,k)=>cup(k/42,1)),.0038,i%2?'#803c20':'#583225',64,6,1,true)
       }
       return
     }
@@ -114,24 +137,27 @@ export function dress(clay:Clay,bed:Bed,d:Dish,kind:Garnish,name:string,[x,y,z]:
     case 'shoots':case 'sprouts':case 'cucumber':{
       const shoots=kind==='shoots', green=kind==='cucumber'
       clay.surface='bamboo'
-      const tones=green?['#b6d743','#d6eb87','#e0edd1','#659f34']:shoots?['#ffca68','#ffc261','#ffd578','#f3b15c','#ffdf91']:['#f0deb4','#fff1d7','#fff8d5']
+      const tones=green?['#b6d743','#d6eb87','#e0edd1','#659f34']:shoots?['#ffd58a','#e5a957','#ffdfa0','#eba55d','#ffedb1']:['#f0deb4','#fff1d7','#fff8d5']
       const amount=shoots?23:19
       for(let i=0;i<amount;i++){
-        const [px,py,pz]=pile(i,amount,.154,.0063*i)
-        const at=axes(px,py,pz,-.66+j(.72),j(.64),j(.33))
+        const [px,py,pz]=pile(i,amount,liuzhou?.193:.154,.0051*i)
+        const at=axes(px,py,pz,-.66+j(shoots?.98:.72),j(.64),j(.33))
         const len=.124+rand()*.109,width=(shoots||green?.015:.008)+rand()*.011
         const bend=j(.028), raise=j(.032)
         const shape=(u:number,v:number):V=>{
           const s=2*u-1,t=v*tau
           const square=(x:number)=>Math.sign(x)*Math.abs(x)**.48
-          const r=(.98+.14*s)*width*(1-.72*Math.abs(s)**9)
-          return at(s*len,.011+.01*Math.sin(s*3+i)+raise*s*s+.56*r*square(Math.sin(t)),
+          const r=(.98+.14*s)*width*(1-(shoots?.23:.72)*Math.abs(s)**9)
+          return at(s*len+(shoots?.008*Math.sin(t+i)*s**6:0),.011+.01*Math.sin(s*3+i)+raise*s*s+.64*r*square(Math.sin(t)),
             bend*Math.sin(s*2+i)+r*square(Math.cos(t)))
         }
         const tint=tones[i%tones.length]
         clay.patch(13,8,shape,(_,__,___,u,v)=>ink(green&&v<.19?'#487e18':u>.96?'#ffdb8a':tint),false,true)
         if(!shoots&&!green)clay.blob(shape(1,0),[.025,.015,.022],'#f2cd40')
-        if(shoots&&i%2===1)clay.rope(Array.from({length:9},(_,k)=>shape(.115+k*.1,.239)),.0018,'#ffeaaf',9,4)
+        if(shoots){
+          for(const t of [.17,.32])clay.rope(Array.from({length:10},(_,k)=>shape(.048+k*.1,t)),.0015,'#ffefbb',10,4)
+          for(const u of [0,1])clay.patch(8,1,(s,v)=>v?shape(u,s):shape(u,.5),'#ffa948')
+        }
       }
       return
     }
@@ -167,7 +193,12 @@ export function dress(clay:Clay,bed:Bed,d:Dish,kind:Garnish,name:string,[x,y,z]:
       const count=nuts?18:black?28:23
       for(let i=0;i<count;i++){
         const r=(nuts?.052:black?.029:.043)*(1+j(.124))
-        const [px,py,pz]=pile(i,count,.177,r*.53+.0051*i)
+        let [px,py,pz]=pile(i,count,liuzhou?.207:.177,r*.53+.0051*i)
+        if(nuts&&liuzhou&&i%5===2){
+          px+=.44
+          pz+=.71
+          py=bed.support(px,pz)+r*.72
+        }
         const at=axes(px,py,pz,j(3),j(1.3),j(.54))
         const tint=black?'#392113':red?'#a7341a':nuts?['#be4b1d','#973215','#d15921','#b0310e'][i%4]:i%3?'#edaf34':'#ffca52'
         const skin=(u:number,v:number):V=>{
@@ -176,9 +207,9 @@ export function dress(clay:Clay,bed:Bed,d:Dish,kind:Garnish,name:string,[x,y,z]:
           const w=l*r*(nuts?1.04-.26*Math.exp(-29*(f+.085)**2):1)
           return at(f*r*(nuts?1.5:1.12),w*.91*Math.sin(a),w*Math.cos(a)+.15*r*f*f)
         }
-        clay.patch(11,10,skin,(_,__,___,u,v)=>ink(nuts&&Math.abs(u-.75)<.13&&Math.sin(v*11+i)>.51?'#ffe2a2':tint),true)
-        const line=Array.from({length:6},(_,k)=>skin(.23,.28+k*.076))
-        clay.rope(line,r*.051,nuts?'#802309':black?'#1a1109':'#c98822',7,4)
+        clay.patch(nuts?18:11,nuts?15:10,skin,(_,__,___,u,v)=>ink(nuts&&(i===9||Math.abs(u-.29)<.102&&Math.sin(v*11+i)>.51)?'#ffd58b':tint),true)
+        const line=Array.from({length:6},(_,k)=>skin(.25,.28+k*.076))
+        clay.rope(line,r*.038,nuts?'#802309':black?'#1a1109':'#c98822',7,4)
       }
       return
     }
@@ -189,6 +220,16 @@ export function dress(clay:Clay,bed:Bed,d:Dish,kind:Garnish,name:string,[x,y,z]:
         const pos=pile(i,27,loose?.218:.156,.015+i*.0028)
         const a=j(2), r=.029+rand()*.019
         const at=axes(...pos,a,j(1.12),j(.57))
+        if(liuzhou){
+          const rad=r*.81,len=r*(.87+rand()*.71)
+          const profile=[[-1,.01],[-1,.88],[-.92,1],[.77,1],[.98,.95],[1,.78],[.94,.5],[.7,.27],[.64,.01]]
+          clay.patch(16,8,(u,v)=>{
+            const [h,s]=profile[Math.round(v*8)],a=u*tau
+            const radius=rad*s*(1+.082*Math.sin(3*a+i)+.063*Math.cos(5*a+2*i))
+            return at(radius*Math.cos(a),len*h+.14*rad*Math.sin(a),radius*Math.sin(a)*.89)
+          },(_,__,___,u,v)=>ink(v>.91?'#706127':v>.67?'#c6b953':v>.5?'#a79c2a':i%3?'#798021':'#67731d'),true)
+          continue
+        }
         clay.patch(12,6,(u,v)=>{
           const theta=tau*u, k=(1+.064*Math.sin(4*theta+i))*r
           const s=v<.667?1:.72
@@ -358,6 +399,7 @@ export function finishBowl(clay:Clay,bed:Bed,d:Dish,hot:boolean) {
   bed.update()
   const rand=sequence(d.name+' garnish'),j=(s:number)=>(rand()-.5)*2*s
   const full=/汤|熬|烩/.test(d.method)
+  const luo=d.name==='柳州螺蛳粉'
   const red=hot||d.ingredients.some(q=>q.includes('椒')&&!q.includes('胡椒'))
   const cluster=rand()*tau
   for(let i=0;i<(red?98:87);i++){
@@ -367,14 +409,14 @@ export function finishBowl(clay:Clay,bed:Bed,d:Dish,hot:boolean) {
     const y=bed.at(x,z)
     if(y<-.022||y>.29)continue
     if(i%4===0||red&&i%5===1){
-      const chili=red&&i%4!==0
-      const rad=(chili?.036:.023)+j(.006)
+      const chili=!luo&&red&&i%4!==0
+      const rad=(chili?.036:luo?.019:.023)+j(.006)
       scatterRing(clay,[x,y+rad*.28,z],chili,rad,j,chili)
     } else {
       const pepper=red&&i%3!==1
       clay.surface=pepper?'pepper':'leaf'
       const tint=pepper?(i%2?'#d72206':'#ef4b10'):(i%2?'#83c72f':'#398520')
-      const s=.014+rand()*.012
+      const s=(luo&&pepper?.009:.014)+rand()*.012
       clay.blob([x,y+s*.32,z],[s*1.26,s*.56,s*.75],tint,[j(.4),j(3),j(.4)])
     }
   }

@@ -1,6 +1,6 @@
 {
   "name": "fen-atlas",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -20,6 +20,7 @@
     "test:records": "node tests/records.mjs",
     "test:layout": "node tests/geometry.mjs && node tests/labels.mjs && node tests/controls.mjs",
     "test:3d": "node tests/spatial.mjs",
+    "test:serving": "node tests/serving.mjs",
     "test:vessels": "node tests/vessels.mjs",
     "showcase": "node scripts/showcase.mjs",
     "demo": "node scripts/demo.mjs",
@@ -28,7 +29,7 @@
     "dist:mac": "node scripts/distribute.mjs",
     "dist:app": "node scripts/distribute.mjs --app",
     "test:app": "node tests/release.mjs --app",
-    "verify": "node scripts/locale-data.mjs --check && npm run check && npm test && npm run build && npm run test:layout && npm run test:ui && npm run test:3d && npm run test:vessels && npm run test:records",
+    "verify": "node scripts/locale-data.mjs --check && npm run check && npm test && npm run build && npm run test:layout && npm run test:ui && npm run test:3d && npm run test:serving && npm run test:vessels && npm run test:records",
     "threert": "node scripts/threert.mjs",
     "package": "npm run threert -- package --release",
     "desktop": "npm run threert -- build desktop --renderer hybrid --html index.html --quality low --release",

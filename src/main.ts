@@ -460,6 +460,7 @@ document.addEventListener('click',e=>{
     case 'reset': graph.reset(); break
     case 'view': graph.setMode(v as 'graph'|'inspect'|'flat'); break
     case 'spin': graph.spin(); break
+    case 'lift': graph.lift(); break
     case 'pins': graph.togglePins(); break
     case 'see-vessel':
       if(!graph.scene){dialog(vesselName(vesselFor(root)),vesselInfo(root,native));break}
@@ -528,6 +529,7 @@ document.addEventListener('keydown', e => {
     if (e.key==='+' || e.key==='=') graph.zoom(1.2)
     if (e.key==='-') graph.zoom(1/1.2)
     if (e.key==='0') graph.reset()
+    if (e.key.toLowerCase()==='l'&&!e.repeat&&!e.altKey&&!e.isComposing&&!e.shiftKey) graph.lift()
     if (e.key==='ArrowLeft') graph.orbit(-76,0)
     if (e.key==='ArrowRight') graph.orbit(76,0)
     if (e.key==='ArrowUp') graph.orbit(0,55)

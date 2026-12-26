@@ -370,7 +370,15 @@ try{
     assert.ok(bounds[1]===null || bounds[1]>=-1,'搜索提示被截断 '+w+'×'+h+' '+bounds)
     await view('inspect')
     await reachable('#ingredients3d .pin,#tools button,#detail button.mini,#lens button,#detail .vessel-link')
-    assert.equal(await el('#lens button:visible').count(),2)
+    assert.deepEqual(await el('#lens button:visible').evaluateAll(buttons=>buttons.map(b=>b.dataset.act)),
+      ['lift','macro','vessel'],'整碗操作缺失或错误 '+w+'×'+h)
+    await el(at('lift')).tap()
+    await el('#lens [data-act=lift][aria-pressed=true]').waitFor()
+    assert.equal(await el('.pin:visible').count(),0)
+    await reachable('#lens button,#tools button')
+    await el(at('lift')).tap()
+    await el('#lens [data-act=lift][aria-pressed=false]').waitFor()
+    assert.equal(await el('.pin:visible').count(),6)
     if([320,390,568,960,1440].includes(w)){
       await el(at('macro')).tap()
       await stop('Rice noodles','204%')

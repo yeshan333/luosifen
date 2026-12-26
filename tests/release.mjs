@@ -84,6 +84,7 @@ assert.ok(png.length>100000,'原生截图异常小 '+png.length)
 console.log('✓ 解压后本机签名及资源路径有效，已从独立目录启动并输出 1280 × 800 原生图形层')
 for (const part of ['README.md','package.json','package-lock.json','data/i18n/dishes.json','data/i18n/scripts.json','data/i18n/terms.json','data/i18n/pairs.json','data/i18n/messages.json','data/i18n/graph.json','data/dishes.json','data/sources.json', 'data/connections.json',
   'threert.json','tsconfig.json','data/vessels.json','data/servings.json','assets/servings.webp','assets/previews.webp','src/specialties.ts','src/previews.ts','docs/field-notes.md','src/serveware.ts','assets/tableware.webp','assets/vessels.webp',
+  'docs/lift.webp','src/pickup.ts','src/serving.ts','src/stock.ts','src/warmth.ts','tests/serving.test.ts','tests/serving.mjs',
   'src/side.ts','src/overview.ts','docs/tableware.md','docs/guangxi-bowls.png','docs/liuzhou-bowls.png','docs/liuzhou-basin.png','scripts/vessels.mjs','scripts/tableware-scene.ts','scripts/tableware.mjs',
   'scripts/showcase.mjs','scripts/demo.mjs','scripts/score.mjs','scripts/film.mjs','scripts/site.mjs','tests/site.mjs','tests/vessels.mjs','tests/previews.mjs','tests/expansion.test.ts',
   'src/share.ts','src/intent.ts','tests/native.mjs','tests/share.test.ts','tests/sharing.mjs','scripts/share-pages.mjs','scripts/card-scene.ts','scripts/cards.mjs',

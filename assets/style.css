@@ -81,6 +81,7 @@ kbd{font:12px/20px -apple-system,BlinkMacSystemFont,sans-serif;color:#948979;bor
 .focus strong{top:calc(100% - 2px);font:normal var(--text)/1.35 Atlas,var(--serif);letter-spacing:.045em;background:#af3525;color:#fffdf4;border-radius:6px;padding:5px 17px 6px;box-shadow:0 3px 7px #77391e26,inset 0 0 0 1px #a03220;text-shadow:none;border:2px solid #fff6df}
 .hub{width:max-content;height:var(--size);z-index:2;border-radius:20px}
 .hub>span{height:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 15px 0 12px;white-space:nowrap;color:var(--ink);background:var(--wash);font-weight:600;font-size:var(--text);border:1.3px solid var(--ink);border-radius:24px;box-shadow:0 2px 4px #6640250a;transition:transform .2s,box-shadow .2s}
+.graph-footer,.legend-slot{display:contents}
 #toolbar,#legend,#tools{position:absolute;z-index:5;display:flex;align-items:center}
 #toolbar{left:calc(var(--gap) + 6px);top:calc(var(--header) + var(--gap));right:calc(100% - var(--left) + var(--gap) - 6px);justify-content:space-between;gap:12px;pointer-events:none}
 #toolbar>*,#legend>*,#tools>*{pointer-events:auto}
@@ -1002,6 +1003,17 @@ html[lang=en] .pin span{overflow-wrap:anywhere}
 .steps [data-v="-1"] svg{transform:rotate(180deg)}
 .steps>span{gap:10px;min-width:0}
 .steps small{font-size:.83em;font-variant-numeric:tabular-nums;color:#825941}
+#lens [data-act=lift]{color:#942e18;background:#f7e5cc}
+#lens [data-act=lift]:hover,html[data-serving=lift] #lens [data-act=lift]{color:#fffaf1;background:#a73b20}
+#lens [data-act=lift]:hover:focus-visible,html[data-serving=lift] #lens [data-act=lift]:focus-visible{outline-color:#fffaf1}
+@media(pointer:coarse) and (min-height:555px){
+  /* Extend touch targets vertically without moving the labels or camera. */
+  [data-lens=whole] #lens button{position:relative}
+  [data-lens=whole] #lens button::after{content:'';position:absolute;inset:-7px 0}
+}
+html[data-serving=lift] #ingredients3d{visibility:hidden}
+#map.can-lift,#map.can-lift .point.focus{cursor:ns-resize}
+html:not([data-lens=whole]) #lens [data-act=lift],
 [data-lens=whole] .lens-controls [data-act=overview],
 html:not([data-lens=food]) .steps, #lens.single .steps button,#lens.single .steps small,
 [data-lens=food] #lens [data-act=macro],
@@ -1047,6 +1059,26 @@ html:not([data-lens=vessel]) #lens [data-act=design],
   .gpu #tools #modes button{font-size:11px;padding:0 4px}
   .gpu .zoom .tool{width:24px}
   .gpu #percent{width:36px}
+}
+
+/* The native WebView can enlarge both captions and controls. Reserve the
+   actual width of the toolbar first, then lay out the legend entries. */
+@media(min-width:1121px){
+  .gpu[data-view=graph] .graph-footer{
+    position:absolute;z-index:5;left:calc(var(--gap) + 8px);bottom:var(--gap);
+    right:calc(100% - var(--left) + var(--gap) - 6px);pointer-events:none;
+    display:flex;align-items:center;gap:14px
+  }
+  .gpu[data-view=graph] .legend-slot{display:block;min-width:0;flex:1;container:key-space / inline-size}
+  .gpu[data-view=graph] #tools{position:static;flex:none;pointer-events:auto}
+  .gpu[data-view=graph] #legend{position:static;width:max-content;max-width:100%;flex-wrap:wrap;row-gap:0}
+  .gpu[data-view=graph] #legend span{white-space:nowrap}
+  @container key-space (max-width:410px){
+    .gpu[data-view=graph] #legend{display:grid;grid-template-columns:repeat(3,max-content);column-gap:14px;line-height:1.3}
+  }
+  @container key-space (max-width:526px){
+    html[lang=en].gpu[data-view=graph] #legend{display:grid;grid-template-columns:repeat(3,max-content);column-gap:12px;line-height:1.3}
+  }
 }
 
 /* Gallery previews are lit views of the same models used by the turntable. */

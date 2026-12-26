@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {headless} from '../scripts/chrome.mjs'
-import {dishes} from '../src/atlas.ts'
+import {dishes,keys} from '../src/atlas.ts'
 
 const file=pathToFileURL(resolve('dist/index.html')).href
 const browser=await headless()
@@ -162,6 +162,33 @@ try{
   assert.ok(bamboo.y>stacked.y+stacked.height&&bamboo.x<stacked.x+stacked.width,'工具栏下方可放标注')
   await enlarged.evaluate(el=>el.remove())
   console.log('✓ 960 × 540 放大到 120% 后切英语，六个配料标注完整且无遮挡')
+  // Model the macOS WebView's larger default text. Measure the individual
+  // captions, since the legend container alone can hide an overflowing item.
+  for(const lang of ['zh-CN','zh-TW','en']){
+    await page.goto('about:blank')
+    await page.goto(file+'?lang='+lang+'&view=graph')
+    await page.locator('html[data-renderer=three]').waitFor({state:'attached'})
+    await page.addStyleTag({content:'#legend,#modes button,#percent{font-size:17px!important}'})
+    for(const size of [[1121,800],[1261,800],[1280,800],[1440,900]]){
+      await resize(size)
+      const {labels,left}=await page.evaluate(()=>({
+        labels:[...document.querySelectorAll('#legend span')].map(el=>({
+          ...el.getBoundingClientRect().toJSON(),text:el.textContent,overflow:el.scrollWidth-el.clientWidth
+        })),
+        left:document.querySelector('#tools').getBoundingClientRect().left
+      }))
+      assert.equal(labels.length,keys.length)
+      for(const [i,l] of labels.entries()){
+        const label=lang+' '+size.join(' × ')+' '+l.text
+        assert.ok(l.width>0&&l.height>0&&l.top>=0&&l.bottom<=size[1]&&l.left>=0&&l.overflow<=1,label+' 图例完整可见')
+        assert.ok(l.right<=left-4,label+' 图例与工具栏重叠 '+l.right+' > '+(left-4))
+        for(const other of labels.slice(0,i))
+          assert.ok(l.left>=other.right||l.right<=other.left||l.top>=other.bottom||l.bottom<=other.top,label+' 与 '+other.text+' 重叠')
+      }
+    }
+  }
+  await page.goto('about:blank')
+  console.log('✓ 简中、繁中、英语在 4 个宽度放大字号后，五个图例均与工具栏分开')
   // The wide graph shows both recommendations needed to build a back stack.
   await resize([1440,900])
   await page.goto(file+'?lang=en&view=graph#'+encodeURIComponent('柳州螺蛳粉'))

@@ -154,7 +154,9 @@ function steel(angle:number,y:number,r:number,ny:number,inner:boolean,curved:boo
   const contact=curved?.34+.66*clamp((y+.516)*13):.56+.48*clamp((y+.712)*7)
   const f=Math.max(.044,k)*contact*bend*edge
   const warm=inner?.23*reflect(0,2):curved?.38*clamp((-y+.03)*2.3):.14*clamp((-y-.39)*3.2)
-  return [f*(.89+warm),f*(.97-warm*.2),f*(1.08-warm*1.3)]
+  // The curved inner edge catches the colour of the food below it.
+  const amber=curved&&inner?clamp((.987-r)*19)*(.45+.39*reflect(Math.PI,1.2)):0
+  return [f*(.89+warm+.64*amber),f*(.97-warm*.2-.29*amber),f*(1.08-warm*1.3-.71*amber)]
 }
 
 // This serving rests on a curved piece of fired clay. Keep the top surface

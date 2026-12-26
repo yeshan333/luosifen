@@ -6,6 +6,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'nod
 import { resolve, join } from 'node:path'
 import { once } from 'node:events'
 
+import { keys } from '../src/atlas.ts'
 import { served } from '../src/vessels.ts'
 import { publicOrigin } from '../src/intent.ts'
 
@@ -38,7 +39,7 @@ const waiter = function() {
   document.body.appendChild(field)
   setTimeout(()=>{ console.error('ATLAS timeout'); __native.sys.exit(1) },100000)
 }
-async function exercise(shopCount) {
+async function exercise(shopCount,legendCount) {
   const started = performance.now()
   const find = sel => document.querySelector(sel)
   const pause = ms => new Promise(resolve=>setTimeout(resolve,ms))
@@ -117,6 +118,13 @@ async function exercise(shopCount) {
     // An occluded macOS window still processes DOM patches, but ThreeRT
     // deliberately suspends its frame callbacks. Require a visible window.
     await wait(()=>document.visibilityState==='visible','native window hidden before orbit')
+    const legendClear=()=>{
+      if(innerWidth<1121)return true
+      const left=find('#tools').getBoundingClientRect().left
+      const labels=Array.from(document.querySelectorAll('#legend span'),el=>el.getBoundingClientRect())
+      return labels.length===legendCount&&labels.every(l=>l.width>0&&l.height>0&&l.right<=left-4&&l.bottom<=innerHeight)
+    }
+    await wait(legendClear,'legend overlaps controls in native graph')
     const startGrid=orbitTarget()
     check(find('#modes [data-v="graph"]').getAttribute('aria-pressed')==='true','default 3D')
     await tap('#tools [data-act="spin"]')
@@ -134,6 +142,15 @@ async function exercise(shopCount) {
         ![...boxes.slice(i+1),...bars].some(b=>r.left<b.right&&b.left<r.right&&r.top<b.bottom&&b.top<r.bottom))
     }
     await wait(labelsClear,'all six ingredient labels clear of controls')
+    const serving=()=>document.documentElement.dataset.serving
+    const frameAtRest=find('#node-focus').style.transform
+    await tap('#lens [data-act="lift"]')
+    await wait(()=>serving()==='lift'&&getComputedStyle(find('#ingredients3d')).visibility==='hidden','native lift')
+    check(find('#node-focus').style.transform===frameAtRest,'chopsticks moved the camera')
+    if(find('#lens [data-act="lift"]').getAttribute('aria-pressed')==='true')await tap('#lens [data-act="lift"]')
+    await wait(()=>serving()==='idle'&&getComputedStyle(find('#ingredients3d')).visibility==='visible','native lift did not settle')
+    check(document.documentElement.dataset.renderer==='threert'&&find('#node-focus').style.transform===frameAtRest,'native GPU after lift')
+    await wait(labelsClear,'labels after lift')
     await tap('#ingredients3d [data-v="ingredient:酸笋"]')
     await wait(()=>find('#detail .matches [data-v="南宁老友粉"]'),'bamboo relation')
     await tap('#detail [data-act="detail"]')
@@ -265,7 +282,7 @@ async function exercise(shopCount) {
   } catch(e) {report('FAIL '+String(e))}
 }
 for(const [file,fn] of Object.entries({'sample.js':waiter, 'hud.js':exercise})) {
-  writeFileSync(join(run,file), readFileSync(join(build,file),'utf8')+'\n;('+fn.toString()+')('+served.length+');\n')
+  writeFileSync(join(run,file), readFileSync(join(build,file),'utf8')+'\n;('+fn.toString()+')('+served.length+','+keys.length+');\n')
 }
 for (const size of process.argv.slice(2).length ? process.argv.slice(2) : ['1280x800@1','960x540@1','1280x800@2']) {
   const child=spawn(bin,['--window','--size',size,'--script',join(run,'sample.js'),'--runtime',join(run,'runtime.js')],{timeout:112000})

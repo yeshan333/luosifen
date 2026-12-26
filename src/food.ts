@@ -2,9 +2,10 @@ import { RingGeometry } from 'three/webgpu'
 import { Clay, ink, sequence, tau, type V } from './ceramics.ts'
 import type { Dish } from './atlas.ts'
 import { Bed } from './relief.ts'
+import { stockOil } from './stock.ts'
 import { dress, finishBowl, type Garnish } from './garnish.ts'
 import { isShaved, jellyStrips, rolls, scrapedSheet, shortNoodles } from './shapes.ts'
-import { plateNoodles, sweep } from './strands.ts'
+import { plateNoodles, sweep, type Pickup } from './strands.ts'
 import { filledRounds, foldedPockets, moldedCake, panFriedJelly, spindleRolls, starchPearls } from './specialties.ts'
 
 export type Form='strands'|'ribbons'|'rolls'|'jelly'|'dumplings'|'short'|'bundle'|'sheets'|'dessert'|'paste'|'rounds'|'flakes'|'cut'|'pearls'|'stuffed'|'cake'|'seared'
@@ -48,7 +49,7 @@ export function flavor(d:Dish) {
   const soup=/汤|熬|烩/.test(d.method)
   const color=d.name==='普洱豆汤米干'?'#eaba63':d.name==='普洱花生汤米干'?'#f8e8c9':
     d.name==='防城港蟹膏粉'?'#e99923':d.name==='玉林槐花粉'?'#aa4e19':d.method==='甜食'?'#bd5824':soup?
-    hot ? (d.art===0?'#d63109':d.art===6?'#86210d':d.art===19?'#ed511e':'#b92d0e') :
+    hot ? (d.art===0?'#bc3508':d.art===6?'#86210d':d.art===19?'#ed511e':'#b92d0e') :
     light?'#f4c676':'#bc641e':hot?'#9d230c':'#874421'
   const strand=rice ? (soup ? '#fff0cd' : d.method==='热炒'?'#e1a455':'#ffe7bb'):
     /红薯|马铃薯/.test(d.base)?'#bb7543':/荞麦|青稞/.test(d.base)?'#ae8149':'#e2d5ae'
@@ -98,7 +99,9 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
   const j=(s:number)=>(random()-.5)*2*s
   const form=formOf(d)
   const theme=flavor(d)
+  let pickup:Pickup|undefined
   const markers:Marker[]=[]
+  const ingredients:{first:number,end:number,name:string}[]=[]
   const marker=(name:string,point:V)=>{
     if(fine && !markers.some(m=>m.name===name)) markers.push({name,point})
   }
@@ -115,13 +118,16 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
   const white=d.name==='北海鸡屎藤籺'?'#566131':d.name==='玉林槐花粉'?'#f4bf2c':theme.strand
   const soup=theme.color
   // A slightly convex meniscus and droplets of scallion oil.
-  const broth=new RingGeometry(.00001,tossed?.753:dressed?.821:.946,fine?144:56,fine?41:13)
+  const liquid=theme.soup&&!wrapped&&!dry&&form!=='paste'&&!pureed
+  const broth=new RingGeometry(.00001,tossed?.753:dressed?.821:.946,
+    fine?liquid?216:144:56,fine?liquid?64:41:13)
   broth.rotateX(-Math.PI/2)
   const pos=broth.getAttribute('position')
   const spice=sequence(d.name+' stock')
   for(let i=0;i<pos.count;i++){
     const x=pos.getX(i),z=pos.getZ(i),p=Math.sin(52*x+14*Math.sin(22*z))
-    const wave=(theme.soup?.025:.002)+.0018*p+.001*(spice()-.6)
+    const rim=Math.max(0,(Math.hypot(x,z)-.896)/.05)
+    const wave=(theme.soup?.025+.008*rim*rim:.002)+.0013*p+.001*(spice()-.6)
     const viscous=.081*(1-Math.hypot(x,z))+.011*Math.sin(18*Math.hypot(x,z)+Math.atan2(x,z))
     pos.setY(i,wave+(tossed?-.067:dressed?-.225:form==='paste'?viscous:0))
   }
@@ -138,6 +144,17 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
     }
     if(dry||wrapped)return ink(r>.87?'#cfc3ad':'#f4eedd')
     if(form==='paste')return ink(colorPaste)
+    if(liquid&&theme.hot){
+      // A red-oil film leaves islands of golden stock visible between it.
+      const oil=.48*Math.sin(x*16-6*z+1.72*Math.cos(22*z+9*x))
+        +.43*Math.cos(z*14+x*21+1.31*Math.sin(z*19-8*x))+.21*ripple
+      if(r>.924)return ink(oil>.32?'#aa3710':'#6d1f08')
+      if(oil>.86)return ink('#eea43e')
+      if(oil>.57)return ink('#e36e16')
+      if(oil>.122)return ink('#d54a05')
+      if(oil<-.544)return ink('#801a05')
+      return ink(soup)
+    }
     if(r>.916) return ink(theme.hot?'#81200b':'#bf7c43')
     if(ripple>1.76) return ink(theme.hot?'#f15b06':theme.light?'#ffe98a':'#eca248')
     if(ripple<-.17) return ink(theme.hot?'#8e1904':theme.light?'#d59230':'#933917')
@@ -145,8 +162,9 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
   })
   broth.dispose()
   clay.surface='oil'
-  if(!dry && !pureed && theme.soup && form!=='paste') {
-    for(let i=0;i<(fine?229:23);i++){
+  if(fine&&liquid)stockOil(clay,d.name,theme.hot)
+  else if(!dry && !pureed && theme.soup && form!=='paste') {
+    for(let i=0;i<23;i++){
       const a=random()*tau,dist=.92*(i%2?Math.sqrt(random()):.74+random()*.254)
       const x=dist*Math.cos(a),z=dist*Math.sin(a),r=.004+random()**3*.027
       const y=theme.soup?.028:.005
@@ -159,7 +177,7 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
   function noodles(){
     const flat=form==='ribbons', glass=d.family==='粉丝', coarse=/粗|新疆/.test(d.name)
     if(bed){
-      marker(d.base,plateNoodles(clay,d,theme,flat,bed,lift))
+      marker(d.base,plateNoodles(clay,d,theme,flat,bed,lift,rig=>{pickup=rig}))
       return
     }
     const count=flat?8:glass?26:coarse?11:17
@@ -549,7 +567,12 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
     }
     if(name)marker(name,bed&&clay.positions.length>start?bed.anchor(start,x,z):[x,h+.113,z])
   }
-  placed.slice(0,featured?6:5).forEach(({name,kind},index)=>garnishAt(kind,name,accents[kind]||slots[index]))
+  placed.slice(0,featured?6:5).forEach(({name,kind},index)=>{
+    const first=clay.positions.length/3
+    garnishAt(kind,name,accents[kind]||slots[index])
+    const end=clay.positions.length/3
+    if(fine&&first<end&&name&&markers.some(m=>m.name===name))ingredients.push({first,end,name})
+  })
 
   if(!dry && !sweet && !wrapped && !pureed){
     if(bed)finishBowl(clay,bed,d,theme.hot)
@@ -580,5 +603,7 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
   }
   if(bed)bed.shade()
   else clay.season()
-  return {geometry:clay.finish(),markers,form}
+  const steam=liquid&&!/冰|冷|凉拌|凉汤|冷淘/.test(d.name+d.method)
+  return {geometry:clay.finish(),markers,ingredients,form,pickup,steam,
+    broth:liquid?{end:solids/3,surface:pos.count,color:soup}:undefined}
 }

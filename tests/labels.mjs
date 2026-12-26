@@ -5,6 +5,11 @@ import {headless} from '../scripts/chrome.mjs'
 import { sizes } from './viewports.mjs'
 import {strict as assert} from 'node:assert'
 const js=(await build({stdin:{contents:`
+  export {chopstick} from './src/strands.ts'
+  export {formOf} from './src/food.ts'
+  export {servingScale} from './src/serveware.ts'
+  export {pair} from './src/side.ts'
+  export {vesselFor} from './src/vessels.ts'
   export {layout,newView} from './src/layout.ts'
   export {dishes} from './src/atlas.ts'
   export {nodeMarkup} from './src/content.ts'
@@ -84,6 +89,33 @@ try{
               if(dx>1.2&&dy>1.2)problem(a.id+'-'+b.id,a.tag+' '+b.tag+' '+Math.round(dx)+'x'+Math.round(dy))
             }
           }
+          // Include the shaft thickness plus two CSS pixels of daylight.
+          // At rest each straight shaft projects to a line segment. Clip it
+          // to the width of each real text box and compare the vertical span.
+          if(['strands','ribbons'].includes(chart.formOf(plan.focus.dish))){
+            const cam=eye(table,view)
+            const {yaw,drop}=table.serving
+            const c=Math.cos(yaw),s=Math.sin(yaw)
+            const v=chart.vesselFor(plan.focus.dish)
+            const scale=chart.servingScale(v)
+            const paired=v.shape==='pair'&&v.kind!=='art'
+            for(const side of [-1,1]){
+              const shaft=u=>{
+                const [x,y,z]=chart.chopstick(u,side)
+                return cam.project({x:(x*c+z*s+(paired?chart.pair.mainX:0))*scale,y:(y-drop)*scale,z:(z*c-x*s+(paired?chart.pair.mainZ:0))*scale})
+              }
+              const a=shaft(-.316),b=shaft(1.518)
+              for(const label of areas){
+                if(label.art||label.id==='focus')continue
+                const margin=Math.max(a.scale,b.scale)*scale*.034+2
+                const start=Math.max(a.x,label.l-margin),end=Math.min(b.x,label.r+margin)
+                const height=x=>a.y+(b.y-a.y)*(x-a.x)/(b.x-a.x)
+                const lo=Math.min(height(start),height(end)),hi=Math.max(height(start),height(end))
+                if(start<=end&&label.b>lo-margin&&label.t<hi+margin)
+                  problem('sticks-'+label.id,label.tag+' '+Math.ceil(Math.min(label.b-lo,hi-label.t)+margin))
+              }
+            }
+          }
           if(error)bad++
         }
         results.push({lang,total:models.length,bad,errors:Object.fromEntries(Object.entries(counts).map(([k,v])=>[k,[v,examples[k]]]))})
@@ -96,5 +128,5 @@ try{
     }
   }
   assert.deepEqual(failures,[])
-  console.log('✓ '+count+' 个 3D 初始布局的三语文字及节点实际边界')
+  console.log('✓ '+count+' 个 3D 初始布局的三语文字、节点边界与筷子投影')
 }finally{await browser.close()}

@@ -28,6 +28,15 @@ export function arrange(plan: Layout, inspect: boolean) {
   const sin = Math.sin(incline), cos = Math.cos(incline)
   const top=box.top+(height-box.top-box.bottom-h)*.5
   const compact=!low&&!tall&&(w<814||h<500)
+  // Aim the chopstick handles into the empty part of each graph. The isolated
+  // bowl keeps the full height and orientation used by picking and close-ups.
+  const serving = inspect || (compact && h>w*.88) ? {yaw:0,drop:0}
+    : tall ? (h>=w*1.35 ? {yaw:-.42,drop:.13} : {yaw:-1.08,drop:.20})
+    : low ? {yaw:-.48,drop:.26}
+    : compact ? {yaw:-.29,drop:.16} : {yaw:-.135,drop:.17}
+  // The first wide layouts have the full set of neighbours but less than
+  // 1024 px of working width. Allow for a second line in long captions.
+  const clearance = compact || low || tall ? 0 : Math.max(0,(1024-w)*.105)
   const points = new Map<Node,Placed>()
   const at = (node:Node) => points.get(node)!
   for (const node of plan.nodes) {
@@ -42,8 +51,8 @@ export function arrange(plan: Layout, inspect: boolean) {
       if (node.id==='base') { px -= (compact?.09:.105)*w; py -= (compact?.023:.011)*h }
       if (node.id==='province') { px-=.045*w; py+=h<430?.063*h:.037*h }
       if (node.id==='taste') { px+=.026*w; py-=.006*h }
-      if (node.id==='ingredient') { px-=.025*w; py+=h<430?-.002*h:.024*h }
-      if (node.id==='method') { px+=.029*w; py+=.012*h }
+      if (node.id==='ingredient') { px-=.025*w+clearance; py+=h<430?-.002*h:.024*h }
+      if (node.id==='method') { px+=.029*w+clearance; py+=.012*h }
     } else if (hub && tall) {
       if (node.id==='base') { px-=.056*w; py-=.038*h }
       if (node.id==='province') { px-=.048*w;py+=.019*h }
@@ -69,11 +78,12 @@ export function arrange(plan: Layout, inspect: boolean) {
         if(node.id==='d30'||node.id==='d40')px+=w*(node.id==='d40'?-.023:.023)
       } else {
         if(node.id==='d00'||node.id==='d20')py-=Math.min(h*.018,9)
-        if(node.id==='d01'&&compact)px-=.054*w
+        if(node.id==='d01')px-=compact?.054*w:clearance
+        if(node.id==='d30')px+=clearance
         if(compact && node.id==='d41')py-=.055*h
         if(compact && node.id==='d31')py-=.014*h
         if(node.id==='d11'){ px+=.012*w;py-=.023*h }
-        if(node.id==='d10' && !compact)py-=h*.016
+        if(node.id==='d10' && !compact)py-=h*.016+Math.max(0,(566-h)*.10)
         if(node.id==='d10' && compact){ px+=.027*w;py-=.013*h }
       }
     }
@@ -89,7 +99,7 @@ export function arrange(plan: Layout, inspect: boolean) {
     const z = (b*distance+(cos-b*sin)*y)/(sin+b*cos)
     points.set(node,{node,x:a*depthAt(y), y,z,radius:scale})
   }
-  return {plan,inspect,width,height,center,radius,distance,focal,at,points}
+  return {plan,inspect,width,height,center,radius,distance,focal,at,points,serving}
 }
 
 // This is the same pinhole projection as PerspectiveCamera.setViewOffset.

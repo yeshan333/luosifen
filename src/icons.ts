@@ -1,4 +1,5 @@
 const paths: Record<string, string> = {
+  lift:'<path d="M3 7 21 2M3 9l18-3M6 14V7.5a1.6 1.6 0 0 1 3.2 0V14m3.3-1V8m-10 7h19a10 10 0 0 1-19 0ZM8 22h8"/>',
   film:'<circle cx="12" cy="12" r="9.25"/><path d="M10 8.1 16 12 10 15.9Z" stroke-width="1.3" fill="currentColor"/>',
   cube:'<path d="M12 2 3 7v10l9 5 9-5V7zm0 20V12M3 7l9 5 9-5M7.5 4.5l9 5"/>',
   orbit:'<ellipse cx="12" cy="12" rx="10" ry="4.8" transform="rotate(-25 12 12)"/><path d="M7.4 8a6 6 0 1 1 7.1 9.4M11 18a6 6 0 0 1-4.7-4.7"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',

@@ -5,6 +5,8 @@ import { closeUp, stops, stopName, interpolate, type Lens } from './lens.ts'
 import { magnifier, nodeMarkup, regionList, wires } from './content.ts'
 import { arrange, eye, highAngle, incline, lowAngle, targets, type CameraView, type Mode, type Table } from './space.ts'
 import { icon } from './icons.ts'
+import { picking, ServingMotion, type ServingPose } from './serving.ts'
+import { vesselFor } from './vessels.ts'
 import { dishIntent } from './share.ts'
 import type { Dish } from './atlas.ts'
 
@@ -32,17 +34,30 @@ export class Viewport {
   private started: Contact | null = null
   private suppress = false
   private failed = false
+  private serving?:ServingMotion
+  private pose?:ServingPose
+  private hand?:ReturnType<typeof picking>
+  private grip?:ReturnType<typeof picking>
+  private liftButton?:HTMLElement|null
+  private motionPreference=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):undefined
   private map = $('map')
   private lines = $('paper-lines')
   private points = $('points')
 
   constructor() {
     const surface = this.map
+    this.motionPreference?.addEventListener?.('change',()=>{
+      // matches can already reflect the new preference when an input
+      // arrives just before its change event. Keep that new gesture.
+      if(this.serving&&this.serving.reduced!==this.reduced)this.cancelServing()
+      if(this.reduced)this.liftButton?.setAttribute('aria-pressed',String(!!this.serving?.holding))
+      else this.liftButton?.removeAttribute('aria-pressed')
+    })
     if(!native) {
       const choice=new URLSearchParams(location.search).get('view')
       if(choice==='flat'||choice==='2d')this.mode='flat'
       if(choice==='inspect'||choice==='vessel'||choice==='food'||choice==='bowls')this.mode='inspect'
-      document.addEventListener('visibilitychange',()=>{if(document.hidden)this.spin(false)})
+      document.addEventListener('visibilitychange',()=>{if(document.hidden){this.spin(false);this.cancelServing()}})
     }else{
       // ThreeRT sends resize when WebView measurements replace provisional
       // boxes, even if the window dimensions didn't change. Keep the nodes.
@@ -66,12 +81,27 @@ export class Viewport {
       if (!this.contacts.size) {
         this.suppress = false
         this.started = {x:e.clientX,y:e.clientY}
+        if(this.hand&&!e.shiftKey&&!(e.target as Element)?.closest?.('.pin')){
+          if(this.liftButton&&this.hand.hit(e.clientX,e.clientY,e.pointerType==='touch')){
+            this.grip=this.hand
+          }
+        }
+      }else{
+        this.suppress=true
+        this.cancelServing()
       }
       this.contacts.set(e.pointerId, {x:e.clientX,y:e.clientY})
     })
     window.addEventListener('pointermove',e => {
       const pt = this.contacts.get(e.pointerId)
-      if (!pt || !this.started) return
+      if (!pt || !this.started) {
+        if(!this.contacts.size&&e.pointerType!=='touch'){
+          const hot=!!(this.liftButton&&this.hand&&this.map.contains(e.target as Node)&&
+            !e.shiftKey&&this.hand.hit(e.clientX,e.clientY,false))
+          this.map.classList.toggle('can-lift',hot)
+        }
+        return
+      }
       const many = this.contacts.size >= 2
       if (!this.suppress && !many && Math.hypot(this.started.x - e.clientX,this.started.y - e.clientY)<5) return
       if (!this.suppress) {
@@ -87,6 +117,10 @@ export class Viewport {
         if (dist>5 && next>5) this.zoom(next/dist,(pt.x+other.x)*.5,(pt.y+other.y)*.5)
         this.view.x += dx*.5
         this.view.y += dy*.5
+      } else if (this.grip) {
+        if(!this.serving?.dragging)this.serving=new ServingMotion('drag',performance.now(),this.reduced,
+          !!this.scene?.liquid,this.pose?.offset)
+        this.serving.drag(this.grip.drag(e.clientX-this.started.x,e.clientY-this.started.y))
       } else if (this.table && !e.shiftKey) {
         this.orbit(dx,dy)
       } else if (!this.table && e.shiftKey && this.scene) {
@@ -101,24 +135,93 @@ export class Viewport {
       this.invalidate()
     })
     const release = (e: PointerEvent) => {
-      this.contacts.delete(e.pointerId)
-      if (this.contacts.size) return
+      if(!this.contacts.delete(e.pointerId)||this.contacts.size)return
+      if(e.type==='pointercancel')this.cancelServing()
+      else if(this.grip){
+        if(this.serving?.dragging){
+          this.serving.release(performance.now())
+          this.invalidate()
+        }else if(!this.suppress)this.lift()
+        this.suppress=true
+      }
+      this.grip=undefined
       this.started = null
       surface.classList.remove('dragging')
     }
     window.addEventListener('pointerup',release)
     window.addEventListener('pointercancel',release)
     window.addEventListener('blur',()=>{
+      this.cancelServing()
       this.started = null
       this.contacts.clear()
       this.map.classList.remove('dragging')
     })
     surface.addEventListener('click', e => {
-      if (!this.suppress || !e.detail) return
+      if(!e.detail)return
+      if(!this.suppress&&this.hand&&this.scene&&!e.shiftKey&&!(e.target as Element)?.closest?.('.pin')){
+        const hit=this.scene.pick(e.clientX,e.clientY)
+        if(hit?.kind==='broth'&&!this.reduced){
+          const spot=this.hand.broth(e.clientX,e.clientY)
+          if(spot){
+            this.serving=new ServingMotion('tap',performance.now(),false,true,undefined,spot)
+            this.suppress=true
+            this.invalidate()
+          }
+        }else if(hit?.kind==='ingredient'){
+          const index=stops(this.plan.focus.dish!,this.scene.markers).findIndex(p=>p.name===hit.name)
+          if(index>=0){
+            this.inspect('food',0,index)
+            this.suppress=true
+          }
+        }
+      }
+      if (!this.suppress) return
       this.suppress = false
       e.stopPropagation()
       e.preventDefault()
     },true)
+  }
+  private get reduced(){return !!this.motionPreference?.matches}
+  private cancelServing(){
+    this.grip=undefined
+    this.map.classList.remove('can-lift')
+    if(!this.serving&&!this.pose)return
+    this.hand=undefined
+    this.serving=undefined
+    this.invalidate()
+  }
+  lift(){
+    if(!this.liftButton||this.lens||!this.table?.inspect||this.paused)return
+    this.spin(false)
+    this.motion=undefined
+    if(this.serving?.action==='lift'){
+      if(this.serving.holding||!this.pose)this.cancelServing()
+      else{
+        this.serving.release(performance.now(),this.pose.offset)
+        this.invalidate()
+      }
+      return
+    }
+    this.serving=new ServingMotion('lift',performance.now(),this.reduced,!!this.scene?.liquid)
+    this.invalidate()
+  }
+  private animateServing(){
+    const active=this.serving
+    this.pose=active?.sample(performance.now())
+    if(!this.pose)this.serving=undefined
+    else if(active?.running)this.invalidate()
+    const state=this.serving?.action??'idle'
+    if(document.documentElement.dataset.serving===state)return
+    document.documentElement.dataset.serving=state
+    if(this.liftButton){
+      const up=state==='lift'
+      const hint=t(up?'放下粉条（L）':'挑起粉条，也可以直接上下拖动筷子（L）')
+      if(this.reduced)this.liftButton.setAttribute('aria-pressed',String(up))
+      else this.liftButton.removeAttribute('aria-pressed')
+      this.liftButton.title=hint
+      this.liftButton.setAttribute('aria-label',hint)
+      this.liftButton.querySelector('span')!.textContent=t(up?'放下':'挑粉')
+    }
   }
   async boot() {
     if (!native && window.location.search.includes('render=basic')) {
@@ -171,7 +274,7 @@ export class Viewport {
   }
   sleep(yes:boolean) {
     this.paused=yes
-    if(yes){this.spin(false);this.motion=undefined}
+    if(yes){this.spin(false);this.motion=undefined;this.cancelServing()}
   }
   setMode(mode: Mode) {
     if(!this.scene)return
@@ -187,6 +290,7 @@ export class Viewport {
     this.paint()
   }
   private prepare() {
+    this.cancelServing()
     const current=this.scene && this.plan.focus.kind==='focus'
     this.table=current && this.mode!=='flat' ? arrange(this.plan,this.mode==='inspect') : undefined
     document.documentElement.dataset.view=current?this.mode:'flat'
@@ -198,6 +302,11 @@ export class Viewport {
     this.pinData=undefined
     $('lens').hidden=!this.table?.inspect
     if(this.table?.inspect)$('lens').innerHTML=magnifier(this.plan.focus.dish!)
+    this.liftButton=this.table?.inspect?$('lens').querySelector<HTMLElement>('[data-act=lift]'):undefined
+    if(this.liftButton){
+      this.liftButton.setAttribute('aria-label',this.liftButton.title)
+      if(this.reduced)this.liftButton.setAttribute('aria-pressed','false')
+    }
     this.syncLens()
     $('ingredients3d').innerHTML=''
     this.spinState()
@@ -247,6 +356,7 @@ export class Viewport {
     return {view:this.view,aim}
   }
   private fly(lens:Lens|undefined,view:View){
+    this.cancelServing()
     this.spin(false)
     const start=this.frame()
     const ease=typeof matchMedia==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -256,14 +366,14 @@ export class Viewport {
     this.syncLens()
     this.invalidate()
   }
-  inspect(kind:Lens['kind'],step=0){
+  inspect(kind:Lens['kind'],step=0,initial=0){
     if(!this.scene || !this.plan.focus.dish)return
     if(this.mode!=='inspect')this.setMode('inspect')
     if(!this.table?.inspect)return
     const d=this.plan.focus.dish
     const points=stops(d,this.scene.markers)
     if(!points.length)return
-    const i=step&&this.lens?.kind==='food'?this.lens.index+step:0
+    const i=step&&this.lens?.kind==='food'?this.lens.index+step:initial
     const index=(i+points.length)%points.length
     const {aim,view}=closeUp(this.table,d,kind==='food'?points[index]:undefined)
     this.fly({kind,index,aim,saved:this.lens?.saved??{...this.view}},view)
@@ -278,6 +388,7 @@ export class Viewport {
     document.querySelector<HTMLElement>('#lens [data-act="macro"]')?.focus?.({preventScroll:true})
   }
   reset() {
+    this.cancelServing()
     this.spin(false)
     this.motion=this.lens=undefined
     this.view=newView()
@@ -301,7 +412,7 @@ export class Viewport {
   }
   spin(on=!this.spinning) {
     if(on===this.spinning || (on&&!this.table))return
-    if(on)this.motion=undefined
+    if(on){this.motion=undefined;this.cancelServing()}
     this.spinning=on
     this.spinState()
     const request=++this.animation
@@ -456,9 +567,12 @@ export class Viewport {
     }
     const pct = Math.round(v.zoom*100)+'%'
     if ($('percent').textContent!==pct) $('percent').textContent = pct
-    const still=this.table?.inspect&&!this.lens&&!this.motion&&!this.spinning&&!this.contacts.size
+    this.animateServing()
+    this.hand=this.table?.inspect&&!this.lens&&!this.motion&&camera&&!this.paused?
+      picking(camera,vesselFor(this.plan.focus.dish!),this.pose?.offset):undefined
+    const still=!this.pose&&this.table?.inspect&&!this.lens&&!this.motion&&!this.spinning&&!this.contacts.size
     const home=!v.x&&!v.y&&!v.yaw&&!v.pitch&&v.zoom===1
-    this.scene?.draw(frame,v,this.table,camera,still?(home?'home':'custom'):undefined)
+    this.scene?.draw(frame,v,this.table,camera,still?(home?'home':'custom'):undefined,this.pose)
     if(camera)this.annotate(camera)
   }
 }

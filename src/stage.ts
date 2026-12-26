@@ -1,7 +1,7 @@
 import {
   BufferGeometry, Color, CubicBezierCurve3, DoubleSide, DirectionalLight, Float32BufferAttribute,
   Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshPhongMaterial, PerspectiveCamera,
-  PlaneGeometry, RingGeometry, Scene, SphereGeometry, TubeGeometry, Vector3,
+  PlaneGeometry, Raycaster, RingGeometry, Scene, SphereGeometry, TubeGeometry, Vector3,
   type Texture, type WebGPURenderer,
 } from 'three/webgpu'
 import { facets, type Facet } from './atlas.ts'
@@ -12,6 +12,9 @@ import { baseLift, servingScale } from './serveware.ts'
 import { brothBowl, pair, scallionSoup } from './side.ts'
 import { sameProjection, type Overview, type Overviews } from './overview.ts'
 import { makeFood } from './food.ts'
+import { animateFood } from './pickup.ts'
+import { warmth } from './warmth.ts'
+import type { ServingPose } from './serving.ts'
 import { floorY, type CameraView, type Placed, type Table } from './space.ts'
 
 function base(){
@@ -72,6 +75,11 @@ export class Stage {
   private pen=new Map<string,MeshBasicMaterial|MeshPhongMaterial>()
   private trace?:{last:number,elapsed:number}
   private current?:Food
+  private hero?:Group
+  private bowl?:Mesh
+  private meal?:Mesh
+  private rig?:ReturnType<typeof animateFood>
+  private effects?:ReturnType<typeof warmth>
   private shown?:Vessel
   private stock?:BufferGeometry
 
@@ -116,7 +124,8 @@ export class Stage {
     const key=design.index*2+Number(hero)
     if(!this.vessels.has(key))this.vessels.set(key,porcelainBody(hero,design))
     const body=new Mesh(this.vessels.get(key),this.surfaces[finishFor(design)])
-    holder.add(body,new Mesh(food.geometry,hero?this.surfaces.food:this.surfaces.distant))
+    const meal=new Mesh(food.geometry,hero?this.surfaces.food:this.surfaces.distant)
+    holder.add(body,meal)
     const paired=design.shape==='pair'&&design.kind!=='art'
     const dx=paired?pair.mainX:0,dz=paired?pair.mainZ:0
     if(paired){
@@ -134,6 +143,9 @@ export class Stage {
       }
     }
     if(hero){
+      this.hero=holder
+      this.bowl=body
+      this.meal=meal
       this.shown=design
       this.current=scale===1?food:{...food,markers:food.markers.map(({name,point:[x,y,z]})=>({
         name,point:[(x+dx)*scale,y*scale,(z+dz)*scale]
@@ -165,7 +177,14 @@ export class Stage {
     holder.scale.setScalar(point.radius*scale)
     this.objects.add(holder)
   }
+  private rest(){
+    this.rig?.reset()
+    this.rig=undefined
+    this.effects?.dispose()
+    this.effects=undefined
+  }
   private build(table:Table) {
+    this.rest()
     // Trying a different bowl in the detail lens does not replace the
     // last whole-bowl view. Keep it identified with its original vessel.
     if(table.inspect && this.layout?.inspect && this.layout.plan.focus.dish===table.plan.focus.dish)
@@ -211,16 +230,42 @@ export class Stage {
     }
   }
   get markers(){ return this.current?.markers??[] }
+  get liquid(){return !!this.current?.broth}
+  // Hit the nearest visible triangle, not the closest label on screen.
+  // Use the current analytical eye, even when a cached overview was blitted
+  // without moving the renderer camera. Unlabelled parts keep the record tap.
+  pick(x:number,y:number){
+    const view=this.inspection
+    if(!view||!this.current||!this.meal||!this.bowl)return
+    const {ca,sa,se,ce,focusX,focusY,focal,pos}=view
+    const u=(x-focusX)/focal,v=(y-focusY)/focal
+    const direction=new Vector3(ca*u+sa*(se*v-ce),-se-ce*v,-sa*u+ca*(se*v-ce)).normalize()
+    const ray=new Raycaster(new Vector3(pos.x,pos.y,pos.z),direction)
+    const hit=ray.intersectObjects([this.meal,this.bowl],false)[0]
+    if(!hit?.face||hit.object!==this.meal)return
+    const vertex=hit.face.a
+    if(this.current.broth&&vertex<this.current.broth.end)return {kind:'broth'} as const
+    const item=this.current.ingredients.find(r=>vertex>=r.first&&vertex<r.end)
+    if(item)return {kind:'ingredient',name:item.name} as const
+  }
 
   // Resizing or switching back from the flat scene replaces the canvas contents.
   resetSurface(){
+    this.rest()
     this.inspection=undefined
     this.overviewVessel=undefined
     this.overviews?.clear()
   }
 
-  render(renderer:Pick<WebGPURenderer,'render'>, table:Table, eye:CameraView, animate:boolean, whole?:Overview){
+  render(renderer:Pick<WebGPURenderer,'render'>, table:Table, eye:CameraView, animate:boolean, whole?:Overview, pose?:ServingPose){
     const {camera,art}=this
+    if(!table.inspect)pose=undefined
+    if(table.inspect&&(pose||this.rig)){
+      // A still and a live mesh may share a camera, never a framebuffer.
+      this.inspection=undefined
+      if(!pose)this.rest()
+      else whole=undefined
+    }
     const {pos,focusX,focusY,width,height,focal}=eye
     // Inspection renders one stationary model at the origin. A translation,
     // pin change or other HUD update can supply a new layout for the same shot.
@@ -239,6 +284,25 @@ export class Stage {
       this.build(table)
       if(!animate || !this.dots.length)this.trace=undefined
       else if(reset)this.trace={last:performance.now(),elapsed:0}
+    }
+    // Pose a crowded graph once, including after a surface reset. A rebuild
+    // restores the cached mesh before the same dish is used in inspection.
+    if(table.serving.drop&&!this.rig&&this.current?.pickup&&this.meal){
+      const {yaw,drop}=table.serving
+      this.meal.rotation.y=yaw
+      this.rig=animateFood(this.current)
+      this.rig.apply({offset:{x:0,y:-drop,z:0},time:0,sway:0,steam:0})
+    }
+    if(pose&&this.current&&this.hero){
+      this.rig??=animateFood(this.current)
+      const tip=this.rig.apply(pose)
+      if(this.current.broth&&(pose.ripple||pose.steam||pose.drop||this.effects)){
+        if(!this.effects){
+          this.effects=warmth(this.current.broth.color,this.current.steam)
+          this.hero.add(this.effects.group)
+        }
+        this.effects.update(pose,eye,tip)
+      }
     }
     if(whole&&table.inspect&&this.overviews){
       if(this.overviewVessel!==this.shown){

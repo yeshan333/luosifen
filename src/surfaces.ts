@@ -9,7 +9,7 @@ export const tiles={
   crumbs:12, wood:13, dough:14, plain:15,
 } as const
 export type Surface=keyof typeof tiles
-const side=160, size=side*4
+const side=256, size=side*4
 const clamp=(x:number)=>Math.min(1,Math.max(0,x))
 const smooth=(x:number)=>x*x*(3-2*x)
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t
@@ -45,19 +45,19 @@ export function foodMaps() {
           // over the chopsticks. Oil streaks run along the strand.
           const thread=grain(x*.053, y*.31+a*1.7)
           const drop=clamp((ripple+.23*c-.27)*9)
-          value=.965+.052*a+.072*thread+.02*f-drop*.054
-          strength=(surface==='glass'?.62:.425)+.27*b+.27*drop
-          relief=.072*thread+.028*c+.09*drop
+          value=.944+.068*a+.11*thread+.025*f-drop*.084
+          strength=(surface==='glass'?.72:.57)+.32*b+.29*drop
+          relief=.129*thread+.038*c+.15*drop
           break
         }
         case 'broth': {
           const puddle=grain(x*.13+b,y*.12+a)
           const oil=clamp((puddle+.19*b-.09)*12)
           const ring=1-clamp(Math.abs(puddle+.19*b-.09)*20)
-          strength=.44+oil*.38+ring*.17+.15*f
-          value=.74+oil*.22+c*.22+ring*.14
-          tint=(1-oil)*.34
-          relief=.31*puddle+.085*c+.17*oil+.16*ring
+          strength=.61+oil*.23+ring*.21+.17*f
+          value=.75+oil*.19+c*.17+ring*.18
+          tint=(1-oil)*.11
+          relief=.21*puddle+.094*c+.198*oil+.15*ring
           break
         }
         case 'oil':
@@ -94,7 +94,7 @@ export function foodMaps() {
         }
         case 'ear':
           value=.76+a*.32+.21*b+.16*c
-          strength=.43+.31*ripple
+          strength=.57+.39*ripple
           relief=.24*ripple+.44*a+.067*f
           break
         case 'kernel':case 'crumbs':

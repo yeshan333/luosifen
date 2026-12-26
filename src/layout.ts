@@ -199,6 +199,8 @@ export function englishPlane(plan: Layout):Layout {
     }else{
       if(n.id==='d10'||n.id==='d20')copy.y-=6
       if(n.id==='base'||n.id==='taste')copy.y+=9
+      // Keep the two-line starch caption clear of the upper right dish.
+      if(n.id==='d11')copy.x+=Math.max(0,(1024-w)*.06)
     }
     if(n.kind==='dish'){
       const half=Math.max(53,Math.min(84,box.left*.075))

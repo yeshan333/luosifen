@@ -1,8 +1,8 @@
 // Each chapter starts on the first frame of the corresponding live interaction.
 export const chapters=[
   [0,'graph','柳州螺蛳粉','旋转粉食图谱','旋轉粉食圖譜','Orbit the atlas'],
-  [114,'food','柳州螺蛳粉','圆粉、酸笋与腐竹','圓粉、酸筍與腐竹','Noodles and bamboo shoots'],
-  [341,'vessel','柳州螺蛳粉','柳州的宽底铁盆','柳州的寬底鐵盆','Liuzhou’s steel basin'],
+  [114,'inspect','柳州螺蛳粉','挑一筷柳州螺蛳粉','挑一筷柳州螺螄粉','Lift a bite of Luosifen'],
+  [341,'vessel','柳州螺蛳粉','柳州的浅弧铁盆','柳州的淺弧鐵盆','Liuzhou’s steel basin'],
   [531,'bowls','柳州螺蛳粉','在碗谱里找柳州','在碗譜裡找柳州','Find Liuzhou in the gallery'],
   [643,'vessel','长安滤粉','融安滤粉配清汤','融安濾粉配清湯','Rong’an and the side soup'],
   [735,'food','融水刮盆粉','融水刮盆粉的米皮','融水刮盆粉的米皮','Rice sheets in Rongshui'],

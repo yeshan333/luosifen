@@ -1,3 +1,4 @@
+import { formOf } from './food.ts'
 import { about, cityLabel, english, languages, locale, place, regionCount, t, term, titleOf, zh, type Locale } from './i18n.ts'
 import {
   areaOf, buckets, cityOf, dishes, facets, groups, keys, provinces, sourceHost, sourceKind, sources,
@@ -89,8 +90,10 @@ export const shell = ()=>`
   <div id="lens" hidden></div>
   <div id="popup" class="float" hidden></div>
   <section id="catalog" aria-label="${t('粉食名录')}" hidden></section>
-  <div id="legend">${legend()}</div>
-  <div id="tools">${controlsBar()}</div>
+  <div class="graph-footer">
+    <div class="legend-slot"><div id="legend">${legend()}</div></div>
+    <div id="tools">${controlsBar()}</div>
+  </div>
   <div id="scrim" hidden data-act="collapse"></div>
   <aside id="detail" aria-label="${t('粉食档案')}"></aside>
   <div id="modal" hidden></div>
@@ -210,7 +213,9 @@ export function vesselInfo(d:Dish,native:boolean) {
 }
 export function magnifier(d:Dish) {
   const v=vesselFor(d)
+  const form=formOf(d),lift=form==='strands'||form==='ribbons'
   return `<div class="lens-controls">
+    ${lift?`<button data-act="lift" aria-keyshortcuts="L" title="${t('挑起粉条，也可以直接上下拖动筷子（L）')}">${icon('lift',18)}<span>${t('挑粉')}</span></button>`:''}
     <button data-act="overview" aria-label="${t('整碗')}" title="${t('整碗')}">${icon('back',16)}<span>${t('整碗')}</span></button>
     <button data-act="macro">${icon('search',16)}<span>${t('细看粉身')}</span></button>
     <div class="steps">
@@ -295,6 +300,7 @@ export function help() {
     <p>${t('点任意一碗，将它移到图谱中心。点带颜色的关系标签，查看同地域、原料、风味、做法或配料的粉食。图上只画部分例子，列表里可以看全。')}</p>
     <p>${t('在 3D 图谱中拖动可环绕和俯仰，按住 Shift 拖动可平移。用滚轮或双指缩放，方向键旋转，按 0 或点准星复位。平面图可以直接拖动平移。')}</p>
     <p>${t('点“赏碗”看近景，点标注找同类粉食。侧视或大幅放大时标注自动收起。环绕按钮控制自动旋转，拖动即可暂停。')}</p>
+    <p>${t('在“赏碗”里，点筷子或按 L 挑粉，也可以直接上下拖筷子。点配料看特写，轻点汤面看涟漪。开启减少动态效果后，再点一次就能放下。')}</p>
     <p>${t('选“细看粉身”逐样查看粉和配料。选“看碗”看外壁，拖动可绕碗转一圈。点碗名查看用碗资料或切换风物创作，点“整碗”或按 Esc 返回。')} ${t('在“看碗”中打开“碗谱”，选一只碗就能跳到对应的粉食。')}</p>
     <p>${t('在档案中点“对比两碗”，可以查另一种粉，逐项比较做法和配料。有些对照还附上两者的联系，如一种地方米粉如何在异地入菜。')}</p>
     <p>${t('在“粉食名录”中切换到“地域索引”，可以一次列出所有匹配的粉名。点地名缩小范围，点粉名回到图谱。右上角的心形图标能查看本机收藏。')}</p>

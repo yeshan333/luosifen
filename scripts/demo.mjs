@@ -23,8 +23,8 @@ try{
   const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1,offline:true,reducedMotion:'reduce'})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
-  const shot=async(count=1)=>{
-    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>resolve(true))))
+  const shot=async(count=1,stepping=false)=>{
+    if(!stepping)await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>resolve(true))))
     const image=await page.screenshot({type:'png'})
     for(let i=0;i<count;i++){
       if(!pipe.stdin.write(image))await once(pipe.stdin,'drain')
@@ -37,6 +37,27 @@ try{
     await page.waitForTimeout(220)
   }
   const hold=async(seconds)=>shot(Math.round(fps*seconds))
+  // Advance the real interaction one output frame at a time. A slow PNG
+  // encoder should never skip the drip, the lift or their return to rest.
+  const pickup=async()=>{
+    await page.emulateMedia({reducedMotion:'no-preference'})
+    await page.locator('#lens [data-act=lift]:not([aria-pressed])').waitFor()
+    const time=new Date('2026-01-01T00:00:00Z')
+    await page.clock.install({time})
+    await page.clock.pauseAt(new Date(+time+30000))
+    await page.keyboard.press('l')
+    let elapsed=0
+    for(let frame=1;frame<=72;frame++){
+      const next=Math.round(1000*frame/fps)
+      await page.clock.runFor(next-elapsed)
+      elapsed=next
+      if(frame===27||frame===72)assert.equal(await page.locator('html').getAttribute('data-serving'),
+        frame===27?'lift':'idle')
+      await shot(1,true)
+    }
+    await page.clock.resume()
+    await page.emulateMedia({reducedMotion:'reduce'})
+  }
   const orbit=async (seconds,dx,dy)=>{
     const frames=Math.round(fps*seconds)
     await page.mouse.move(505,431)
@@ -58,11 +79,14 @@ try{
   console.log('图谱旋转',sent)
   await click('view','inspect')
   assert.equal(await page.locator('.pin:visible').count(),6)
-  await hold(1.5)
+  assert.equal(sent,114)
+  await hold(.3)
+  await pickup()
+  await hold(.1)
   await click('macro')
   assert.equal(await page.locator('#stop-title').textContent(),'圆粉')
-  await hold(.95)
-  await orbit(1.75,96,14)
+  await hold(.7)
+  await orbit(22/fps,44,10)
   await click('step','1')
   await hold(1)
   await click('step','1')
@@ -70,6 +94,7 @@ try{
   await hold(1.15)
   await click('step','1')
   await hold(1.15)
+  assert.equal(sent,341)
   await click('vessel')
   await hold(.75)
   await orbit(2.5,268,8)
