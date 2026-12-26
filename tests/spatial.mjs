@@ -266,7 +266,7 @@ try{
   await click(at('catalog'))
   await click(at('index'))
   assert.equal(await el('.index-line').count(),14)
-  assert.equal(await el('.place-index [data-act=choose]').count(),145)
+  assert.equal(await el('.place-index [data-act=choose]').count(),173)
   assert.equal(await txt('.place-index [data-v="南宁老友粉"]'),profiles['南宁老友粉'].title)
   await click('.place-index [data-v="广西:南宁"]')
   const cityCount=search('广西 南宁').length
@@ -302,7 +302,7 @@ try{
   assert.ok(await el('#languages').isHidden())
   await click(at('home'))
   await click(at('help'))
-  assert.match(await txt('.intro'),/573/)
+  assert.match(await txt('.intro'),/692/)
   assert.match(await txt('.intro'),/Close-up/)
   await press('Escape')
   console.log('✓ 切换三种语言保留档案、视角、缩放、地区与收藏，验证原文出处、双语对比、键盘操作和刷新')

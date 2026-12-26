@@ -37,7 +37,7 @@ export const profiles:Record<string,{title:string,about:string,short?:string}>=r
 export const pairNotes:Strings=notes
 export const {places,roman,hant,chars}:Record<'places'|'roman'|'hant'|'chars',Strings>=tables
 const simplified:Strings=Object.fromEntries(Object.entries(chars).map(([a,b])=>[b,a]))
-Object.assign(simplified,{蔔:'卜',衝:'冲',製:'制',乾:'干',谿:'溪',噹:'当',澂:'澄',箇:'个',滷:'卤',裡:'里',麵:'面',臺:'台'})
+Object.assign(simplified,{蔔:'卜',衝:'冲',製:'制',乾:'干',谿:'溪',噹:'当',澂:'澄',箇:'个',滷:'卤',裡:'里',麵:'面',臺:'台',摺:'折',穀:'谷',臟:'脏'})
 export const traditional=(s:string)=>hant[s]??s.replace(/[\u3400-\u9fff]/g,c=>chars[c]??c)
 export const simplify=(s:string)=>s.replace(/[\u3400-\u9fff]/g,c=>simplified[c]??c)
 export const zh=(s:string)=>locale==='zh-TW'?traditional(s):s

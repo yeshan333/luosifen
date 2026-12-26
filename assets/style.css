@@ -1104,9 +1104,11 @@ html:not([data-lens=vessel]) #lens [data-act=bowls]{display:none}
 #detail-aim svg{display:block;width:100%;fill:none;stroke:#fffcf3;stroke-width:1.8;stroke-linecap:round;filter:drop-shadow(0 1px 1px #55200a) drop-shadow(0 0 3px #aa4920)}
 .chips button.in-focus{color:#942813;border-color:#c56b47;background:#ffecd6}
 /* Shop references and original artwork use separate galleries. */
-.shop-photo,.cover.served-photo{display:block;background-image:url("./servings.webp");background-repeat:no-repeat;aspect-ratio:46/30}
+.shop-photo,.preview-photo,.cover.served-photo{display:block;background-repeat:no-repeat;aspect-ratio:46/30}
+.shop-photo,.cover.shop-photo{background-image:url("./servings.webp")}
+.preview-photo,.cover.preview-photo{background-image:url("./previews.webp")}
 .bowl.shop-thumb{border-radius:0;display:grid;align-items:center;filter:drop-shadow(0 3px 2px #37241422)}
-.bowl.shop-thumb .shop-photo{width:100%;transform:scale(1.13)}
+.bowl.shop-thumb :is(.shop-photo,.preview-photo){width:100%;transform:scale(1.13)}
 .gpu[data-view=flat] .point>.bowl.shop-thumb{display:grid}
 .cover.served-photo{margin:-3px auto 6px;max-width:100%;mask-image:none;mix-blend-mode:normal;filter:drop-shadow(0 8px 5px #49291431)}
 .design-card .shop-photo,.vessel-info>.shop-photo{box-shadow:none;filter:drop-shadow(0 7px 4px #4825111f);width:min(90%,29vh)}

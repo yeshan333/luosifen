@@ -1,8 +1,8 @@
 {
   "name": "中国粉食图谱",
   "id": "cn.fenatlas.explorer",
-  "version": "2.2.1",
-  "build": 5,
+  "version": "2.3.0",
+  "build": 6,
   "entry": "src/main.ts",
   "html": "index.html",
   "assets": "assets",

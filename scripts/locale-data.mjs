@@ -14,7 +14,10 @@ const traditional=s=>toTw(s)
   .replaceAll('複製下方鏈接，在瀏覽器中打開即可編輯 X 帖子。','複製下方連結，在瀏覽器中開啟即可編輯 X 貼文。')
   .replaceAll('已複製 X 發帖鏈接，請在瀏覽器中打開','已複製 X 發文連結，請在瀏覽器中開啟')
   .replaceAll('觀看演示視頻','觀看示範影片')
-  .replaceAll(/粉[幹干]/g,'粉乾').replaceAll('蠣幹','蠣乾').replaceAll('米幹','米乾').replaceAll('幹拌','乾拌')
+  .replaceAll(/粉[幹干]/g,'粉乾').replaceAll('蠣幹','蠣乾').replaceAll('幹拌','乾拌')
+  // 米干 is the name used in Longgang and Pu'er. Keep 乾江 as a place name.
+  .replaceAll(/米[幹乾]/g,'米干').replaceAll('干江','乾江').replaceAll('沙穀米','沙谷米')
+  .replaceAll('豬髒','豬臟').replaceAll('內髒','內臟')
   .replaceAll('幹撈','乾撈').replaceAll('幹炒','乾炒').replaceAll('幹米粉','乾米粉')
   .replaceAll('幹粉','乾粉').replaceAll('幹豆','乾豆').replaceAll('幹絲','乾絲')
   .replaceAll('裡松','里松').replaceAll('凱裡','凱里')
@@ -26,6 +29,9 @@ const traditional=s=>toTw(s)
   .replaceAll('卷邊','捲邊').replaceAll('蕃薯','番薯').replaceAll('姜蔥','薑蔥')
 const transcription={
   都安:'du an',都匀:'du yun',黄陂:'huang pi',榃僧:'tan seng',
+  乾江:'qian jiang',糯垌:'nuo dong',车陂:'che bei',南口车陂:'nan kou che bei',
+  川中呙:'chuan zhong guo',呙凉粉:'guo liang fen',垌心乡:'dong xin xiang',天峨:'tian e',
+  彭水晶丝苕粉:'peng shui jing si shao fen',晶丝苕粉:'jing si shao fen',
   覃塘:'tan tang',吴圩:'wu xu',大埔:'da bu',陶圩:'tao xu', 厚街:'hou jie', 虾子:'xia zi',
   筠连:'jun lian', 荥经:'ying jing', 铅山:'yan shan',乐清:'yue qing', 乐平:'le ping',
   枞阳:'zong yang', 六安:'lu an', 蔚县:'yu xian', 井陉:'jing xing', 台州:'tai zhou',长安:'chang an',
@@ -44,6 +50,13 @@ const placeNames={
   井陉:'Jingxing',长安:'Chang’an',西林:'Xilin',五通桥:'Wutongqiao',
   台北:'Taipei',新竹:'Hsinchu',彰化:'Changhua',芬园:'Fenyuan',南投:'Nantou',埔里:'Puli',澎湖:'Penghu',
   台东:'Taitung',高雄:'Kaohsiung',美浓:'Meinong',嘉义:'Chiayi',新港:'Xingang',宜兰:'Yilan',罗东:'Luodong',
+  台南:'Tainan',新竹县:'Hsinchu County',桃园:'Taoyuan',基隆:'Keelung',龙冈:'Longgang',庙口:'Miaokou',
+  关西:'Guanxi',麻豆:'Madou',北斗:'Beidou',科右前旗:'Horqin Right Front Banner',兴安盟:'Hinggan League',
+  巴音郭楞:'Bayingolin',焉耆:'Yanqi',六枝特区:'Liuzhi',梅县区:'Meixian',红塔区:'Hongta',三角城村:'Sanjiaocheng',
+  古蓬镇:'Gupeng',垌心乡:'Dongxin',莲花镇:'Lianhua',南康镇:'Nankang',甘棠镇:'Gantang',灵马镇:'Lingma',
+  成团镇:'Chengtuan',三堡镇:'Sanbao',糯垌镇:'Nuodong',岜暮乡:'Bamu',大里镇:'Dali',黎明乡:'Liming',
+  南口镇:'Nankou',北界镇:'Beijie',石山镇:'Shishan',灵山镇:'Lingshan',双河镇:'Shuanghe',葛源镇:'Geyuan',
+  俄体镇:'Eti',讷南镇:'Nenan',
   深水埗:'Sham Shui Po',铜锣湾:'Causeway Bay',油麻地:'Yau Ma Tei',庙街:'Temple Street',三盏灯:'Three Lamps',
   澳门半岛:'Macao Peninsula',祐汉:'Iao Hon',河边新街:'Rua do Almirante Sérgio',
 }

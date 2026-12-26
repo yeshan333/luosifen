@@ -5,13 +5,21 @@ import { Bed } from './relief.ts'
 import { dress, finishBowl, type Garnish } from './garnish.ts'
 import { isShaved, jellyStrips, rolls, scrapedSheet, shortNoodles } from './shapes.ts'
 import { plateNoodles, sweep } from './strands.ts'
+import { filledRounds, foldedPockets, moldedCake, panFriedJelly, spindleRolls, starchPearls } from './specialties.ts'
 
-export type Form='strands'|'ribbons'|'rolls'|'jelly'|'dumplings'|'short'|'bundle'|'sheets'|'dessert'|'paste'|'rounds'|'flakes'|'cut'
+export type Form='strands'|'ribbons'|'rolls'|'jelly'|'dumplings'|'short'|'bundle'|'sheets'|'dessert'|'paste'|'rounds'|'flakes'|'cut'|'pearls'|'stuffed'|'cake'|'seared'
 export type Marker={name:string, point:V}
 export function formOf(d:Dish):Form {
   const {family,method,art,name}=d
   if(name==='长安滤粉')return 'short'
   if(name==='融水刮盆粉')return 'sheets'
+  if(name==='乾江沙谷米')return 'pearls'
+  if(name==='雨露瓦片凉粉')return 'seared'
+  if(/通山包坨|建湖藕粉圆|玉环番粉圆|修水哨子|永定芋子包|北斗肉圆/.test(name))return 'stuffed'
+  if(/麻豆碗粿|潮阳鲎粿|双河凉糕|南康水籺|甘棠粉利/.test(name))return 'cake'
+  if(/鼎溜粿|鼎边趖|妙峰山咯吱/.test(name))return 'flakes'
+  if(/宜昌凉虾|米凉虾|鸡屎藤籺|庆阳凉粉鱼|银针粉/.test(name))return 'short'
+  if(/葛根粉|横峰葛粉|关西烧仙草/.test(name))return 'paste'
   if(/藕粉|桄榔粉|石塘山粉糊/.test(name) && !/旱藕/.test(name))return 'paste'
   if(/槐花粉|米苔目冰|粉条冰|张掖鱼儿粉|浆水漏鱼|徐州蛙鱼|淮北娃娃鱼/.test(name))return 'short'
   if(/鸡屎藤粑仔|米粉丸|山粉圆子/.test(name))return 'rounds'
@@ -38,7 +46,8 @@ export function flavor(d:Dish) {
   const rice=d.base==='大米'
   const light=/鲜|清|鸡|鱼汤|白汤|鲜甜/.test(d.taste+d.name)
   const soup=/汤|熬|烩/.test(d.method)
-  const color=d.name==='玉林槐花粉'?'#aa4e19':d.method==='甜食'?'#bd5824':soup?
+  const color=d.name==='普洱豆汤米干'?'#eaba63':d.name==='普洱花生汤米干'?'#f8e8c9':
+    d.name==='防城港蟹膏粉'?'#e99923':d.name==='玉林槐花粉'?'#aa4e19':d.method==='甜食'?'#bd5824':soup?
     hot ? (d.art===0?'#d63109':d.art===6?'#86210d':d.art===19?'#ed511e':'#b92d0e') :
     light?'#f4c676':'#bc641e':hot?'#9d230c':'#874421'
   const strand=rice ? (soup ? '#fff0cd' : d.method==='热炒'?'#e1a455':'#ffe7bb'):
@@ -47,13 +56,14 @@ export function flavor(d:Dish) {
 }
 
 function garnish(item:string):Garnish|undefined {
-  if(/油豆腐|豆泡|油面筋/.test(item))return 'tofu'
+  if(/鸡屎藤|玫瑰糖浆|木莲籽|爱玉籽|甜荞|绿豆粉浆/.test(item))return
+  if(/油豆腐|豆泡|油面筋|油果/.test(item))return 'tofu'
   if(/油辣椒/.test(item))return 'chili'
   if(/汤|骨|油|水|汁|酱|醋|粉条|粉丝|淀粉/.test(item))return
   if(/姜水|鱼露|鸡架|香料|米豆腐|鸡精|米浆|米线|粉皮/.test(item))return
   if(/胡椒|花椒|麻椒/.test(item))return 'spice'
   if(/芝麻/.test(item))return 'sesame'
-  if(/肉末|肉沫|肉碎|肉燥/.test(item))return 'mince'
+  if(/肉末|肉沫|肉碎|肉燥|肉臊/.test(item))return 'mince'
   if(/鸭肠|猪肠|粉肠|肥肠/.test(item))return 'intestine'
   if(/肝|鸭胗|内脏/.test(item))return 'organ'
   if(/黄瓜|瓜丝|青瓜/.test(item))return 'cucumber'
@@ -72,7 +82,7 @@ function garnish(item:string):Garnish|undefined {
   if(/牛肉|牛巴|牛腩|牛杂|羊肉|马肉/.test(item))return 'beef'
   if(/鹅|鸡|鸭/.test(item))return 'poultry'
   if(/肉|肝|肠|香肚|排骨|火腿|杂|叉烧/.test(item))return 'meat'
-  if(/虾|鱼|蟹|海鲜|鱿|蛤|蚝|贝|蚌/.test(item))return 'seafood'
+  if(/虾|鱼|蟹|海鲜|鱿|蛤|蚝|贝|蚌|小卷/.test(item))return 'seafood'
   if(/萝卜干|酸|榨菜|腌菜|咸菜|豆角|泡菜|梅菜|芽菜/.test(item))return 'pickles'
   if(/豆芽/.test(item))return 'sprouts'
   if(/葱|韭|香菜|芹/.test(item))return 'scallions'
@@ -94,13 +104,15 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
   }
   const dry=d.method==='制粉'
   const sweet=d.method==='甜食'
-  const wrapped=form==='rolls'||(form==='dumplings' && !theme.soup)
+  const filled=form==='stuffed'||form==='cake'
+  const wrapped=form==='rolls'||(form==='dumplings' && !theme.soup)||filled||form==='seared'
+  const pureed=/^普洱(豆|花生)汤米干$/.test(d.name)
   const tossed=!theme.soup&&!sweet&&(form==='short'||form==='jelly')
   const dressed=tossed||!theme.soup&&(form==='strands'||form==='ribbons')
-  const colorPaste=d.name.includes('山粉糊')?'#b46c43':d.name.includes('桄榔')?'#d49969':'#eac4b1'
+  const colorPaste=d.name==='关西烧仙草'?'#39211d':d.base==='葛根'?'#d1aa74':d.name.includes('山粉糊')?'#b46c43':d.name.includes('桄榔')?'#d49969':'#eac4b1'
   const qty=(n:number)=>fine?n:Math.ceil(n*.42)
   const disc=(radius=.88)=>{const a=random()*tau,r=Math.sqrt(random())*radius; return [r*Math.cos(a),r*Math.sin(a)]}
-  const white=d.name==='玉林槐花粉'?'#f4bf2c':theme.strand
+  const white=d.name==='北海鸡屎藤籺'?'#566131':d.name==='玉林槐花粉'?'#f4bf2c':theme.strand
   const soup=theme.color
   // A slightly convex meniscus and droplets of scallion oil.
   const broth=new RingGeometry(.00001,tossed?.753:dressed?.821:.946,fine?144:56,fine?41:13)
@@ -115,9 +127,15 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
   }
   broth.computeVertexNormals()
   clay.surface=theme.soup?'broth':'oil'
-  clay.add(broth,(x,_,z)=>{
+  if(form!=='seared')clay.add(broth,(x,_,z)=>{
     const r=Math.hypot(x,z)
     const ripple=Math.sin(32*r+2.4*Math.sin(16*x+z*12))+Math.sin(z*72+x*12)*.57+spice()*1.1
+    if(pureed)return ink(ripple<-.13?(d.name.includes('花生')?'#decbac':'#d99a3e'):soup)
+    if(sweet&&form!=='paste'){
+      if(d.art===35)return ink(ripple>.98?'#503125':'#2b1815')
+      if(d.art===34&&d.name!=='双河凉糕')return ink(ripple>.98?'#efddaf':'#d7b982')
+      return ink(ripple>.95?'#bd7231':'#914217')
+    }
     if(dry||wrapped)return ink(r>.87?'#cfc3ad':'#f4eedd')
     if(form==='paste')return ink(colorPaste)
     if(r>.916) return ink(theme.hot?'#81200b':'#bf7c43')
@@ -127,7 +145,7 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
   })
   broth.dispose()
   clay.surface='oil'
-  if(!dry && (theme.soup || sweet) && form!=='paste') {
+  if(!dry && !pureed && theme.soup && form!=='paste') {
     for(let i=0;i<(fine?229:23);i++){
       const a=random()*tau,dist=.92*(i%2?Math.sqrt(random()):.74+random()*.254)
       const x=dist*Math.cos(a),z=dist*Math.sin(a),r=.004+random()**3*.027
@@ -185,6 +203,7 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
   }
 
   function roll(){
+    if(d.name==='信宜柴枪粉'){spindleRolls(clay,marker);return}
     const sauce=d.ingredients.find(i=>/酱|卤汁/.test(i))
     const fillings=d.ingredients.filter(n=>(garnish(n)||/肉馅|油条|头菜|菜脯/.test(n))&&!(/酱|花生油|辣椒油/.test(n)))
     if(bed){rolls(clay,bed,d,fillings,sauce,marker);return}
@@ -262,7 +281,7 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
       return
     }
     const black=d.art===35
-    const tints=/梓潼片粉/.test(d.name)?['#86b34f','#789a40']:black?['#251a1a','#361f1a']:sweet?['#ffdc96','#ffeda6','#f3c775']:
+    const tints=/木莲冻|爱玉冰|水晶糕|木瓜水/.test(d.name)?['#feeed2','#ffda96','#f3edca']:/梓潼片粉/.test(d.name)?['#86b34f','#789a40']:black?['#251a1a','#361f1a']:sweet?['#ffdc96','#ffeda6','#f3c775']:
       d.art===38?['#4d8544','#81ae62']:[39,36,37].includes(d.art)?['#ebc273','#db9e3e']:['#f1e5c8','#ffefcb']
     const length=sweet?.11:form==='sheets'?.249:.171
     const rows=qty(sweet?46:24)
@@ -297,7 +316,7 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
   function smallPieces(){
     const balls=form==='rounds'
     const green=d.name.includes('鸡屎藤')
-    const tint=green?'#678432':balls?'#b97647':d.name.includes('锅巴')?'#cb943e':white
+    const tint=green?'#678432':balls?'#b97647':d.name==='妙峰山咯吱'?'#d7ac68':d.name.includes('锅巴')?'#cb943e':white
     const count=qty(balls?29:35)
     for(let i=0;i<count;i++){
       const a=i*2.4, r=Math.sqrt((i+.5)/count)*.772
@@ -313,15 +332,18 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
     for(let row=-1;row<=1;row++){
       const z=row*.423
       for(let k=0;k<qty(26);k++){
+        const shade=d.name==='天等五彩旱藕粉'
+          ?['#ddd8a2','#bd7044','#a7ae62','#ae736b','#88745d'][k%5]:strands
         const off=Math.cos(k*2.4)*.164, h=.168+Math.sin(k*2.4)*.115
         const len=.79-Math.abs(row)*.166+j(.033)
-        clay.rope([[-len,h*.71,z+off],[-.42,h,z+off+j(.021)],[.11,h+.038,z+off],[.42,h,z+off],[len,h*.7,z+off]],fine?.020:.039,strands,fine?16:8,6)
+        clay.rope([[-len,h*.71,z+off],[-.42,h,z+off+j(.021)],[.11,h+.038,z+off],[.42,h,z+off],[len,h*.7,z+off]],fine?.020:.039,shade,fine?16:8,6)
       }
       clay.chunk([.016,.191,z],[.077,.175,.21],'#9c311c',[0,.05,-.09],.62)
       clay.chunk([.016,.192,z],[.051,.176,.211],'#d5b05a',[0,.05,-.09],.62)
     }
   }
   function dumplings(){
+    if(/三河米饺|海丰小米|潮汕无米粿|青田山粉饺/.test(d.name)){foldedPockets(clay,d);return}
     if(d.name==='贺州三角包'){triangles();return}
     const small=form==='short'
     if(small&&fine){shortNoodles(clay,d,sweet,theme.hot);return}
@@ -353,6 +375,10 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
   clay.surface='dough'
   switch(form){
     case 'strands':case 'ribbons':noodles();break
+    case 'seared':panFriedJelly(clay);break
+    case 'cake':moldedCake(clay,d,marker);break
+    case 'pearls':starchPearls(clay,marker);break
+    case 'stuffed':filledRounds(clay,d,marker);break
     case 'cut':cut();break
     case 'paste':paste();break
     case 'rounds':case 'flakes':smallPieces();break
@@ -370,7 +396,7 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
     marker(d.base,front?bed.anchor(mainStart,-.126,.492):bed.anchor(mainStart,.027,.168))
   }
   const placed: {kind:Garnish, name:string}[]=[]
-  if(!dry && !wrapped){
+  if(!dry && !wrapped && !pureed){
     for(const name of d.ingredients){
       if(name===d.base || name+'淀粉'===d.base)continue
       if(sweet && name==='姜')continue
@@ -385,7 +411,7 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
     placed.push({kind:'pickles',name:''},{kind:'mince',name:''},{kind:'chili',name:''},{kind:'scallions',name:''})
   }
   if(d.name==='长安滤粉')placed.push({kind:'mince',name:''},{kind:'chili',name:''},{kind:'greens',name:''})
-  if (!dry && !sweet && !featured && (form==='strands'||form==='ribbons'||form==='short') && placed.length<4) {
+  if (!dry && !sweet && !pureed && !featured && (form==='strands'||form==='ribbons'||form==='short') && placed.length<4) {
     for(const kind of ['scallions','chili','greens','garlic'] as const){
       if(placed.length>=4)break
       if(kind==='chili' && !theme.hot)continue
@@ -525,7 +551,7 @@ export function makeFood(d:Dish,fine:boolean,lift=true) {
   }
   placed.slice(0,featured?6:5).forEach(({name,kind},index)=>garnishAt(kind,name,accents[kind]||slots[index]))
 
-  if(!dry && !sweet && !wrapped){
+  if(!dry && !sweet && !wrapped && !pureed){
     if(bed)finishBowl(clay,bed,d,theme.hot)
     else for(let i=0;i<qty(26);i++){
       const [x,z]=disc(.72),r=.014+random()*.019

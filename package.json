@@ -1,6 +1,6 @@
 {
   "name": "fen-atlas",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "vessels": "node scripts/vessels.mjs && node scripts/tableware.mjs && npm run servings",
-    "servings": "node scripts/tableware.mjs --shop",
+    "servings": "node scripts/tableware.mjs --shop && node scripts/tableware.mjs --previews",
     "font": "node scripts/font.mjs",
     "dev": "node scripts/web.mjs --serve",
     "build": "node scripts/web.mjs",

@@ -7,6 +7,7 @@ import {
   Scene, SRGBColorSpace, Texture, TextureLoader, TubeGeometry, Vector2, Vector3, WebGPURenderer
 } from 'three/webgpu'
 import { vesselFor } from './vessels.ts'
+import { previewIndex } from './previews.ts'
 import { facets, type Facet } from './atlas.ts'
 import { controls, project, type Layout, type Node, type Point, type View } from './layout.ts'
 
@@ -146,9 +147,8 @@ export class AtlasScene {
       this.ribbons.add(dot)
     }
     for (const node of plan.nodes) {
-      // Documented servings use the same cutout as the cards, rendered in
-      // the label layer. Never draw a generic porcelain bowl behind one.
-      if (!node.dish || vesselFor(node.dish).dish) continue
+      // Mesh previews and documented servings already include their vessels.
+      if (!node.dish || vesselFor(node.dish).dish || previewIndex(node.dish)!==undefined) continue
       const mesh = new Group()
       const shade = new Mesh(this.shade, this.shadeInk)
       shade.position.set(.008,-.049,-.19)

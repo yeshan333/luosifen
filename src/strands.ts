@@ -6,7 +6,7 @@ import type { Dish } from './atlas.ts'
 
 type Section={width:number,depth:number}
 type Finish=string|Paint
-type SweepOptions=Section & {segments:number,loops?:boolean,twist?:number,phase?:number,hanging?:boolean,taper?:number}
+type SweepOptions=Section & {segments:number,loops?:boolean,twist?:number,phase?:number,hanging?:boolean,taper?:number,tail?:boolean}
 
 // The cross section travels in the local normal plane of the strand. In
 // particular a ribbon remains flat when it goes vertical over the chopsticks.
@@ -32,7 +32,9 @@ export function sweep(clay:Clay, path:V[], options:SweepOptions, color:Finish){
     const u=i/segments
     const tilt=twist*(.66*Math.sin(phase+tau*2*u)+.34*Math.sin(3*phase+tau*3*u))
     const normal=side.clone().applyAxisAngle(tangent,tilt)
-    const s=1+.029*Math.sin(u*tau*3+phase)-(taper?Math.pow(Math.abs(2*u-1),4)*taper:0)
+    // A drop passed through a sieve has one rounded head and one narrow tail.
+    const s=options.tail ? .013+2.95*u**.41*(1-u)**1.48 :
+      1+.029*Math.sin(u*tau*3+phase)-(taper?Math.pow(Math.abs(2*u-1),4)*taper:0)
     minor.push(normal.clone().cross(tangent).multiplyScalar(s*depth))
     major.push(normal.multiplyScalar(s*width))
   }
@@ -53,7 +55,7 @@ export function noodleType(d:Dish,flat:boolean) {
   const thin=d.family==='粉丝'||/粉丝汤|粉丝煲|细粉丝/.test(d.name)
   const starch=d.base!=='大米'&&!/小麦|荞麦|青稞|玉米/.test(d.base)
   const thick=/粗粉|新疆|粗米/.test(d.name)
-  const wide=/宽粉|面皮|拉皮|酿皮/.test(d.name)
+  const wide=/宽粉|面皮|拉皮|酿皮|米干|醋粉/.test(d.name)
   const width=flat?(wide?.078:.052):thin?.0088:thick?.026:starch?.0176:.0161
   return {flat,thin,starch,thick,width,depth:flat?(starch?.009:.0074):width}
 }
@@ -66,7 +68,7 @@ export function plateNoodles(clay:Clay,d:Dish,theme:Theme,flat:boolean,bed:Bed,l
   const j=(s:number)=>(random()-.5)*2*s
   const {hot,soup}=theme
   const fried=d.method==='热炒'
-  const base=ink(starch?(thin?'#f8edcf':hot?'#edb46a':'#dfb982'):fried?'#ffd18d':theme.rice?'#fffdf6':theme.strand)
+  const base=ink(d.name==='岐山醋粉'?'#916548':starch?(thin?'#f8edcf':hot?'#edb46a':'#dfb982'):fried?'#ffd18d':theme.rice?'#fffdf6':theme.strand)
   const sauce=ink(hot?(starch?'#aa2103':'#f24203'):soup?'#e3aa60':fried?'#9f3e12':'#c56a22')
   const material=starch?'glass':'rice'
   clay.surface=material

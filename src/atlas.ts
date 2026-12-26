@@ -89,7 +89,10 @@ const index = new Map(dishes.map(d => {
   const aliases = d.aliases.map(normalize)
   const relations = counterparts(d).map(({connection})=>normalize(connection.relation))
   const riceNoodles = d.base==='大米' && riceNoodleFamilies.has(d.family)
-  const text = [...places, name, ...aliases, ...relations, ...d.ingredients.map(normalize),
+  // 旱藕 and 芭蕉芋 refer to the same plant. Search all local styles without
+  // assigning the same route alias to six different records.
+  const canna = d.base==='芭蕉芋' ? '旱藕粉丝 芭蕉芋粉丝' : ''
+  const text = [...places, name, ...aliases, ...relations, canna, ...d.ingredients.map(normalize),
     normalize(d.base), normalize(d.family), d.taste, d.method, normalize(d.description)].join(' ')
   const vessel=normalize(vesselKeywords(servingFor(d)))
   return [d, { name, aliases, places, riceNoodles, text, vessel }]

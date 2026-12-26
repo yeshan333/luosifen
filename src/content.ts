@@ -6,12 +6,13 @@ import {
 import { vessels, served, servingColumns, servingRows, servingTileIndex, vesselCategories, vesselKeywords, designFor, servingFor, vesselFor, type Vessel } from './vessels.ts'
 import { icon, logo } from './icons.ts'
 import { dishIntent } from './share.ts'
+import { previewIndex, previewColumns, previewRows } from './previews.ts'
 import { controls, landmarks, type Layout, type Node } from './layout.ts'
 
 export const esc = (s: string) => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 export function art(d: Dish) {
-  const style=vesselFor(d)
-  if(style.dish)return `<span aria-hidden="true" class="bowl shop-thumb"><i class="shop-photo" style="${servingTile(style,true)}"></i></span>`
+  const photo=dishPhoto(d)
+  if(photo)return `<span aria-hidden="true" class="bowl shop-thumb"><i class="${photo.className}" style="${photo.style}"></i></span>`
   const a = d.art
   return `<span aria-hidden="true" class="bowl sheet${Math.floor(a/9) + 1}" style="background-position:${(a%3)*50}% ${(Math.floor(a/3)%3)*50}%"></span>`
 }
@@ -136,9 +137,17 @@ export function row(d: Dish, act = 'choose', cls = '') {
   return `<button class="result ${cls}" data-act="${act}" data-v="${d.name}">${art(d)}<span><strong>${esc(titleOf(d))}</strong><small>${cityLabel(d)}　·　${term(d.taste)}</small></span>${icon('right',15)}</button>`
 }
 function servingTile(v:Vessel,filled:boolean){
-  const index=servingTileIndex(v,filled)
-  const x=index%servingColumns/(servingColumns-1),y=Math.floor(index/servingColumns)/(servingRows-1)
-  return `background-size:${servingColumns*100}% ${servingRows*100}%;background-position:${x*100}% ${y*100}%`
+  return cropTile(servingTileIndex(v,filled),servingColumns,servingRows)
+}
+function cropTile(index:number,cols:number,rows:number){
+  const x=index%cols/Math.max(1,cols-1),y=Math.floor(index/cols)/Math.max(1,rows-1)
+  return `background-size:${cols*100}% ${rows*100}%;background-position:${x*100}% ${y*100}%`
+}
+function dishPhoto(d:Dish){
+  const v=vesselFor(d)
+  if(v.dish)return {className:'shop-photo',style:servingTile(v,true)}
+  const index=previewIndex(d)
+  if(index!==undefined)return {className:'preview-photo',style:cropTile(index,previewColumns,previewRows)}
 }
 function swatch(v:Vessel,portrait=false,filled=false){
   if(v.kind!=='art')return `<i class="design shop-photo" style="${servingTile(v,filled)}" aria-hidden="true"></i>`
@@ -222,7 +231,8 @@ export function detail(d: Dish, saved: Set<string>, related: Dish[], native=fals
   const shareButton=native?`<button class="share-x" data-act="share-x">${share}</button>`:
     `<a class="share-x" href="${esc(dishIntent(d,view))}" rel="noopener noreferrer" target="_blank">${share}</a>`
   const cover = d.name === '柳州螺蛳粉' || featured >= 0
-  const image=vessel.dish?`<div class="cover special served-photo shop-photo" style="${servingTile(vessel,true)}" role="img" aria-label="${t('盛粉示意')} · ${esc(titleOf(d))} · ${esc(vesselName(vessel))}"></div>`:
+  const photo=dishPhoto(d)
+  const image=photo?`<div class="cover special served-photo ${photo.className}" style="${photo.style}" role="img" aria-label="${t('盛粉示意')} · ${esc(titleOf(d))} · ${esc(vesselName(vessel))}"></div>`:
     `<div class="cover ${cover?(featured<0?'special':'special plate-set p'+featured):''}" role="img" aria-label="${t('示意插画')} · ${cover?titleOf(d):t('同类粉食')}">${cover?'':art(d)}</div>`
   const badge = (k: 'base'|'method'|'taste') => `<button data-act="relation" data-v="${k}:${d[k]}" title="${t('查看同{x}粉食',{x:term(facets[k].title)})}" style="--ink:${facets[k].color}">${icon(facets[k].icon,17)}${term(d[k])}</button>`
   return `<div class="record">

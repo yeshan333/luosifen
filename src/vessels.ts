@@ -43,7 +43,7 @@ export function servingFor(d:Order):Vessel {
   const verified=orders.get(d.name)
   if(verified)return verified
   const shape=d.name.includes('砂锅')?'claypot':d.name.includes('火锅')?'hotpot':
-    d.method==='甜食'?'teacup':/^(热炒|蒸卷|烘烤|制粉|煎焖|蒸制)$/.test(d.method)?'plate':
+    d.name==='麻豆碗粿'?'roundwhite':d.method==='甜食'?'teacup':/^(热炒|蒸卷|烘烤|油炸|制粉|煎焖|蒸制)$/.test(d.method)?'plate':
     /^(干拌|凉拌|拌食)$/.test(d.method)?'roundwhite':'white'
   return plain.get(shape)!
 }

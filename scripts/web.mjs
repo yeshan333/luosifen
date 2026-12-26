@@ -26,9 +26,9 @@ async function bundle() {
   const preamble = `globalThis.fenImages=${JSON.stringify(urls)};for(const [k,v] of Object.entries(globalThis.fenImages))document.documentElement.style.setProperty('--'+k,'url("'+v+'")')`
   // The serving gallery is CSS-only. Its data URI no longer fits in a
   // Chromium custom property, so put it directly in its shared rule.
-  const servings=await dataURL('servings.webp')
+  const servings=await dataURL('servings.webp'),previews=await dataURL('previews.webp')
   const css = (await get('assets/style.css')).replace(/url\(['"]?(?:\.\/)?title\.woff2['"]?\)/g, () => `url("${font}")`)
-    .replace(/url\(['"]?(?:\.\/)?([\w-]+)\.webp['"]?\)/g, (_,n) => n==='servings' ? `url("${servings}")` : `var(--${n})`)
+    .replace(/url\(['"]?(?:\.\/)?([\w-]+)\.webp['"]?\)/g, (_,n) => n==='servings'||n==='previews' ? `url("${n==='servings'?servings:previews}")` : `var(--${n})`)
   const js = ts.outputFiles[0].text.replaceAll(/<\/script/gi,'<\\/script')
   const notices = [await get('LICENSE'),await get('assets/OFL.txt'),await get('node_modules/three/LICENSE'),await get('assets/LOCALES-NOTICE.txt')].join('\n\n')
   const html = (await get('index.html'))

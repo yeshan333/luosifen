@@ -1,5 +1,6 @@
 // Smoke-test the exact public tree over HTTP, including actual media decoding.
 import assert from 'node:assert/strict'
+import { checkPreview } from './previews.mjs'
 import { createServer } from 'node:http'
 import { createReadStream } from 'node:fs'
 import { lstat, mkdir, readdir, stat } from 'node:fs/promises'
@@ -151,6 +152,7 @@ try {
   }
   await checkSharing(page,url,media,photo)
   await checkOfflineSharing(browser)
+  await checkPreview(page,url)
   assert.deepEqual(errors,[])
   assert.deepEqual(requests.filter(u=>new URL(u).origin!==new URL(url).origin),[])
   console.log('✓ 网页与素材均来自本站，无加载错误')

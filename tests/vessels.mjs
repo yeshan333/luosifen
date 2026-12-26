@@ -1,6 +1,7 @@
 // Open every illustrated bowl from the user's controls. The GPU crop is
 // independent of translated captions, artwork and the simulated DOM overlay.
 import assert from 'node:assert/strict'
+import { checkPreview } from './previews.mjs'
 import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -52,6 +53,7 @@ try{
     await style.evaluate(node=>node.remove())
     await page.setViewportSize({width:1440,height:900})
   }
+  await checkPreview(page,url)
   await page.goto(url+'?lang=zh-CN&view=flat')
   await get('html[data-renderer="three"]').waitFor({state:'attached'})
   assert.ok(await get('#node-focus .shop-thumb .shop-photo').isVisible())

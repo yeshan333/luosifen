@@ -1,6 +1,6 @@
 # 中国粉食图谱 · 粉店怎么装一碗粉
 
-[打开碗谱](https://fenatlas.surge.sh/?view=bowls) · [63 例用碗长图](all-bowls.png) · [48 款风物创作](creative-bowls.png) · [使用说明](../README.md)
+[打开碗谱](https://fenatlas.surge.sh/?view=bowls) · [68 例用碗长图](all-bowls.png) · [48 款风物创作](creative-bowls.png) · [使用说明](../README.md)
 
 点击粉名即可在在线图谱里查看对应的三维盛器。也可以[看配乐导览](https://fenatlas.surge.sh/tour/)，按章节逛柳州、融安、融水、南宁和桂林。
 
@@ -20,19 +20,23 @@
 
 [桂林米粉](https://fenatlas.surge.sh/?view=vessel#桂林米粉)的素钢碗底部明显收窄，[桂林马肉粉](https://fenatlas.surge.sh/?view=vessel#桂林马肉粉)展示旧时小盏的吃法。南宁老友粉的深绿内沿和细红线依据一组店内照片。上桌和加工用的器具也有区别。比如[兰州高担酿皮的记述](https://gansu.gscn.com.cn/system/2021/09/08/012640151.shtml)中，摊主用大铁碗拌料，再把酿皮分到盘里，所以成品放在浅盘上。
 
+### 砂锅、陶罐和弧瓦
+
+[北海侨港的报道](https://gxxwfb.gxnews.com.cn/article.v2019.php?id=21721390)写到煲仔粉在砂锅里煮，图谱呈现的是这一步。也有直接记载上桌器物的例子。[昆明云平](https://swt.yn.gov.cn/swxx/202607/t20260706_3218189.html)用本地粗陶罐盛米线，[南华雨露的白族土八碗](field-notes.md#雨露瓦片凉粉)里则用弧瓦托住煎好的凉粉。几何尺寸与颜色均为示意。
+
 ## 怎样读用碗资料
 
 | 标识 | 条数 | 可以从资料中知道什么 |
 | --- | ---: | --- |
-| 当地用法 | 5 | 报道或工艺记录明确写到碗的材质、使用方法或器形。 |
-| 图文实例 | 50 | 一次具体出餐、图文介绍或菜单展示的盛法。配图有时只能辨认碗口或颜色。 |
+| 当地用法 | 6 | 报道或工艺记录明确写到碗的材质、使用方法或器形。 |
+| 图文实例 | 52 | 一次具体出餐、图文介绍或菜单展示的盛法。配图有时只能辨认碗口或颜色。 |
 | 同类参照 | 5 | 同类粉食、同一家店或同桌的容器提供了线索，具体这一份尚未单独核实。 |
-| 旧时吃法 | 3 | 从旧摊回忆和地方记录选取一种有年代背景的做法。 |
-| 器形示意 | 510 | 缺少具体用碗依据，按吃法使用通用碗、盘或锅。不列入下方 63 例，也不导出盛器节点。 |
+| 旧时吃法 | 5 | 从旧摊回忆和地方记录选取一种有年代背景的做法。 |
+| 器形示意 | 624 | 缺少具体用碗依据，按吃法使用通用碗、盘或锅。不列入下方 68 例，也不导出盛器节点。 |
 
 每次建模都要补足照片里看不到的底足、内壁和厚度。模型按粉的份量相对缩放，色泽及反光经过简化，不能据以测量实物。缩略图直接从同一套三维模型渲染，原文照片只供查阅。
 
-### 广西 14 市的 24 例
+### 广西 14 市的 25 例
 
 | 地方 | 打开三维档案 | 器形 | 依据 | 查阅原文 |
 | --- | --- | --- | --- | --- |
@@ -48,6 +52,7 @@
 | 柳州·融水 | [融水刮盆粉](https://fenatlas.surge.sh/?view=vessel#融水刮盆粉) | 刮盆粉钢碗 | 图文实例 | [资料](https://www.gxnews.com.cn/staticpages/20161122/newgx5833a8de-19375200.shtml) |
 | 钦州 | [钦州猪脚粉](https://fenatlas.surge.sh/?view=vessel#钦州猪脚粉) | 素白汤碗 | 图文实例 | [资料](https://v.gxnews.com.cn/a/21957114) |
 | 北海 | [北海海鲜粉](https://fenatlas.surge.sh/?view=vessel#北海海鲜粉) | 海鲜粉钢碗 | 图文实例 | [资料](https://v.gxnews.com.cn/a/21954643) |
+| 北海·侨港 | [侨港疍家煲仔粉](https://fenatlas.surge.sh/?view=vessel#侨港疍家煲仔粉) | 侨港砂锅 | 图文实例 | [资料](https://gxxwfb.gxnews.com.cn/article.v2019.php?id=21721390) |
 | 河池·都安 | [都安榨粉](https://fenatlas.surge.sh/?view=vessel#都安榨粉) | 榨粉钢盆 | 图文实例 | [资料](https://v.gxnews.com.cn/a/21965840) |
 | 南宁·宾阳 | [宾阳酸粉](https://fenatlas.surge.sh/?view=vessel#宾阳酸粉) | 白瓷拌粉碗 | 图文实例 | [资料](https://v.gxnews.com.cn/a/21998778) |
 | 崇左·龙州 | [龙州鸡肉粉](https://fenatlas.surge.sh/?view=vessel#龙州鸡肉粉) | 乌色鸡汤碗 | 图文实例 | [资料](https://www.gxnews.com.cn/staticpages/20260809/newgx6a77ee75-21979007.shtml) |
@@ -61,16 +66,19 @@
 | 百色·田阳 | [田阳烧鸭粉](https://fenatlas.surge.sh/?view=vessel#田阳烧鸭粉) | 烧鸭粉钢碗 | 图文实例 | [资料](https://www.thepaper.cn/newsDetail_forward_26206790) |
 | 来宾·兴宾 | [大湾米粉](https://fenatlas.surge.sh/?view=vessel#大湾米粉) | 米黄釉汤碗 | 图文实例 | [资料](https://www.thepaper.cn/newsDetail_forward_25682469) · [图文](https://www.ctdsb.net/c1664_202408/2217251.html) |
 
-### 其他 33 个省级地区的 39 例
+### 其他 33 个省级地区的 43 例
 
 | 地方 | 打开三维档案 | 器形 | 依据 | 查阅原文 |
 | --- | --- | --- | --- | --- |
 | 湖南·常德·津市 | [津市牛肉粉](https://fenatlas.surge.sh/?view=vessel#津市牛肉粉) | 黑釉斑点碗 | 图文实例 | [资料](https://www.changde.gov.cn/ztlmu/wdcdapp/zjcd/lsms1__lccd/whcd/lsms/content_78155999) |
 | 江西·南昌 | [南昌拌粉](https://fenatlas.surge.sh/?view=vessel#南昌拌粉) | 青花拌粉碗 | 图文实例 | [资料](https://news.hubeidaily.net/mobile/c_3689767.html) |
 | 广东·广州 | [干炒牛河](https://fenatlas.surge.sh/?view=vessel#干炒牛河) | 白色平盘 | 图文实例 | [资料](https://huacheng.gz-cmc.com/pages/2021/08/15/bf33984547a7459fb43c26faed95e873.html) |
+| 广东·汕头 | [潮汕草粿](https://fenatlas.surge.sh/?view=vessel#潮汕草粿) | 蓝花大瓷碗 | 旧时吃法 | [资料](https://k.sina.cn/article_6421229318_17ebc2f06001005q4h.html) |
 | 海南·陵水 | [陵水酸粉](https://fenatlas.surge.sh/?view=vessel#陵水酸粉) | 黄边酸粉碗 | 图文实例 | [资料](https://news.hainan.net/meishi/2026/09/01/4806918.shtml) |
 | 海南·万宁·后安 | [后安粉](https://fenatlas.surge.sh/?view=vessel#后安粉) | 细边汤粉碗 | 图文实例 | [资料](https://news.hainan.net/meishi/2026/09/01/4806918.shtml) |
 | 云南·红河·蒙自 | [蒙自过桥米线](https://fenatlas.surge.sh/?view=vessel#蒙自过桥米线) | 土陶大海碗 | 当地用法 | [资料](https://www.ihchina.cn/Article/Index/detail?id=14760) |
+| 云南·昆明 | [昆明罐罐米线](https://fenatlas.surge.sh/?view=vessel#昆明罐罐米线) | 昆明粗陶罐 | 图文实例 | [资料](https://swt.yn.gov.cn/swxx/202607/t20260706_3218189.html) |
+| 云南·楚雄·南华·雨露 | [雨露瓦片凉粉](https://fenatlas.surge.sh/?view=vessel#雨露瓦片凉粉) | 雨露弧瓦 | 当地用法 | [资料](https://www.ccwb.cn/content/202505/27/c748670.html) · [延伸](https://github.com/yeshan333/luosifen/blob/v2.3.0/docs/field-notes.md#%E9%9B%A8%E9%9C%B2%E7%93%A6%E7%89%87%E5%87%89%E7%B2%89) |
 | 贵州·贵阳·花溪 | [花溪牛肉粉](https://fenatlas.surge.sh/?view=vessel#花溪牛肉粉) | 牛肉粉白碗 | 图文实例 | [资料](https://www.tongren.gov.cn/2022/0304/265501.shtml) |
 | 贵州·遵义·虾子 | [虾子羊肉粉](https://fenatlas.surge.sh/?view=vessel#虾子羊肉粉) | 羊肉粉汤碗 | 图文实例 | [资料](https://www.tongren.gov.cn/2022/0304/265501.shtml) |
 | 贵州·贵阳·南明 | [贵阳砂锅粉](https://fenatlas.surge.sh/?view=vessel#贵阳砂锅粉) | 小砂锅 | 图文实例 | [资料](https://www.tongren.gov.cn/2022/0304/265501.shtml) |
@@ -79,6 +87,7 @@
 | 湖北·武汉 | [武汉牛肉粉](https://fenatlas.surge.sh/?view=vessel#武汉牛肉粉) | 白沿牛肉碗 | 图文实例 | [资料](https://m.thepaper.cn/newsDetail_forward_7171660) |
 | 湖北·荆门 | [荆门牛筋粉](https://fenatlas.surge.sh/?view=vessel#荆门牛筋粉) | 青边汤碗 | 图文实例 | [资料](https://m.thepaper.cn/newsDetail_forward_7171660) |
 | 福建·莆田 | [兴化炒米粉](https://fenatlas.surge.sh/?view=vessel#兴化炒米粉) | 蓝边炒粉盘 | 图文实例 | [资料](https://pt.fjsen.com/xw/2026-04/30/content_32178042.htm) |
+| 福建·泉州 | [泉州石花膏](https://fenatlas.surge.sh/?view=vessel#泉州石花膏) | 石花膏白瓷碗 | 旧时吃法 | [资料](https://quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126958.htm) · [延伸](https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/zx/202402/t20240219_6396490.htm) |
 | 浙江·温州 | [温州炒粉干](https://fenatlas.surge.sh/?view=vessel#温州炒粉干) | 蓝釉花口盘 | 图文实例 | [资料](https://m.thepaper.cn/newsDetail_forward_2915237) |
 | 江苏·南京 | [南京鸭血粉丝汤](https://fenatlas.surge.sh/?view=vessel#南京鸭血粉丝汤) | 深色粉丝碗 | 图文实例 | [资料](https://dfz.nanjing.gov.cn/gzdt/202506/t20250611_5583425.html) |
 | 江苏·镇江 | [镇江清汤鸭血粉丝](https://fenatlas.surge.sh/?view=vessel#镇江清汤鸭血粉丝) | 清汤黑碗 | 图文实例 | [资料](https://www.jsw.com.cn/2024/0629/1853746.shtml) |
@@ -172,6 +181,6 @@
 1. 优先查粉店出餐的图片、视频和地方报道，区分制作、拌料、盛装三种用途。按菜名在 [data/servings.json](../data/servings.json) 记录日常用碗。`kind` 取 `local`、`example`、`shop` 或 `historic`。`url`、`photo`、`extra` 分别用于主要证据、图文和相关报道。没有资料时不补造出处，保留 `generic` 回退。用碗说明和图案说明各有中英文，繁体随 `npm run locales` 生成。
 2. [src/vessels.ts](../src/vessels.ts) 的 `servingFor` 按粉名优先，再按吃法回退。[src/serveware.ts](../src/serveware.ts) 管理碗壁截面、足底高度、表面材质与相对比例。把资料补到[本页](tableware.md)，同步核对各种证据的数量。
 3. 创作单独放在 [data/vessels.json](../data/vessels.json)。广西按 `place` 第一个地市名取样，桂林市区干拌粉取 `桂林·卤粉`，其他地方按 `province`。器形见 [src/turning.ts](../src/turning.ts)，装饰由 [scripts/vessels.mjs](../scripts/vessels.mjs) 绘制。这个选择只保存在当前页面，每道粉独立。
-4. 在项目根目录执行 `npm ci`。改动日常器形、条目顺序、粉食几何或配料时，运行 `npm run servings`。它用 [三维场景](../scripts/tableware-scene.ts) 生成 [servings.webp](../assets/servings.webp)，每种器形只渲染一次空碗，每道有记录的粉另有一张盛粉图。先画空器，再画盛粉图，按视图实际顺序排版。重绘需要 `cwebp` 和 Chrome 或 Chromium，可用 `CHROME_BIN` 指定浏览器路径。
+4. 在项目根目录执行 `npm ci`。改动日常器形、条目顺序、粉食几何或配料时，运行 `npm run servings`。它用 [三维场景](../scripts/tableware-scene.ts) 生成 [servings.webp](../assets/servings.webp)，每种器形只渲染一次空碗，每道有记录的粉另有一张盛粉图。先画空器，再画盛粉图，按视图实际顺序排版。脚本还会为 126 道没有用碗资料的粉食单独生成 [previews.webp](../assets/previews.webp)，以通用器形展示粉身，不计入日常用碗记录。重绘需要 `cwebp` 和 Chrome 或 Chromium，可用 `CHROME_BIN` 指定浏览器路径。
 5. 改动风物创作时运行 `npm run vessels`，额外需要 `rsvg-convert`。脚本重绘[环绕贴图](../assets/vessels.webp)、[创作缩略图](../assets/tableware.webp)及日常用碗图集。常规构建直接用已有 WebP。单文件网页将大图集直接嵌入样式规则，避免超长 CSS 变量被浏览器丢弃。
 6. `npm run verify` 校验数据与三语导出，离线点开碗谱并核对每个实例、两种缩略图和资料链接。`npm run showcase` 更新广西三碗和柳州三地对照图，`npm run demo` 更新操作视频。制作 ThreeRT 包和 Mac 桌面版见[使用说明](../README.md)。

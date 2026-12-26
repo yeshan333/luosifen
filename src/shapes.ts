@@ -9,7 +9,8 @@ type Mark=(name:string,point:V)=>void
 
 // Two ways of dividing a set starch jelly produce very different profiles.
 // Names are explicit here: a mention of noodles in the recipe is insufficient.
-const shaved=new Set(['川北凉粉','成都旋子凉粉','老北京凉粉','浑源凉粉','藏式凉粉','应县凉粉','霍城凉粉','承德绿豆凉粉','织金荞凉粉'])
+const shaved=new Set(['川北凉粉','成都旋子凉粉','老北京凉粉','浑源凉粉','藏式凉粉','应县凉粉','霍城凉粉','承德绿豆凉粉','织金荞凉粉',
+  '腾冲擦粉','华池荞麦凉粉','天水捞捞','泉州石花膏'])
 export const isShaved=(d:Dish)=>shaved.has(d.name)
 
 export function jellyStrips(clay:Clay,bed:Bed,d:Dish,hot:boolean,mark:Mark){
@@ -17,7 +18,7 @@ export function jellyStrips(clay:Clay,bed:Bed,d:Dish,hot:boolean,mark:Mark){
   const j=(n:number)=>(rand()*2-1)*n
   const root=d.base==='马铃薯',buck=d.base.includes('荞')
   const pale=ink(root?'#f2e7cf':buck?'#e7c177':'#fffced')
-  const sauce=ink(hot?'#e04a08':'#a35212')
+  const sauce=ink(d.name==='泉州石花膏'?'#e7cc99':hot?'#e04a08':'#a35212')
   clay.surface='glass'
   const rows=6
   for(let layer=0;layer<rows;layer++){
@@ -38,7 +39,7 @@ export function jellyStrips(clay:Clay,bed:Bed,d:Dish,hot:boolean,mark:Mark){
         path.push([x,y,w])
       }
       const tmp=new Color()
-      const width=.035+j(.006)
+      const width=d.name==='泉州石花膏'?.021+j(.004):.035+j(.006)
       const soak=rand()*.27
       sweep(clay,path,{width,depth:.022+j(.005),segments:26,twist:.54,phase,taper:.11},(_,y,__,u,v)=>{
         const stain=Math.max(0,Math.sin(21*u+phase+Math.cos(v*tau))-.61)
@@ -69,8 +70,9 @@ export function shortNoodles(clay:Clay,d:Dish,sweet:boolean,hot:boolean){
   const rand=sequence(d.name+' short'),j=(n:number)=>(rand()*2-1)*n
   const yellow=d.name.includes('槐花')
   const filtered=d.name==='长安滤粉'
-  const stir=d.method==='热炒',pointed=/粉虫|老鼠/.test(d.name)
-  const count=yellow?141:sweet?74:92
+  const stir=d.method==='热炒',pointed=/粉虫|老鼠|银针/.test(d.name)
+  const herb=d.name==='北海鸡屎藤籺',tail=/凉虾|凉粉鱼/.test(d.name)
+  const count=yellow?141:tail?112:sweet?74:92
   clay.surface=yellow||d.base!=='大米'?'glass':'rice'
   for(let i=0;i<count;i++){
     const dist=.754*Math.sqrt((count-i-.5)/count)
@@ -78,18 +80,19 @@ export function shortNoodles(clay:Clay,d:Dish,sweet:boolean,hot:boolean){
     const x=dist*Math.cos(a),z=dist*Math.sin(a)
     const y=sweet?.009+.078*(1-dist)+j(.029):.064+.163*(1-dist)+j(.051)
     const c=Math.cos(yaw),s=Math.sin(yaw)
-    const length=(filtered?.211:.125)+(yellow?.039:.124)*rand()-.068*dist*dist
-    const width=(filtered?.027:yellow?.023:pointed?.044:.032)+j(.004)
-    const bend=j(filtered?.134:yellow?.052:.083)
-    const tail=j(.047)
+    const length=(filtered?.211:tail?.116:.125)+(yellow?.039:tail?.068:.124)*rand()-.068*dist*dist
+    const width=(tail?.057:herb?.046:filtered?.027:yellow?.023:pointed?.044:.032)+j(.004)
+    const bend=j(filtered?.134:tail?.056:yellow?.052:.083)
+    const flick=j(.047)
     const path:V[]=[]
     for(let k=-3;k<=3;k++){
-      const f=k/3, u=length*f, v=bend*(1-f*f)+tail*Math.sin(f*3.8)
+      const f=k/3, u=length*f, v=bend*(1-f*f)+flick*Math.sin(f*3.8)
       path.push([x+c*u-s*v,y-.041*f*f+.012*Math.sin(f*2.6+a),z+c*v+s*u])
     }
-    const tint=yellow?['#fcd554','#ffe998','#eeb635']:stir?['#ffd594','#efaf59','#ce7829']:
+    const tint=herb?['#525b2c','#607340','#435329']:d.base==='荞麦'?['#e4c88c','#cda572','#ddae67']:
+      yellow?['#fcd554','#ffe998','#eeb635']:stir?['#ffd594','#efaf59','#ce7829']:
       hot?['#ffe9c3','#fff6dd','#fdbf68']:['#fff9eb','#fff3cf','#f7e5bf']
-    sweep(clay,path,{width,depth:width*(filtered?1:.85),segments:filtered?15:10,taper:filtered?.42:pointed?.998:.82,phase:i},tint[i%3])
+    sweep(clay,path,{width,depth:width*(filtered?1:.85),segments:filtered||tail?15:10,tail,taper:filtered?.42:pointed?.998:.82,phase:i},tint[i%3])
   }
 }
 

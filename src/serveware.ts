@@ -1,11 +1,11 @@
-import { Color, DoubleSide, Float32BufferAttribute, LatheGeometry, MeshPhongMaterial, Vector2 } from 'three/webgpu'
+import { BoxGeometry, Color, DoubleSide, Float32BufferAttribute, LatheGeometry, MeshPhongMaterial, Vector2 } from 'three/webgpu'
 import type { Vessel } from './vessels.ts'
 
 // Shop vessels have their own cross sections. Dimensions are relative to
 // the serving, not measurements of an individual restaurant's tableware.
 const plates=new Set(['plate','flower','skyplate','lotus'])
 export const servingScale=(v:Vessel)=>v.kind==='art'?1:v.shape==='pair'?.644:v.shape==='teacup'?.765:v.shape==='earth'||v.shape==='large'?1.036:1
-export const baseLift=(v:Vessel)=>v.kind==='art'?0:plates.has(v.shape)?.365:v.shape==='shallow'?.259:0
+export const baseLift=(v:Vessel)=>v.kind==='art'?0:plates.has(v.shape)?.365:v.shape==='tile'?.584:v.shape==='shallow'?.259:0
 
 export function shopFinishes(){
   const finish=(specular:string,shininess:number)=>new MeshPhongMaterial({vertexColors:true,side:DoubleSide,specular,shininess})
@@ -18,7 +18,7 @@ export function shopFinishes(){
 export function shopFinish(v:Vessel){
   if(v.shape==='basin'||v.shape==='canteen'||v.shape==='pair'||v.shape==='hotpot')return 'polished'
   if(v.shape==='glass')return 'glass'
-  if(v.shape==='earth'||v.shape==='claypot'||v.shape==='rust')return 'pottery'
+  if(v.shape==='earth'||v.shape==='claypot'||v.shape==='rust'||v.shape==='jar'||v.shape==='tile')return 'pottery'
   return v.shape==='paper'?'fibre':'plain'
 }
 
@@ -69,6 +69,14 @@ function outline(shape:string):Row[]{
     [.001,-.666,'ded1bb'],[.699,-.667],[.705,-.719],[.727,-.719],[.74,-.71,'f2e5cd'],
     [.75,-.676,'f9efd9'],[.968,.068],[.989,.061],[1.011,.067],[1.018,.085],
     [1.013,.105],[.994,.116],[.969,.11],[.955,.094],[.94,.038,'fff9f3'],[.714,-.662],[.001,-.662]
+  ]
+  if(shape==='jar')return [
+    [.001,-.657,'774526'],[.569,-.664],[.582,-.719],[.647,-.719],[.684,-.67,'522d1a'],
+    [.767,-.641],[.914,-.581,'855032'],[1.038,-.446],[1.086,-.284,'935636'],
+    [1.083,-.19],[1.057,-.134],[1.003,-.078,'774224'],[.985,-.047],[.984,.034],
+    [1.025,.058,'63341d'],[1.041,.086],[1.034,.118,'ad7146'],[1.007,.136],
+    [.978,.132],[.953,.109,'6a3921'],[.951,.062],[.95,-.043],[1.014,-.198],
+    [.97,-.374],[.84,-.497],[.59,-.575],[.001,-.582]
   ]
   if(shape==='earth'||shape==='claypot'){
     const clay=shape==='claypot'
@@ -125,14 +133,36 @@ function steel(angle:number,y:number,r:number,ny:number,inner:boolean){
   return [f*(.89+warm),f*(.97-warm*.2),f*(1.08-warm*1.3)]
 }
 
+// This serving rests on a curved piece of fired clay. Keep the top surface
+// and the angle of each row of fried jelly in the same coordinate system.
+export const tileSurface=(z:number)=>-.015+.29*z*z
+export function tileBody(fine:boolean){
+  const geometry=new BoxGeometry(2.16,.12,1.52,fine?64:14,3,fine?48:12)
+  const pos=geometry.getAttribute('position'),paint:number[]=[]
+  const clay=new Color('#9a5135'),edge=new Color('#b76640')
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i),z=pos.getZ(i),height=pos.getY(i)
+    const u=x/1.08,w=z/.76
+    const grain=Math.sin(x*381+z*201+height*49)*691.31
+    const k=(.87+.13*(grain-Math.floor(grain))+.07*Math.sin(37*x-19*z))*(height<0?.71:1)
+    const c=Math.abs(u)>.973||Math.abs(w)>.966?edge:clay
+    pos.setXYZ(i,x*(1-.053*w**10*u**8),tileSurface(z)+height-.06,z*(1-.06*u**10*w**8))
+    paint.push(c.r*k,c.g*k,c.b*k)
+  }
+  geometry.computeVertexNormals()
+  geometry.setAttribute('color',new Float32BufferAttribute(paint,3))
+  geometry.computeBoundingSphere()
+  return geometry
+}
 export function shopGeometry(fine:boolean,v:Vessel){
+  if(v.shape==='tile')return tileBody(fine)
   const metal=shopFinish(v)==='polished',profile=outline(v.shape==='pair'?'canteen':v.shape)
   const rows:Vector2[]=[],colors:Color[]=[]
   let tint=new Color('#'+(profile[0][2]??white))
   for(let i=0;i<profile.length;i++){
     const [r,y,c]=profile[i],last=profile[i-1]
     if(c)tint=new Color('#'+c)
-    const detail=fine&&(metal||v.shape==='speckle'||v.shape==='rust'||v.shape==='glass')
+    const detail=fine&&(metal||v.shape==='speckle'||v.shape==='rust'||v.shape==='glass'||v.shape==='jar')
     const count=detail&&last?Math.max(1,Math.ceil(Math.abs(y-last[1])/.009)):1
     for(let j=1;j<=count;j++){
       const a=j/count
@@ -159,6 +189,10 @@ export function shopGeometry(fine:boolean,v:Vessel){
     const c=colors[row]
     let factor=.79+.21*clamp((y+.52)*2)
     if(v.shape==='earth'||v.shape==='claypot')factor*=.961+.049*Math.sin(a*17)*Math.cos(43*y)
+    if(v.shape==='jar'){
+      const grit=Math.cos(139*Math.cos(a)+79*Math.sin(a)+351*y)*271
+      factor*=.9+.16*(grit-Math.floor(grit))+.055*Math.sin(104*y+Math.cos(3*a))
+    }
     if(v.shape==='paper')factor*=.985+.015*Math.cos(a*33)
     // Decorative details here are limited to colors and motifs in the
     // associated serving photo. The regional artwork has a separate atlas.

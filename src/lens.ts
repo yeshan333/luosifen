@@ -18,7 +18,8 @@ export function stopName(d:Dish,name:string){
   const names:Record<Form,Parameters<typeof t>[0]>={
     strands:d.family==='粉丝'?'粉丝':d.base==='大米'?'圆粉':'粉条',ribbons:'带状宽粉',
     rolls:'粉卷',jelly:'粉冻',dumplings:'粉饺',short:'短粉',bundle:'干粉束',sheets:'粉片',
-    dessert:'甜品',paste:'粉糊',rounds:'粉圆',flakes:'粉皮块',cut:'切粉'
+    dessert:'甜品',paste:'粉糊',rounds:'粉圆',flakes:'粉皮块',cut:'切粉',
+    pearls:'薯粉小粒',stuffed:'带馅粉团',cake:'蒸制糕粿',seared:'煎凉粉'
   }
   return t(names[formOf(d)])
 }

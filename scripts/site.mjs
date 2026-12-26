@@ -18,7 +18,7 @@ export async function stageSite(options,names,origin) {
   await mkdir(join(dir,'assets'),{recursive:true})
   const copy=(from,to=from)=>copyFile(from,join(dir,to))
   for(const file of ['atlas.json','graph.json','graph.zh-TW.json','graph.en.json','NOTICE.txt'])await copy('dist/'+file,file)
-  for (const file of ['title.woff2','servings.webp',...names.map(name=>name+'.webp')])await copy('assets/'+file)
+  for (const file of ['title.woff2','servings.webp','previews.webp',...names.map(name=>name+'.webp')])await copy('assets/'+file)
   const urls=Object.fromEntries(names.map(name=>[name,'./assets/'+name+'.webp']))
   const define={__ATLAS_ORIGIN__:JSON.stringify(origin)}
   const js=await build({...options,define:{...define,__ATLAS_IMAGES__:JSON.stringify(urls),__ATLAS_FILM__:String(video)}})

@@ -283,7 +283,43 @@ export function dress(clay:Clay,bed:Bed,d:Dish,kind:Garnish,name:string,[x,y,z]:
     }
     case 'seafood':{
       clay.surface='dough'
-      if(/虾|海鲜/.test(name)){
+      if(name==='小卷'){
+        // The cut tube remains open. A narrow strip of the mottled skin
+        // survives on the outside of the blanched squid.
+        for(let i=0;i<6;i++){
+          const angle=i*tau/6
+          const u=x*.62+.291*Math.cos(angle),w=z*.36+.237*Math.sin(angle)
+          const at=axes(u,Math.max(bed.support(u,w),h)+.063, w,angle+.3,j(.48),j(.22))
+          const r=.125+j(.016)
+          clay.patch(38,12,(a,b)=>{
+            const q=a*tau,t=b*tau,radius=r+.029*Math.cos(t)+.006*Math.sin(3*q)
+            return at(1.18*radius*Math.cos(q),.045*Math.sin(t),radius*Math.sin(q))
+          },(_,__,___,a,b)=>ink(Math.cos(b*tau)>.29?Math.cos(a*147+i)>0?'#a93526':'#da6549':'#fff1d3'),true,true)
+        }
+      }else if(name==='小鱼仔'){
+        clay.surface='crust'
+        for(let i=0;i<5;i++){
+          const w=-.39+i*.188
+          const at=axes(x*.54,h+.058+.059*Math.sin(i*1.18),w,-.33+j(.15),j(.24))
+          const point=(u:number,v:number):V=>{
+            const r=.085*Math.sin(Math.PI*u)**.66*(1.38-u)
+            return at(.597*(u-.5),.76*r*Math.sin(v),r*Math.cos(v)+.035*Math.sin(4*u))
+          }
+          clay.patch(28,14,(u,v)=>point(u,v*tau),(_,__,___,u,v)=>
+            ink(Math.sin(57*u+11*v)>.56?'#9c4712':Math.cos(v*tau)<-.6?'#87411c':'#e38a22'),false,true)
+          for(let j=-3;j<=3;j++)clay.rope([at(.23,.002,0),at(.325,.005,j*.014),at(.391,.011,j*.028)],.014,'#ba621d',6,5,.65)
+          clay.blob(at(-.213,.053,.032),[.018,.011,.019],'#43200e')
+        }
+      }else if(name==='蟹膏'){
+        clay.surface='crumbs'
+        for(let i=0;i<94;i++){
+          const a=i*2.4,r=Math.sqrt(rand())*.42
+          const u=x*.39+Math.sin(a)*r,w=z*.68+Math.cos(a)*r
+          const s=.012+rand()**2*.049
+          clay.chunk([u,Math.max(h,bed.at(u,w))+.013+s*.53,w],[s*1.32,s,s*.96],
+            i%4===1?'#ee5e01':i%3?'#ff9513':'#f9be40',[j(.5),a,j(.75)],.59,.22)
+        }
+      }else if(/虾|海鲜/.test(name)){
         for(let i=0;i<3;i++){
           const at=axes(x+(i-1)*.128,h+.028+i*.038,z+(1-i)*.082,i*.9-.83,j(.43))
           const point=(v:number,r:number):V=>{

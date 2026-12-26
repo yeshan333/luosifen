@@ -70,9 +70,10 @@ async function visit(browser,lang) {
     const key=dish.province!=='广西'?dish.province:
       dish.place==='桂林'&&dish.method==='干拌'?'桂林·卤粉':city
     const design=tableware.find(v=>v.area===key)
-    const shapes={甜食:'teacup',热炒:'plate',蒸卷:'plate',烘烤:'plate',制粉:'plate',煎焖:'plate',蒸制:'plate',
+    const shapes={甜食:'teacup',热炒:'plate',蒸卷:'plate',烘烤:'plate',油炸:'plate',制粉:'plate',煎焖:'plate',蒸制:'plate',
       干拌:'roundwhite',凉拌:'roundwhite',拌食:'roundwhite'}
-    const plain=name.includes('砂锅')?'claypot':name.includes('火锅')?'hotpot':shapes[dish.method]??'white'
+    const plain=name.includes('砂锅')?'claypot':name.includes('火锅')?'hotpot':
+      name==='麻豆碗粿'?'roundwhite':shapes[dish.method]??'white'
     const daily=service.find(v=>v.dish===name)??service.find(v=>v.kind==='generic'&&v.shape===plain)
     assert.deepEqual(record,{
       shop:[en?daily.english:zh(daily.name),en?daily.about:zh(daily.note),...[daily.url,daily.photo,daily.extra].filter(Boolean)],

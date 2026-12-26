@@ -304,7 +304,10 @@ test('米粉、粉饺、卷粉、短粉、粉冻和冲糊采用与文字相符�
     柳州螺蛳粉:'strands',贵阳叉烧圆子粉:'strands',南宁老友粉:'ribbons',南宁卷筒粉:'rolls',
     龙口粉丝:'bundle',贺州三角包:'dumplings',玉林槐花粉:'short',贵港藕粉:'paste',西湖藕粉:'paste',
     成都红糖冰粉:'dessert',川北凉粉:'jelly',沙河粉:'cut',琼海鸡屎藤粑仔:'rounds',福州鼎边糊:'flakes',
-    唐山白薯粉坨:'sheets',融水刮盆粉:'sheets',长安滤粉:'short'
+    唐山白薯粉坨:'sheets',融水刮盆粉:'sheets',长安滤粉:'short',
+    乾江沙谷米:'pearls',雨露瓦片凉粉:'seared',建湖藕粉圆:'stuffed',通山包坨:'stuffed',
+    双河凉糕:'cake',麻豆碗粿:'cake',北海鸡屎藤籺:'short',庆阳凉粉鱼:'short',宜昌凉虾:'short',
+    龙冈米干:'ribbons',普洱花生汤米干:'ribbons',岐山醋粉:'ribbons',基隆鼎边趖:'flakes'
   }))assert.equal(formOf(byName.get(name)!),form,name)
   assert.equal(flavor(byName.get('桂林米粉')!).soup,false)
   assert.equal(flavor(dishes[0]).soup,true)
@@ -357,5 +360,8 @@ test('逐碗生成大小模型，验证真实顶点、索引、拾取点和配�
       g.dispose()
     }
   }
-  assert.equal(seen.size,13)
+  assert.deepEqual(seen,new Set([
+    'strands','ribbons','rolls','jelly','dumplings','short','bundle','sheets','dessert','paste','rounds','flakes','cut',
+    'pearls','stuffed','cake','seared'
+  ]))
 })
