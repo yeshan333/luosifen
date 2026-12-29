@@ -1,29 +1,29 @@
 # 中国粉食图谱 · Fen Atlas
 
-**[在线逛图谱](https://fenatlas.surge.sh/) · [看配乐导览](https://fenatlas.surge.sh/tour/) · [繁體中文](https://fenatlas.surge.sh/?lang=zh-TW) · [English](https://fenatlas.surge.sh/?lang=en) · [离线下载](https://github.com/yeshan333/luosifen/releases/download/v2.4.0/FenAtlas-web.zip) · [粉店用碗考据](docs/tableware.md)**
+**[在线逛图谱](https://shansan.top/luosifen/) · [Surge 备用站](https://fenatlas.surge.sh/) · [看配乐导览](https://shansan.top/luosifen/tour/) · [繁體中文](https://shansan.top/luosifen/?lang=zh-TW) · [English](https://shansan.top/luosifen/?lang=en) · [离线下载](https://github.com/yeshan333/luosifen/releases/download/v2.4.0/FenAtlas-web.zip) · [粉店用碗考据](docs/tableware.md)**
 
-从[柳州螺蛳粉](https://fenatlas.surge.sh/?view=inspect#柳州螺蛳粉)开始。拖起筷子，看看米粉上的汤滴落回碗里。点一片酸笋看切面，点「酸笋」标注找同样用它的粉食。
+从[柳州螺蛳粉](https://shansan.top/luosifen/?view=inspect#柳州螺蛳粉)开始。拖起筷子，看看米粉上的汤滴落回碗里。点一片酸笋看切面，点「酸笋」标注找同样用它的粉食。
 
 图谱收录 **692 条粉食档案**，覆盖 34 个省级地区。广西有 173 条，分布在全部 14 个地级市。支持简体中文、繁體中文和 English，可按地名、粉名、拼音和配料检索。
 
-[![中国粉食图谱，柳州螺蛳粉、配料与相关粉食](docs/atlas.png)](https://fenatlas.surge.sh/)
+[![中国粉食图谱，柳州螺蛳粉、配料与相关粉食](docs/atlas.png)](https://shansan.top/luosifen/)
 
-**[Fen Atlas](https://fenatlas.surge.sh/?lang=en)** is a trilingual, interactive atlas of 692 Chinese rice noodle, starch noodle and related dishes. Explore by region, ingredients or cooking method. In [Close-up](https://fenatlas.surge.sh/?lang=en&view=inspect#柳州螺蛳粉), drag the chopsticks or press **L** to lift the noodles. Tap the broth to make ripples or a topping to inspect it. Download the [offline edition](https://github.com/yeshan333/luosifen/releases/download/v2.4.0/FenAtlas-web.zip), open `index.html` and select English in the globe menu. Choose **Share on X** on a dish or video chapter to open an editable draft with a link in your language. Built with [ThreeRT](https://threert.dev/) and [Three.js](https://threejs.org/).
+**[Fen Atlas](https://shansan.top/luosifen/?lang=en)** is a trilingual, interactive atlas of 692 Chinese rice noodle, starch noodle and related dishes. Explore by region, ingredients or cooking method. In [Close-up](https://shansan.top/luosifen/?lang=en&view=inspect#柳州螺蛳粉), drag the chopsticks or press **L** to lift the noodles. Tap the broth to make ripples or a topping to inspect it. Download the [offline edition](https://github.com/yeshan333/luosifen/releases/download/v2.4.0/FenAtlas-web.zip), open `index.html` and select English in the globe menu. Choose **Share on X** on a dish or video chapter to open an editable draft with a link in your language. Built with [ThreeRT](https://threert.dev/) and [Three.js](https://threejs.org/).
 
 ## 先逛一圈
 
-[![柳州螺蛳粉实机演示，筷子提起圆粉，汤滴落下，粉条回到碗中](docs/lift.webp)](https://fenatlas.surge.sh/?view=inspect#柳州螺蛳粉)
+[![柳州螺蛳粉实机演示，筷子提起圆粉，汤滴落下，粉条回到碗中](docs/lift.webp)](https://shansan.top/luosifen/?view=inspect#柳州螺蛳粉)
 
 - **挑一筷粉**　进入「赏碗」，点筷子或「挑粉」，也可以按 `L`。按住筷子上下拖，稍微往两侧带，松手后粉条会摆回原处。另一根手指加入后切换到双指缩放。开启「减少动态效果」时，一次抬起，再点一次放下。
-- **看看汤面**　轻点露出的汤面，涟漪会从落点散开。对照[桂林干拌米粉](https://fenatlas.surge.sh/?view=inspect#桂林米粉)，那一碗可以挑粉，碗里没有汤花。
-- **换个角度**　试试[南宁老友粉](https://fenatlas.surge.sh/?view=inspect#南宁老友粉)的宽粉和[南京鸭血粉丝汤](https://fenatlas.surge.sh/?view=inspect#南京鸭血粉丝汤)的细粉丝。圆粉、粉丝和宽粉共 381 条支持挑粉。卷粉、凉粉、制粉原料等按各自的形态展示。
+- **看看汤面**　轻点露出的汤面，涟漪会从落点散开。对照[桂林干拌米粉](https://shansan.top/luosifen/?view=inspect#桂林米粉)，那一碗可以挑粉，碗里没有汤花。
+- **换个角度**　试试[南宁老友粉](https://shansan.top/luosifen/?view=inspect#南宁老友粉)的宽粉和[南京鸭血粉丝汤](https://shansan.top/luosifen/?view=inspect#南京鸭血粉丝汤)的细粉丝。圆粉、粉丝和宽粉共 381 条支持挑粉。卷粉、凉粉、制粉原料等按各自的形态展示。
 
 解压 [离线网页版](https://github.com/yeshan333/luosifen/releases/download/v2.4.0/FenAtlas-web.zip)，双击其中的 `index.html` 即可浏览，不需要联网。Apple 芯片 Mac 也可以下载 [ThreeRT 桌面程序](https://github.com/yeshan333/luosifen/releases/download/v2.4.0/FenAtlas-Desktop-macOS-arm64.zip)，解压后运行 `FenAtlas-Desktop/threert-hybrid`。请保留整个文件夹，桌面开发版仅在本机签名，未做 Apple 公证。
 
-在线版点播放图标可以[观看约 46 秒的配乐导览](https://fenatlas.surge.sh/tour/)。在小屏上，点问号再选「观看演示视频」。导览分为八章，点击章节会从对应镜头播放。点「在图谱里看这一碗」即可打开相应档案。
+在线版点播放图标可以[观看约 46 秒的配乐导览](https://shansan.top/luosifen/tour/)。在小屏上，点问号再选「观看演示视频」。导览分为八章，点击章节会从对应镜头播放。点「在图谱里看这一碗」即可打开相应档案。
 
-- **分享到 X**　在粉食档案的「常见配料」或「制粉原料」旁点「分享到 X」，手机上先展开底部卡片。网页会打开一条可编辑的草稿，发不发由你决定。分享地址会保留语言、粉名、视图和所选碗款。比如可以直接带朋友去看[柳州铁盆](https://fenatlas.surge.sh/s/zh-cn/liuzhouluosifen/?view=vessel)或[英文版桂林米粉](https://fenatlas.surge.sh/s/en/guilinmifen/?view=food)。
-- **分享视频章节**　点播放器下方的「分享到 X」，链接会定位到当前章节的第一帧。试试[融安滤粉配清汤](https://fenatlas.surge.sh/tour/zh-cn/5/)，打开时保持暂停。
+- **分享到 X**　在粉食档案的「常见配料」或「制粉原料」旁点「分享到 X」，手机上先展开底部卡片。网页会打开一条可编辑的草稿，发不发由你决定。分享地址会保留语言、粉名、视图和所选碗款。比如可以直接带朋友去看[柳州铁盆](https://shansan.top/luosifen/s/zh-cn/liuzhouluosifen/?view=vessel)或[英文版桂林米粉](https://shansan.top/luosifen/s/en/guilinmifen/?view=food)。
+- **分享视频章节**　点播放器下方的「分享到 X」，链接会定位到当前章节的第一帧。试试[融安滤粉配清汤](https://shansan.top/luosifen/tour/zh-cn/5/)，打开时保持暂停。
 - **旋转图谱**　默认进入「3D 图谱」。拖动空白处可上下俯仰、左右环绕，按着 Shift 拖动可平移。滚轮或双指缩放，方向键转动，按 `0` 或点准星复位。「平面」模式直接拖动平移。手机上点底部卡片展开详情。
 - **看一碗的配料**　点「赏碗」靠近碗沿。点碗里有标注的配料可直接看特写，点文字标注会打开同类清单。环绕按钮控制自动旋转，手动拖动会暂停。低角度或大幅放大时配料标注会自动收起，复位后可以继续点选。
 - **细看粉身**　在「赏碗」点「细看粉身」。用左右箭头逐样看粉和配料，拖动时镜头跟着选中的部位。小框标出具体位置，档案里对应的配料也会高亮。点「整碗」或按 Esc 回到进入前的视角。
@@ -32,7 +32,7 @@
 - **看广西**　在「地域总览」点「广西」，再点任一地级市。切到「地域索引」，同一页就能读完 14 市全部 173 条记录。点「清空」回全国。
 - **找同一味**　在柳州螺蛳粉旁点绿色的「酸笋」。图上只画一部分例子，侧栏给出筛选范围内的所有结果。侧栏顶端可以转到全国的同类名录。
 - **比较两种粉**　打开「对比两碗」就能看到螺蛳粉与桂林米粉的差别。换成思旺桥头粉和安龙剪粉，能看到两地都用剪刀裁米皮，调味各不相同。
-- **查地方叫法**　按 `⌘ K` 或 `Ctrl K`，试搜 `桂林老四样`、`剪刀粉`、`广西 柳州 酸笋`、`螺螄粉`。地名可连写，也能用空格组合条件。比如 `广西罗城滤粉` 命中罗城的滤粉，`广西融水滤粉` 按完整别名找到长安滤粉。搜索 `广州米粉` 时也会列出当地的大米河粉、肠粉和濑粉。如只想看严格分类，用「更多筛选 → 粉类」。网页地址末尾加 `#桂林米粉` 直接打开档案，加 [`#广西`](https://fenatlas.surge.sh/#广西)、[`#广西/柳州`](https://fenatlas.surge.sh/#广西/柳州) 或 [`#全国`](https://fenatlas.surge.sh/#全国) 打开对应地域索引。
+- **查地方叫法**　按 `⌘ K` 或 `Ctrl K`，试搜 `桂林老四样`、`剪刀粉`、`广西 柳州 酸笋`、`螺螄粉`。地名可连写，也能用空格组合条件。比如 `广西罗城滤粉` 命中罗城的滤粉，`广西融水滤粉` 按完整别名找到长安滤粉。搜索 `广州米粉` 时也会列出当地的大米河粉、肠粉和濑粉。如只想看严格分类，用「更多筛选 → 粉类」。网页地址末尾加 `#桂林米粉` 直接打开档案，加 [`#广西`](https://shansan.top/luosifen/#广西)、[`#广西/柳州`](https://shansan.top/luosifen/#广西/柳州) 或 [`#全国`](https://shansan.top/luosifen/#全国) 打开对应地域索引。
 - **看全表**　「粉食名录 → 地域索引」一次列出全部匹配的粉名。也可以切回图文卡片，或在「更多筛选」里只看某一种粉类、做法、口味或常用配料。
 - **看出处**　每条档案都有「资料出处」。网页版点链接打开原文，桌面版点条目复制网址。阅读外部原文需要联网。心形按钮可收藏，收藏只保存于当前环境的本地存储，存储受限时仅在本次会话可用。
 
@@ -40,23 +40,23 @@
 
 ![柳州螺蛳粉、桂林米粉和南宁老友粉的三维碗身、粉条及配料](docs/guangxi-bowls.png)
 
-[柳州螺蛳粉](https://fenatlas.surge.sh/?view=vessel#柳州螺蛳粉)的铁盆参照[拉堡粉店食客面前的那只钢盆](https://k.sina.cn/article_7879922979_1d5ae152301901q0re.html)。转到侧面，可以看到薄薄的翻边，盆壁往下收，靠近桌面时弯成一小片平底。柳州人也叫它[「铁 piang」](https://v.gxnews.com.cn/a/21963942)。[《在柳州》2025 年 3 月 31 日的报道](https://a.lzgd.com.cn/news/share_news.aspx?id=133456)说，当地螺蛳粉店不锈钢消毒碗的覆盖率超过 90%。这一数字指不锈钢消毒碗，报道没有细分盆型。另可对照[中新网的俯拍](https://www.chinanews.com.cn/sh/2025/03-09/10380299.shtml)看盆口。
+[柳州螺蛳粉](https://shansan.top/luosifen/?view=vessel#柳州螺蛳粉)的铁盆参照[拉堡粉店食客面前的那只钢盆](https://k.sina.cn/article_7879922979_1d5ae152301901q0re.html)。转到侧面，可以看到薄薄的翻边，盆壁往下收，靠近桌面时弯成一小片平底。柳州人也叫它[「铁 piang」](https://v.gxnews.com.cn/a/21963942)。[《在柳州》2025 年 3 月 31 日的报道](https://a.lzgd.com.cn/news/share_news.aspx?id=133456)说，当地螺蛳粉店不锈钢消毒碗的覆盖率超过 90%。这一数字指不锈钢消毒碗，报道没有细分盆型。另可对照[中新网的俯拍](https://www.chinanews.com.cn/sh/2025/03-09/10380299.shtml)看盆口。
 
-在柳州的县城里，用碗也有差别。[融安长安滤粉](https://fenatlas.surge.sh/?view=vessel#长安滤粉)依据[惠玲滤粉店的照片](https://difang.gmw.cn/gx/2026-03/26/content_38670562.htm)摆成一大一小两只钢碗，小碗装葱花汤。[融水刮盆粉](https://fenatlas.surge.sh/?view=vessel#融水刮盆粉)展示[张氏店里的吃法](https://www.gxnews.com.cn/staticpages/20161122/newgx5833a8de-19375200.shtml)，用薄铁盘蒸米皮，刮进钢碗后再加料。
+在柳州的县城里，用碗也有差别。[融安长安滤粉](https://shansan.top/luosifen/?view=vessel#长安滤粉)依据[惠玲滤粉店的照片](https://difang.gmw.cn/gx/2026-03/26/content_38670562.htm)摆成一大一小两只钢碗，小碗装葱花汤。[融水刮盆粉](https://shansan.top/luosifen/?view=vessel#融水刮盆粉)展示[张氏店里的吃法](https://www.gxnews.com.cn/staticpages/20161122/newgx5833a8de-19375200.shtml)，用薄铁盘蒸米皮，刮进钢碗后再加料。
 
-[桂林米粉](https://fenatlas.surge.sh/?view=vessel#桂林米粉)用收底的卷边钢碗。[桂林马肉粉](https://fenatlas.surge.sh/?view=vessel#桂林马肉粉)展示的是[旧时按茶盏大小分碗](https://epaper.guilinlife.com/glrbh5/glrb/20250729/Page06BC.htm)的吃法。[南宁老友粉](https://fenatlas.surge.sh/?view=vessel#南宁老友粉)的红线、深绿内沿来自[广西新闻网的一组照片](https://v.gxnews.com.cn/a/21935225)。每条记录都可以点进碗名查看所据资料。
+[桂林米粉](https://shansan.top/luosifen/?view=vessel#桂林米粉)用收底的卷边钢碗。[桂林马肉粉](https://shansan.top/luosifen/?view=vessel#桂林马肉粉)展示的是[旧时按茶盏大小分碗](https://epaper.guilinlife.com/glrbh5/glrb/20250729/Page06BC.htm)的吃法。[南宁老友粉](https://shansan.top/luosifen/?view=vessel#南宁老友粉)的红线、深绿内沿来自[广西新闻网的一组照片](https://v.gxnews.com.cn/a/21935225)。每条记录都可以点进碗名查看所据资料。
 
 **粉店用碗**收录 68 道粉食的资料，涉及 34 个省级地区，其中广西 25 道，覆盖 14 个地级市。栏目区分当地用法、图文实例、同类参照和旧时吃法。每张照片只能说明当时那一份用的什么碗。其他 624 条按做法显示通用「器形示意」，没有地方用碗的推断。模型的比例、反光和色泽做了简化。
 
-**风物创作**保留 48 款原创设计。点开碗名可切换，当前浏览期间只影响选中的那道粉。比如[柳江紫荆](https://fenatlas.surge.sh/?view=vessel&bowl=art#柳州螺蛳粉)的花纹取自江边的洋紫荆。查吃法时请看「粉店用碗」。
+**风物创作**保留 48 款原创设计。点开碗名可切换，当前浏览期间只影响选中的那道粉。比如[柳江紫荆](https://shansan.top/luosifen/?view=vessel&bowl=art#柳州螺蛳粉)的花纹取自江边的洋紫荆。查吃法时请看「粉店用碗」。
 
-[逛碗谱](https://fenatlas.surge.sh/?view=bowls) · [铁盆改版前后](docs/liuzhou-basin.png) · [柳州三地](docs/liuzhou-bowls.png) · [广西三碗粉](docs/guangxi-bowls.png) · [68 例长图](docs/all-bowls.png) · [粉身微距](docs/macro.png) · [细看酸笋](docs/bamboo.png) · [逐碗查出处](docs/tableware.md)
+[逛碗谱](https://shansan.top/luosifen/?view=bowls) · [铁盆改版前后](docs/liuzhou-basin.png) · [柳州三地](docs/liuzhou-bowls.png) · [广西三碗粉](docs/guangxi-bowls.png) · [68 例长图](docs/all-bowls.png) · [粉身微距](docs/macro.png) · [细看酸笋](docs/bamboo.png) · [逐碗查出处](docs/tableware.md)
 
 ### 跨语言查找
 
 搜 `liuzhouluosifen`、`Liǔzhōu Luósīfěn`、`螺螄粉` 或 `Guangxi 柳州 pickled bamboo` 都能找到柳州螺蛳粉。查用碗也可以搜 `柳州铁盆`、`柳州 鐵盆`、`Liuzhou steel basin` 或 `liuzhou tiepiang`。切换语言不影响检索词的匹配。
 
-网页可直接打开 [桂林米粉英文近景](https://fenatlas.surge.sh/?lang=en&view=inspect#Guilin%20Rice%20Noodles)、[繁體版廣西南寧索引](https://fenatlas.surge.sh/?lang=zh-TW#廣西/南寧) 或 [简体平面图](https://fenatlas.surge.sh/?lang=zh-CN&view=flat)。`lang` 支持 `zh-CN`、`zh-TW`、`en`，也认 `zh-Hans` 和 `zh-Hant`。指定语言优先于已保存的选择，首次打开默认简体中文。`view` 可选 `graph`（图谱）、`inspect`（赏碗）、`flat`（平面）、`food`（粉身微距）、`vessel`（看碗）和 `bowls`（碗谱）。用 `bowl=art` 可直接打开这道粉的风物创作。兼容视图可用 `?render=basic` 强制开启。
+网页可直接打开 [桂林米粉英文近景](https://shansan.top/luosifen/?lang=en&view=inspect#Guilin%20Rice%20Noodles)、[繁體版廣西南寧索引](https://shansan.top/luosifen/?lang=zh-TW#廣西/南寧) 或 [简体平面图](https://shansan.top/luosifen/?lang=zh-CN&view=flat)。`lang` 支持 `zh-CN`、`zh-TW`、`en`，也认 `zh-Hans` 和 `zh-Hant`。指定语言优先于已保存的选择，首次打开默认简体中文。`view` 可选 `graph`（图谱）、`inspect`（赏碗）、`flat`（平面）、`food`（粉身微距）、`vessel`（看碗）和 `bowls`（碗谱）。用 `bowl=art` 可直接打开这道粉的风物创作。兼容视图可用 `?render=basic` 强制开启。
 
 **English**　Drag to orbit the 3D graph. Choose **Close-up** and select an ingredient to find other dishes that use it. **See the food** steps through details. Choose **Bowl** and select its name to read sources. Open **Bowls** and search for **Liuzhou steel basin**. Shop bowls and optional regional designs have separate tabs. Search in Chinese, English or pinyin. Use the globe menu to switch languages. Each profile lists its sources under **Sources**.
 
@@ -78,7 +78,7 @@
 
 广西包括南宁 26、桂林 20、梧州 14、贵港 13、钦州 12、玉林 12、河池 12、柳州 11、北海 11、防城港 10、崇左 10、百色 8、来宾 8、贺州 6。
 
-v2.3.0 补入 119 条，其中广西 28 条。可从[马山生榨粉](https://fenatlas.surge.sh/?view=inspect#马山生榨粉)看它与蒲庙做法的区别，放大看[合浦乾江沙谷米](https://fenatlas.surge.sh/?view=food#乾江沙谷米)细小的红薯粉粒，或者转到云南，看看[雨露瓦片凉粉](https://fenatlas.surge.sh/?view=vessel#雨露瓦片凉粉)用的弧形瓦。
+v2.3.0 补入 119 条，其中广西 28 条。可从[马山生榨粉](https://shansan.top/luosifen/?view=inspect#马山生榨粉)看它与蒲庙做法的区别，放大看[合浦乾江沙谷米](https://shansan.top/luosifen/?view=food#乾江沙谷米)细小的红薯粉粒，或者转到云南，看看[雨露瓦片凉粉](https://shansan.top/luosifen/?view=vessel#雨露瓦片凉粉)用的弧形瓦。
 
 按地方叫法、主要原料和成品形态分成 16 类，包括米粉、米线、河粉与粿条、粉干与排粉、粉丝、粉条与宽粉、粉皮与拉皮、卷粉与肠粉、凉粉、凉皮与酿皮、碗托与焖子、冰粉与甜粉、饵丝与米苔目、濑粉、粉汤和粉制小吃。收录了部分工艺相近的地方米食和淀粉小吃，以及以粉条、粉丝等为重要组成的地方菜。普通面条、调味粉和通用烘焙原料不在范围内。
 
@@ -156,6 +156,19 @@ npm run test:site
 - 只改乐谱时，运行 `npm run soundtrack`，沿用已有 MP4 的画面。也可运行 `npm run soundtrack -- path/to/capture.mp4` 指定同版的 H.264 录屏。
 - `site` 把公开目录单独写入 `dist/site/`。没有录屏时仅构建图谱，有完整录屏时附带三语导览页 `/tour/`。导览页的章节以原片帧号定位，调整镜头长度时同步更新 [site/chapters.js](site/chapters.js)。构建会在本机离线绘制三语分享卡片，建议安装中文字体。普通单文件构建 `npm run build` 不需要浏览器。
 - `test:site` 在本机以 HTTP 打开发布目录，逐页核对三语卡片、分享链接和资源，并在本机拦截 X 草稿窗口，不发送帖子。带导览页时，还会播放两种视频，从浏览器解码结果检测声音，并从章节跳转到对应的粉食档案。
+
+### 发布到 GitHub Pages
+
+[GitHub Pages 主站](https://shansan.top/luosifen/) 继承个人主页的域名。项目路径 `/luosifen/` 也是三语分享卡片、视频章节和返回图谱时使用的路径。[Surge 备用站](https://fenatlas.surge.sh/) 继续使用自己的根地址。
+
+在 Actions 中选择 [Publish GitHub Pages](https://github.com/yeshan333/luosifen/actions/workflows/pages.yml)，从 `main` 手动运行。工作流按 `package.json` 的版本下载对应 Release 的 `FenAtlas-site.zip`，校验 SHA-256 并复用其中的分享图、视频与封面。网页、脚本和分享地址由当前源码构建。档案数据与发布包不一致时会停止发布。更新模型、翻译或导览后，应先发布带新版素材的站点包。
+
+本地按项目路径预览时，准备好上面的导览素材后运行以下命令。省略导览素材也可以单独测试图谱。
+
+```sh
+FEN_ATLAS_ORIGIN=https://shansan.top/luosifen/ npm run site
+FEN_ATLAS_ORIGIN=https://shansan.top/luosifen/ npm run test:site
+```
 
 ### 部署到 Surge
 

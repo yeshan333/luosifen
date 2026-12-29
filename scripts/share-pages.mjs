@@ -30,17 +30,17 @@ function metadata(html,{title,description,url,image,alt,entry=''}) {
     .replace('<meta charset="utf-8">','<meta charset="utf-8">'+entry)
 }
 
-function entry(name,chapter) {
+function entry(home,name,chapter) {
   // Only forward a known lens and bowl. Never interpolate arbitrary query
   // strings, local URLs or user-supplied destinations into a share link.
-  const base=chapter?'/tour/':'/'
+  const base=chapter?home+'tour/':home
   const init=chapter?'url.searchParams.set("chapter","'+chapter+'")':`
     const params=new URLSearchParams(location.search),view=params.get("view")
     if(["food","vessel","inspect","flat"].includes(view))url.searchParams.set("view",view)
     if(params.get("bowl")==="art")url.searchParams.set("bowl","art")
     url.hash="${encodeURIComponent(name)}"`
   return `
-  <base href="${base}">
+  <base href="${esc(base)}">
   <script>{
     const url=new URL(document.baseURI)
     url.searchParams.set("lang","${locale}")
@@ -51,6 +51,7 @@ function entry(name,chapter) {
 }
 
 export async function stageSharePages(dir,origin,atlas,tour){
+  const mount=new URL(origin+'/').pathname
   const cards=[],paths=new Set()
   async function page(path,html,image,props){
     if(paths.has(path))throw new Error('重复分享地址 '+path)
@@ -77,7 +78,7 @@ export async function stageSharePages(dir,origin,atlas,tour){
       cards.push({dish,path:image,labels:cardLabels(dish)})
       await page(dishPath(dish),atlas,image,{
         title:titleOf(dish)+' · '+t('中国粉食图谱'),description:about(dish),
-        alt:titleOf(dish)+' · '+cityLabel(dish)+' · '+t('盛粉示意'),entry:entry(dish.name)
+        alt:titleOf(dish)+' · '+cityLabel(dish)+' · '+t('盛粉示意'),entry:entry(mount,dish.name)
       })
     }
     if(tour)for(const [i,[frame,,name]] of chapters.entries()){
@@ -88,7 +89,7 @@ export async function stageSharePages(dir,origin,atlas,tour){
       cards.push({dish,path:image,labels})
       await page(tourPath(lang,n),tour,image,{
         title:label+' · '+copy[lang][2],description:copy[lang][3]+' '+copy[lang][4],
-        alt:label+' · '+titleOf(dish),entry:entry(name,n)
+        alt:label+' · '+titleOf(dish),entry:entry(mount,name,n)
       })
     }
   }

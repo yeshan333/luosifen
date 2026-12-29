@@ -9,7 +9,9 @@ import { dishSlug } from '../src/share.ts'
 import { publicOrigin } from '../src/intent.ts'
 import { chapters, chapterName } from '../site/chapters.js'
 
-const origin=new URL(process.env.FEN_ATLAS_ORIGIN||publicOrigin).origin
+const address=new URL(process.env.FEN_ATLAS_ORIGIN||publicOrigin)
+export const mount=address.pathname.replace(/\/?$/,'/')
+const origin=address.origin+mount.slice(0,-1)
 // Read the unexecuted HTML, as a social crawler would. Check every record,
 // not just the first route or the JS-rendered page title.
 export async function checkCards(root,media,files){
@@ -19,7 +21,12 @@ export async function checkCards(root,media,files){
     const html=await readFile(join(root,file),'utf8')
     const tags=Object.fromEntries([...html.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]*)">/g)].map(m=>[m[1],m[2]]))
     assert.ok(html.includes('<html lang="'+lang+'">'),file)
-    if(route)assert.ok(html.includes(route),file+' initial selection')
+    if(route){
+      assert.ok(html.includes(route),file+' initial selection')
+      const base=path.startsWith('/tour/')?mount+'tour/':mount
+      assert.ok(html.includes('<base href="'+esc(base)+'">'),file+' site path')
+    }
+    assert.ok(html.includes('<link rel="canonical" href="'+esc(origin+path)+'">'),file+' canonical')
     assert.equal(tags['og:url'],origin+path,file)
     assert.equal(tags['twitter:card'],'summary_large_image',file)
     assert.equal(tags['og:image:width'],'1200')
@@ -80,22 +87,28 @@ export async function checkSharing(page,base,media,photo){
       assert.equal(post.href,await link.evaluate(a=>a.href))
       assert.ok(post.searchParams.get('text').includes(headline),post.searchParams.get('text'))
       const url=new URL(post.searchParams.get('url'))
-      assert.equal(url.origin,origin)
+      assert.equal(url.origin,address.origin)
+      assert.ok(url.pathname.startsWith(mount),url.href)
       assert.equal(url.hash,'')
-      return url.pathname+url.search
+      return url.pathname.slice(mount.length-1)+url.search
     }finally{await other.close()}
   }
   async function visit(path){
-    const target=new URL(path,base)
+    const target=new URL(path.slice(1),base)
     const response=await page.request.get(target.href,{headers:{'User-Agent':'Twitterbot/1.0'}})
     assert.equal(response.status(),200,target.href)
     const image=(await response.text()).match(/<meta name="twitter:image" content="([^"]+)"/)
     assert.ok(image,target.href)
-    const jpg=await page.request.get(new URL(new URL(image[1]).pathname,base).href)
+    const preview=new URL(image[1])
+    assert.equal(preview.origin,address.origin)
+    assert.ok(preview.pathname.startsWith(mount+'cards/'),image[1])
+    const file=preview.pathname.slice(mount.length)
+    const jpg=await page.request.get(new URL(file,base).href)
     assert.equal(jpg.status(),200,image[1])
     assert.match(jpg.headers()['content-type'],/^image\/jpeg/)
-    assert.deepEqual(await jpg.body(),await readFile(join('dist/site',new URL(image[1]).pathname)))
+    assert.deepEqual(await jpg.body(),await readFile(join('dist/site',file)))
     await page.goto(target.href)
+    assert.equal(new URL(page.url()).pathname,path.startsWith('/tour/')?mount+'tour/':mount)
   }
   await page.setViewportSize({width:1440,height:900})
   await page.goto(base+'?lang=zh-CN&debug=private#'+encodeURIComponent('柳州螺蛳粉'))

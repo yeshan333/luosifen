@@ -1,5 +1,5 @@
 import { build } from 'esbuild'
-import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { copyFile, readFile, writeFile, mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { headless } from './chrome.mjs'
 import { logo } from '../src/icons.ts'
@@ -16,12 +16,18 @@ export function cardLabels(dish){
 export const cardPath=name=>'/cards/'+locale.toLowerCase()+'-'+name+'.jpg'
 
 export async function renderCards(dir,cards){
+  await mkdir(join(dir,'cards'),{recursive:true})
+  // Pages reuses the artwork rendered for this release. Copy only expected
+  // images and fail on a missing dish rather than shipping incomplete cards.
+  if(process.env.FEN_ATLAS_ARTWORK){
+    for(const {path} of cards)await copyFile(join(process.env.FEN_ATLAS_ARTWORK,path),join(dir,path))
+    return
+  }
   const grouped=new Map()
   for(const {dish,path,labels} of cards){
     if(!grouped.has(dish.name))grouped.set(dish.name,[])
     grouped.get(dish.name).push({path,labels})
   }
-  await mkdir(join(dir,'cards'),{recursive:true})
   const script=await build({
     entryPoints:['scripts/card-scene.ts'],format:'iife',globalName:'artwork',
     platform:'browser',target:'chrome117',bundle:true,minify:true,write:false

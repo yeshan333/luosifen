@@ -7,7 +7,7 @@ import { lstat, mkdir, readdir, stat } from 'node:fs/promises'
 import { extname, join } from 'node:path'
 import { once } from 'node:events'
 import { headless } from '../scripts/chrome.mjs'
-import { checkCards, checkSharing, checkOfflineSharing } from './sharing.mjs'
+import { checkCards, checkSharing, checkOfflineSharing, mount } from './sharing.mjs'
 
 const root='dist/site'
 // The Surge CLI records these paths locally after a successful upload.
@@ -31,7 +31,9 @@ for (const file of await readdir(root,{recursive:true})){
 const media=files.includes('tour/index.html')
 await checkCards(root,media,files)
 const server=createServer(async(req,res)=>{
-  const path=new URL(req.url,'http://localhost').pathname.slice(1)
+  const {pathname}=new URL(req.url,'http://localhost')
+  if(!pathname.startsWith(mount))return res.writeHead(404).end()
+  const path=pathname.slice(mount.length)
   const name=!path || path.endsWith('/')?path+'index.html':path
   if(!files.includes(name) || !formats[extname(name)])return res.writeHead(404).end()
   const source=join(root,name)
@@ -50,7 +52,8 @@ if(!external){
   server.listen(0,'127.0.0.1')
   await once(server,'listening')
 }
-const url=external || 'http://127.0.0.1:'+server.address().port+'/'
+const url=external || 'http://127.0.0.1:'+server.address().port+mount
+assert.equal(new URL(url).pathname,mount,'测试地址和构建路径不符')
 const browser=await headless()
 try {
   const errors=[],requests=[]
@@ -154,7 +157,7 @@ try {
   await checkOfflineSharing(browser)
   await checkPreview(page,url)
   assert.deepEqual(errors,[])
-  assert.deepEqual(requests.filter(u=>new URL(u).origin!==new URL(url).origin),[])
+  assert.deepEqual(requests.filter(u=>!u.startsWith(url)),[])
   console.log('✓ 网页与素材均来自本站，无加载错误')
 } finally {
   await browser.close()

@@ -21,7 +21,7 @@ export async function checkPreview(page,url){
       source:img.src.startsWith('data:image/webp')?'inline':new URL(img.src).pathname,
       size:css.backgroundSize,position:css.backgroundPosition}
   })
-  assert.equal(tile.source,url.startsWith('file:')?'inline':'/assets/previews.webp')
+  assert.equal(tile.source,url.startsWith('file:')?'inline':new URL('assets/previews.webp',url).pathname)
   assert.equal(tile.width*30*previewRows,tile.height*46*previewColumns)
   assert.equal(tile.size,previewColumns*100+'% '+previewRows*100+'%')
   const [x,y]=tile.position.split(' ').map(parseFloat)

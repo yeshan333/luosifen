@@ -12,14 +12,18 @@ const get = name => readFile(name, 'utf-8')
 const dataURL = async name => 'data:' + (name.endsWith('woff2') ? 'font/woff2' : 'image/webp') + ';base64,' + (await readFile('assets/'+name)).toString('base64')
 const names = ['bowls-1','bowls-2','bowls-3','bowls-4','bowls-5','specialties','lijiang','luosifen','vessels','tableware']
 const address=new URL(process.env.FEN_ATLAS_ORIGIN||publicOrigin)
-if(address.protocol!=='https:' || address.href!==address.origin+'/')throw new Error('FEN_ATLAS_ORIGIN 应为 HTTPS 站点根地址')
+// A project site lives below the owner's domain. Keep the prefix in public
+// links, but never put credentials, a query or a fragment into a shared URL.
+if(address.protocol!=='https:' || address.href!==address.origin+address.pathname || address.pathname.includes('//'))
+  throw new Error('FEN_ATLAS_ORIGIN 应为 HTTPS 站点地址，可包含项目路径')
+const publicBase=address.href.replace(/\/$/,'')
 async function bundle() {
   const urls = Object.fromEntries(await Promise.all(names.map(async n => [n, await dataURL(n + '.webp')])))
   const options = {
     entryPoints:['src/main.ts'], format:'iife', platform:'browser', target:['safari17','chrome117','firefox120'],
     minify:true, legalComments:'inline', charset:'utf8', bundle:true, write:false,
   }
-  const ts = await build({...options, define:{__ATLAS_ORIGIN__:JSON.stringify(address.origin),__ATLAS_IMAGES__:'globalThis.fenImages',__ATLAS_FILM__:'false'}})
+  const ts = await build({...options, define:{__ATLAS_ORIGIN__:JSON.stringify(publicBase),__ATLAS_IMAGES__:'globalThis.fenImages',__ATLAS_FILM__:'false'}})
   const font = await dataURL('title.woff2')
   // Blobs are embedded once, shared by WebGPU and the CSS fallback. No file:
   // subresource reads, CDNs, server or browser module permissions are needed.
@@ -48,7 +52,7 @@ async function bundle() {
   await writeFile('dist/NOTICE.txt', notices)
   if (process.argv.includes('--site')) {
     const { stageSite } = await import('./site.mjs')
-    await stageSite(options,names,address.origin)
+    await stageSite(options,names,publicBase)
   }
   console.log(`dist/index.html  ${((await stat('dist/index.html')).size/1024/1024).toFixed(2)} MiB   ${dishes.length} 条 · ${graph.nodes.length} 节点 · ${graph.edges.length} 关系`)
 }
